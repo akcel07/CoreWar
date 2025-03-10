@@ -1,7 +1,7 @@
 package coreware;
 import instruction.*;
-import adressage.*;
 import java.util.*;
+import adressage.*;
 
 public class Executeur {
     private final Mars mars;
@@ -72,16 +72,16 @@ public class Executeur {
         return adresseDepart;
     }
 
-    // Vérifie si une zone mémoire est déjà occupée
-    private boolean zoneMemoireOccupee(int adresse, int taille) {
-        Instruction init = new DAT(0 , new ModeDirect("0"));
-        for (int i = 0; i < taille; i++) {
-            if (mars.getMemoire().lire(adresse ) ==(init) ) {
-                return true; // Zone déjà occupée
-            }
+   private boolean zoneMemoireOccupee(int adresse, int taille) {
+    for (int i = 0; i < taille; i++) {
+        Instruction instruction = mars.getMemoire().lire(adresse + i);
+        // Vérifie si l'instruction n'est pas un DAT 0 "par défaut"
+        if (!(instruction instanceof DAT && ((DAT) instruction).estParDefaut())) {
+            return true; // Zone occupée
         }
-        return false;
     }
+    return false;
+}
 
     // Termine le processus en cours
     public void terminerProcessusCourant() {

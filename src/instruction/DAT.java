@@ -4,10 +4,18 @@ import coreware.*;
 import adressage.*;
 
 public class DAT extends Instruction {
+    private boolean parDefaut; // Indicateur pour différencier les DAT initiaux
+
     public DAT(int operandeA, ModeAdressage modeA) {
         super(operandeA, modeA);
+        this.parDefaut = false; // Par défaut, un DAT appartient à un programme
     }
 
+    // Constructeur spécial pour la mémoire initiale
+    public DAT(int operandeA, ModeAdressage modeA, boolean parDefaut) {
+        super(operandeA, modeA);
+        this.parDefaut = parDefaut;
+    }
 
     @Override
     public boolean executer(Mars mars, int adresse) {
@@ -21,5 +29,9 @@ public class DAT extends Instruction {
 
     public void setValeur(int valeur) {
         this.operandeA = valeur;
+    }
+
+    public boolean estParDefaut() {
+        return parDefaut;
     }
 }

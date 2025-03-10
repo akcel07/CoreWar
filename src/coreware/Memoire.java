@@ -1,6 +1,6 @@
 package coreware;
 import instruction.*;
-import adressage.ModeDirect;
+import adressage.*;
 
 
 
@@ -13,13 +13,13 @@ public class Memoire {
         initialiserMemoire();
     }
 
-    // Initialise la mémoire avec des instructions DAT par défaut
+     // Initialise la mémoire avec des instructions DAT par défaut
     private void initialiserMemoire() {
-        Instruction init = new DAT(0 , new ModeDirect("0")); 
-        for (int i = 0; i < TAILLE_MEMOIRE; i++) {
-            cellules[i] = init; // Par défaut, toutes les cellules contiennent des données neutres
-        }
+        for (int i = 0; i < 8000; i++) {
+        this.ecrire(i, new DAT(0, new ModeDirect("0"), true)); // Indique que c'est un DAT par défaut
     }
+    }
+
 
     // Écriture sécurisée en mémoire
     public void ecrire(int adresse, Instruction instruction) {

@@ -22,34 +22,6 @@ public abstract class Instruction {
         this.modeA = modeA;
     }
 
-        // Getters
-    public int getOperandeA() {
-        return operandeA;
-    }
-
-    public ModeAdressage getModeAdressage1(){
-        return modeA;
-    }
-
-    public int getOperandeB() {
-        return operandeB;
-    }
-    public ModeAdressage getModeAdressage2(){
-        return modeB;
-    }
-
-        //Setters
-    public void setOperandeA(int setOperandeA){
-        this.operandeA=setOperandeA;
-    }
-
-    public void setOperandeB(int setOperandeB){
-        this.operandeB=setOperandeB;
-    }
-
-        // Méthode abstraite pour l'exécution de l'instruction
-    public abstract boolean executer(Mars mars, int adresse);
-
     public static Instruction creer(String ligne) {
         String[] parties = ligne.split("\\s+");
 
@@ -75,11 +47,9 @@ public abstract class Instruction {
                     throw new IllegalArgumentException("Format d'instruction invalide : " + ligne);
                 }
                 else{
-                    int valeurA = Integer.parseInt(operandes[0].replaceAll("[^\\d-]", ""));
-                    System.out.println("la valeur est "+valeurA);
-                    instruction = (Instruction) classe.getDeclaredConstructor(int.class, ModeAdressage.class)
-                            .newInstance(valeurA, modeA);
-                    }   
+                instruction = (Instruction) classe.getDeclaredConstructor(int.class, ModeAdressage.class)
+                        .newInstance(Integer.parseInt(operandes[0].replaceAll("[^\\d-]", "")), modeA);
+                     }   
             } else if (operandes.length == 2) {
                 ModeAdressage modeA = analyserMode(operandes[0]);
                 ModeAdressage modeB = analyserMode(operandes[1]);
@@ -112,5 +82,17 @@ public abstract class Instruction {
             return new ModeDirect(operande);
         }
     }
+
+    // Getters
+    public int getOperandeA() {
+        return operandeA;
+    }
+
+    public int getOperandeB() {
+        return operandeB;
+    }
+
+    // Méthode abstraite pour l'exécution de l'instruction
+    public abstract boolean executer(Mars mars, int adresse);
 }
 
