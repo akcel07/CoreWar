@@ -1,5 +1,6 @@
 package coreware;
 import instruction.*;
+import adressage.*;
 import java.util.*;
 
 public class Executeur {
@@ -61,6 +62,7 @@ public class Executeur {
             adresseDepart = new Random().nextInt(8000);
             
         } while (zoneMemoireOccupee(adresseDepart, programme.getInstructions().size()));
+        System.out.println("l'adresse de départ est :" +adresseDepart);
 
         int index = 0;
         for (Instruction instruction : programme.getInstructions()) {
@@ -72,12 +74,13 @@ public class Executeur {
 
     // Vérifie si une zone mémoire est déjà occupée
     private boolean zoneMemoireOccupee(int adresse, int taille) {
+        Instruction init = new DAT(0 , new ModeDirect("0"));
         for (int i = 0; i < taille; i++) {
-            if (mars.getMemoire().lire(adresse + i) != null) {
-                return false; // Zone déjà occupée
+            if (mars.getMemoire().lire(adresse ) ==(init) ) {
+                return true; // Zone déjà occupée
             }
         }
-        return true;
+        return false;
     }
 
     // Termine le processus en cours

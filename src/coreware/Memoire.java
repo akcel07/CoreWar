@@ -1,6 +1,6 @@
 package coreware;
 import instruction.*;
-import adressage.*;
+import adressage.ModeDirect;
 
 
 
@@ -15,8 +15,9 @@ public class Memoire {
 
     // Initialise la mémoire avec des instructions DAT par défaut
     private void initialiserMemoire() {
+        Instruction init = new DAT(0 , new ModeDirect("0")); 
         for (int i = 0; i < TAILLE_MEMOIRE; i++) {
-            cellules[i] = new DAT(0,new ModeDirect("0")); // Par défaut, toutes les cellules contiennent des données neutres
+            cellules[i] = init; // Par défaut, toutes les cellules contiennent des données neutres
         }
     }
 
@@ -40,12 +41,23 @@ public class Memoire {
         return adresse % TAILLE_MEMOIRE;
     }
     public void afficherMemoire() {
-    for (int i = 0; i < getTaille(); i++) {
-        System.out.println(i + " : " + cellules[i].getClass().getSimpleName());
+        for (int i = 0; i < TAILLE_MEMOIRE; i++) {
+            Instruction instruction = cellules[i];
+            if (instruction == null) {
+                System.out.println(i + " : null"); // Afficher "null" pour les cases non initialisées
+            } else {
+                String instructionStr = instruction.getClass().getSimpleName();
+                if (instruction instanceof DAT) {
+                    instructionStr += " " + instruction.getOperandeA();
+                } else {
+                    instructionStr += " " + instruction.getOperandeA() + " " + instruction.getOperandeB();
+                }
+                System.out.println(i + " : " + instructionStr);
+            }
+        }
     }
-    
-}
+
     public int getTaille() {
-        return this.TAILLE_MEMOIRE;  // Retourne la taille de la mémoire
+        return Memoire.TAILLE_MEMOIRE;  // Retourne la taille de la mémoire
     }
 }
