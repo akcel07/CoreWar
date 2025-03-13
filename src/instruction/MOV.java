@@ -9,6 +9,10 @@ public class MOV extends Instruction {
     }
     
     @Override
+    public int execute(Memoire memoire, int adresse){
+        return 50;
+    }
+    /*@Override
     public boolean executer(Mars mars, int adresse) {
         int adresseEffA = modeA.obtenirAdresseEffective(adresse, operandeA, mars.getMemoire());
         int adresseEffB = modeB.obtenirAdresseEffective(adresse, operandeB, mars.getMemoire());
@@ -19,5 +23,5 @@ public class MOV extends Instruction {
 
         mars.getMemoire().ecrire(adresseEffB, mars.getMemoire().lire(adresseEffA));
         return true;
-    }
+    }*/
 }

@@ -17,12 +17,6 @@ public class DAT extends Instruction {
         this.parDefaut = parDefaut;
     }
 
-    @Override
-    public boolean executer(Mars mars, int adresse) {
-        mars.getExecuteur().terminerProcessusCourant();
-        return true;
-    }
-
     public int getValeur() {
         return operandeA;
     }
@@ -33,5 +27,10 @@ public class DAT extends Instruction {
 
     public boolean estParDefaut() {
         return parDefaut;
+    }
+    @Override
+    public int execute(Memoire memoire, int adresse){
+        Instruction inst = memoire.lire(adresse);
+        return 10;
     }
 }

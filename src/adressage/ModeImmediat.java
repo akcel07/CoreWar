@@ -1,8 +1,8 @@
 package adressage;
 
-import coreware.Memoire;
+//import coreware.Memoire;
 
-public class ModeImmediat extends ModeAdressage {
+public class ModeImmediat implements ModeAdressage {
     private int operande;
 
     public ModeImmediat() {
@@ -20,8 +20,8 @@ public class ModeImmediat extends ModeAdressage {
     }
 }
 
-    @Override
+    /*@Override
     public int obtenirAdresseEffective(int adresse, int operande, Memoire memoire) {
         return this.operande;
-    }
+    }*/
 }

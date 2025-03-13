@@ -1,7 +1,7 @@
 package adressage;
-import coreware.Memoire;
+//import coreware.Memoire;
 
-public class ModeIndirect extends ModeAdressage {
+public class ModeIndirect implements ModeAdressage {
     private int operande;
 
     public ModeIndirect(String operande) {
@@ -9,10 +9,10 @@ public class ModeIndirect extends ModeAdressage {
         this.operande = Integer.parseInt(operande);
     }
 
-    @Override
+    /*@Override
     public int obtenirAdresseEffective(int adresse, int operande, Memoire memoire) {
         return memoire.lire(this.operande).getOperandeA();  
-    }
+    }*/
 
     public void initialiserOperande(String operande) {
         this.operande = Integer.parseInt(operande);

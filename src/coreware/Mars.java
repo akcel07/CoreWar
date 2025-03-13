@@ -1,4 +1,3 @@
-
 package coreware;
 
 import java.util.*;
@@ -6,41 +5,24 @@ import java.util.List;
 import java.util.ArrayList;
 
 
+
 public class Mars {
     private final Memoire memoire;
-    private final List<ProgrammeRedCode> programmes;
-    private final Executeur executeur;
-    private boolean jeuTermine;
+    public ListeProgrammes liste;
+    public UniteControlle cu;
 
-    public Mars() {
-        this.memoire = new Memoire();
-        this.programmes = new ArrayList<>();
-        this.executeur = new Executeur(this);
-        this.jeuTermine = false;
+    public Mars(ListeProgrammes liste) {
+        this.liste = liste;
+        this.memoire = new Memoire(this.liste);
+        this.cu = new UniteControlle(memoire,liste);
     }
 
-    public void chargerProgramme(ProgrammeRedCode programme) {
-        programmes.add(programme);
+    //Getters 
+    public ListeProgrammes getListeProgrammes(){
+        return this.liste;
     }
-
-    public void executer() {
-        for (ProgrammeRedCode programme : programmes) {
-            executeur.initialiserProcessus(programme);
-        }
-
-        while (!jeuTermine) {
-            jeuTermine = executeur.executerCycle();
-        }
-
-        System.out.println("Le jeu est terminé !");
-    }
-
     public Memoire getMemoire() {
         return memoire;
     }
 
-
-    public Executeur getExecuteur() {
-        return executeur;
-    }
 }

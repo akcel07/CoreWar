@@ -1,10 +1,10 @@
 package adressage;
 
-import coreware.Memoire;
+//import coreware.Memoire;
 
-public abstract class ModeAdressage {
+public interface  ModeAdressage {
 
     // Méthode abstraite que chaque mode d'adressage doit implémenter
-    public abstract int obtenirAdresseEffective(int adresse, int operande, Memoire memoire);
+    //public abstract int obtenirAdresseEffective(int adresse, int operande);
 
 }
