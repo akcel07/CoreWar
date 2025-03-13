@@ -9,19 +9,13 @@ public class MOV extends Instruction {
     }
     
     @Override
-    public int execute(Memoire memoire, int adresse){
-        return 50;
+    public int execute (Memoire memoire, int adresse , ProgrammeRedCode programme ){
+        int adresseCible1 =super.modeA.adresseCible(memoire,adresse,operandeA);
+        int adresseDepot =super.modeB.adresseCible(memoire,adresse,operandeB);
+
+        Instruction instructionACopier = memoire.lire(adresseCible1);
+
+        memoire.ecrire(adresseDepot , instructionACopier);
+        return adresse + 1;
     }
-    /*@Override
-    public boolean executer(Mars mars, int adresse) {
-        int adresseEffA = modeA.obtenirAdresseEffective(adresse, operandeA, mars.getMemoire());
-        int adresseEffB = modeB.obtenirAdresseEffective(adresse, operandeB, mars.getMemoire());
-
-        if (adresseEffA < 0 || adresseEffB < 0 || adresseEffA >= mars.getMemoire().getTaille() || adresseEffB >= mars.getMemoire().getTaille()) {
-            throw new IllegalArgumentException("Adresse invalide pour MOV.");
-        }
-
-        mars.getMemoire().ecrire(adresseEffB, mars.getMemoire().lire(adresseEffA));
-        return true;
-    }*/
 }

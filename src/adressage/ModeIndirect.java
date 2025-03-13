@@ -1,4 +1,6 @@
 package adressage;
+import coreware.*;
+import instruction.*;
 //import coreware.Memoire;
 
 public class ModeIndirect implements ModeAdressage {
@@ -16,5 +18,17 @@ public class ModeIndirect implements ModeAdressage {
 
     public void initialiserOperande(String operande) {
         this.operande = Integer.parseInt(operande);
+    }
+    @Override
+    public int adresseCible(Memoire memoire , int adresse , int operande){
+        int cible = adresse+operande;
+        if (memoire.lire(cible) instanceof DAT){
+            Instruction inst = memoire.lire(cible);
+            int valeurStocker = inst.getOperandeA();
+            return valeurStocker ;
+        }
+        else {
+                throw new IllegalArgumentException("Format d'instruction invalide : ");
+            }
     }
 }

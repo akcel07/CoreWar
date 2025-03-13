@@ -18,8 +18,8 @@ public class UniteControlle{
         int n = 5;
         System.out.println("un test de "+n+" cycle de  ");
         for(int i = 0 ; i<n;i++){
-            parcourireListeProgrammes(liste);
             System.out.println("\nCycle numero "+ i);
+            parcourireListeProgrammes(liste);   
         }
     }
 
@@ -30,9 +30,17 @@ public class UniteControlle{
             ProgrammeRedCode programme = iterator.next();  // Récupérer chaque programme
             int adresse =this.teteDeLaFile(programme);
             Instruction instr = this.memoire.lire(adresse);
-            int prochaineAdresse = instr.execute(memoire,adresse);
+            
+            int prochaineAdresse = instr.execute(memoire,adresse,programme);
+            this.memoire.afficherMemoire();
+            if (prochaineAdresse != -1){
             System.out.println("La prochaine adresse a executer est "+prochaineAdresse);
             this.miseAJourFile(programme,prochaineAdresse);
+            }
+            else{
+                System.out.println("--On va pas remplir la file et on va retirer le premier element ");
+                programme.fileAttente.retirer();
+            }
         }
     }
 
@@ -42,14 +50,14 @@ public class UniteControlle{
     }
     //Mise a jours de la file d'attente de chaque programme 
     public void miseAJourFile(ProgrammeRedCode programme , int prochaineAdresse){
-        if (prochaineAdresse == -1 && programme.fileAttente.estVide()){
-            System.out.println("le programme execute pas DAT 0 \n et la file d'attente de programme est pas vide ");
+        if (prochaineAdresse == -1 || programme.fileAttente.estVide()){
+            //System.out.println("le programme execute pas DAT 0 \n et la file d'attente de programme est pas vide ");
             liste.supprimerProgramme(programme);
-            System.out.println("Programme supprimer ");
+            //System.out.println("Programme supprimer ");
             System.out.println("le programme meure ");
         }
         else{
-            System.out.println("le programme execute pas DAT 0 \n oubien la file d'attente de programme n'est pas vide ");               
+            //System.out.println("le programme execute pas DAT 0 \n oubien la file d'attente de programme n'est pas vide ");               
             programme.fileAttente.ajouter(prochaineAdresse);
             System.out.println("ajouter la prochaine adresse a la file d'attente \n l affichage de la file d attente apres l ajout de la prouchaine adresse ");
             programme.fileAttente.afficher();

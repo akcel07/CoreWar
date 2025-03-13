@@ -8,27 +8,19 @@ public class ADD extends Instruction {
         super(operandeA, operandeB, modeA, modeB);
     }
     
+    
 
     @Override
-    public int execute (Memoire memoire, int adresse ){
-        return 10;
+    public int execute (Memoire memoire, int adresse , ProgrammeRedCode programme){
+        int adresseCible1 =super.modeA.adresseCible(memoire,adresse,operandeA);
+        int adresseCible2 =super.modeB.adresseCible(memoire,adresse,operandeB);
+
+        int valeur1 = memoire.lire(adresseCible1).getOperandeA();
+        int valeur2 = memoire.lire(adresseCible2).getOperandeA();
+
+        int somme = valeur1+valeur2;
+        Instruction inst = new DAT(somme,new ModeDirect(somme),true);
+        memoire.ecrire(adresseCible2 , inst);
+        return adresse + 1;
     }
-   /* @Override
-    public boolean executer(Mars mars, int adresse) {
-        Memoire memoire = mars.getMemoire();
-        int adresseEffA = modeA.obtenirAdresseEffective(adresse, operandeA, memoire);
-        int adresseEffB = modeB.obtenirAdresseEffective(adresse, operandeB, memoire);
-        
-        Instruction instrA = memoire.lire(adresseEffA);
-        Instruction instrB = memoire.lire(adresseEffB);
-        
-        // Vérification si les deux instructions sont bien des instances de DAT
-        if (instrA instanceof DAT && instrB instanceof DAT) {
-            int nouvelleValeur = ((DAT) instrB).getValeur() + ((DAT) instrA).getValeur();
-            ((DAT) instrB).setValeur(nouvelleValeur);
-        } else {
-            return false; // Les instructions ne sont pas des DAT, donc l'addition échoue
-        }
-        return true;
-    }*/
 }

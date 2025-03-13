@@ -67,12 +67,18 @@ public class Interpreteur {
     }
 
     private static ModeAdressage analyserMode(String operande) {
+        if (operande.isEmpty()) {
+            throw new IllegalArgumentException("Opérande vide pour le mode immédiat.");
+        }
         if (operande.startsWith("#")) {
-            return new ModeImmediat();
+            int valeur =Integer.parseInt(operande.replaceAll("[^\\d-]", ""));
+            return new ModeImmediat(valeur);
         } else if (operande.startsWith("@")) {
+            int valeur =Integer.parseInt(operande.replaceAll("[^\\d-]", ""));
             return new ModeIndirect(operande.substring(1));
         } else {
-            return new ModeDirect(operande);
+            int valeur =Integer.parseInt(operande.replaceAll("[^\\d-]", ""));
+            return new ModeDirect(valeur);
         }
     }
 

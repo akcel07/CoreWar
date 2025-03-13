@@ -1,12 +1,13 @@
 package adressage;
-
+import coreware.*;
+import instruction.*;
 
 
 public class ModeDirect implements ModeAdressage {
     private int operande;
 
-    public ModeDirect(String operande) {
-        this.operande = Integer.parseInt(operande);
+    public ModeDirect(int operande) {
+        this.operande = operande;
     }
 
     /*@Override
@@ -14,7 +15,9 @@ public class ModeDirect implements ModeAdressage {
         return this.operande;
     }*/
 
-    public void initialiserOperande(String operande) {
-        this.operande = Integer.parseInt(operande);
+
+    @Override
+    public int adresseCible(Memoire memoire , int adresse , int operande){
+        return adresse+operande ;
     }
 }

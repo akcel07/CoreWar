@@ -29,8 +29,8 @@ public class DAT extends Instruction {
         return parDefaut;
     }
     @Override
-    public int execute(Memoire memoire, int adresse){
+    public int execute(Memoire memoire, int adresse , ProgrammeRedCode programme){
         Instruction inst = memoire.lire(adresse);
-        return 10;
+        return -1;
     }
 }

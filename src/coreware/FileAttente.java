@@ -12,8 +12,8 @@ public class FileAttente {
     }
 
     // Ajouter un entier à la file
-    public void ajouter(int element) {
-        queue.add(element);
+    public void ajouter(int adresse) {
+        queue.add(adresse);
     }
 
     // Retirer un entier de la file

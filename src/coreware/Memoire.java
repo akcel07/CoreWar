@@ -24,7 +24,7 @@ public class Memoire  {
      // Initialise la mémoire avec des instructions DAT par défaut
     private void initialiserMemoire() {
         for (int i = 0; i < TAILLE_MEMOIRE; i++) {
-        this.ecrire(i, new DAT(0, new ModeDirect("0"), true)); // Indique que c'est un DAT par défaut
+        this.ecrire(i, new DAT(0, new ModeDirect(0), true)); // Indique que c'est un DAT par défaut
     }
     }
 
