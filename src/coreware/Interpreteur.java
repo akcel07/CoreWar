@@ -76,10 +76,14 @@ public class Interpreteur {
         } else if (operande.startsWith("@")) {
             int valeur =Integer.parseInt(operande.replaceAll("[^\\d-]", ""));
             return new ModeIndirect(operande.substring(1));
-        } else {
+        } else if (operande.startsWith("<")){
+             int valeur =Integer.parseInt(operande.replaceAll("[^\\d-]", ""));
+            return new PreDecrement(operande.substring(1));
+        } else{
             int valeur =Integer.parseInt(operande.replaceAll("[^\\d-]", ""));
             return new ModeDirect(valeur);
         }
+
     }
 
     public ProgrammeRedCode saisirProgramme(Scanner scanner) {

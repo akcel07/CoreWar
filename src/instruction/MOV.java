@@ -13,9 +13,18 @@ public class MOV extends Instruction {
         int adresseCible1 =super.modeA.adresseCible(memoire,adresse,operandeA);
         int adresseDepot =super.modeB.adresseCible(memoire,adresse,operandeB);
 
-        Instruction instructionACopier = memoire.lire(adresseCible1);
+        if (super.modeA instanceof ModeImmediat) {
+            Instruction instructionACopier = new DAT(operandeA, new ModeDirect(operandeA), true);
+            memoire.ecrire(adresseDepot, instructionACopier);
+        }else {
+            Instruction instructionACopier = memoire.lire(adresseCible1);
+            memoire.ecrire(adresseDepot , instructionACopier);
+        }
+        
+        
 
-        memoire.ecrire(adresseDepot , instructionACopier);
+        
         return adresse + 1;
     }
+    
 }

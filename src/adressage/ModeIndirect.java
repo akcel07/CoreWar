@@ -22,6 +22,7 @@ public class ModeIndirect implements ModeAdressage {
     @Override
     public int adresseCible(Memoire memoire , int adresse , int operande){
         int cible = adresse+operande;
+        System.out.println("aloooooooooo");
         if (memoire.lire(cible) instanceof DAT){
             Instruction inst = memoire.lire(cible);
             int valeurStocker = inst.getOperandeA();

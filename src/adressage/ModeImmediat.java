@@ -4,10 +4,11 @@ import instruction.*;
 //import coreware.Memoire;
 
 public class ModeImmediat implements ModeAdressage {
-    private int operand;
+    private int operande;
 
-    public ModeImmediat(int operand) {
-        this.operand=operand;
+     public ModeImmediat(int operande) {
+        super();
+        this.operande = operande;
     }
 
     @Override
