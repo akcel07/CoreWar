@@ -21,7 +21,7 @@ public class DJN extends Instruction {
                 return adresse + 1;  
             }
         } else {
-            throw new IllegalArgumentException("Erreur : JMZ attend une instruction DAT à l'adresse " + adresseCible2);
+            throw new IllegalArgumentException("Erreur :DJN attend une instruction DAT à l'adresse " + adresseCible2);
         }
     }
 }

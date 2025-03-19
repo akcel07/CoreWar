@@ -21,7 +21,7 @@ public class JMN extends Instruction {
                 return adresse + 1;  
             }
         } else {
-            throw new IllegalArgumentException("Erreur : SLT attend une instruction DAT à l'adresse " + adresseCible2);
+            throw new IllegalArgumentException("Erreur : JMN attend une instruction DAT à l'adresse " + adresseCible2);
             }
         }
 }
