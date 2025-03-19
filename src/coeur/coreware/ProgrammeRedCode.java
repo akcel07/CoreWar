@@ -8,9 +8,15 @@ import coeur.instruction.Instruction;
 import java.util.Iterator;
 
 public class ProgrammeRedCode implements Iterable<Instruction> {
+    public String nom;
     private final ArrayList<Instruction> programme;
     public FileAttente fileAttente ;
 
+    public ProgrammeRedCode(String nom) {
+        this.nom =nom;
+        this.programme = new ArrayList<>();
+        this.fileAttente =new FileAttente();
+    }
     public ProgrammeRedCode() {
         this.programme = new ArrayList<>();
         this.fileAttente =new FileAttente();
@@ -21,6 +27,13 @@ public class ProgrammeRedCode implements Iterable<Instruction> {
         return this.programme;
     }
 
+    public String getNom(){
+        return this.nom;
+    }
+
+    public void setNom(String nom){
+        this.nom=nom;
+    }
     //Iterateur pour gérer la liste
     @Override
     public Iterator<Instruction> iterator() {

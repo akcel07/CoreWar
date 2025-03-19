@@ -7,7 +7,9 @@ import java.util.Scanner;
 
 
 public class Interpreteur {
+
     public ListeProgrammes listeProgrammes;
+    
     public Interpreteur(ListeProgrammes listeProgrammes){
         this.listeProgrammes = listeProgrammes;
         
