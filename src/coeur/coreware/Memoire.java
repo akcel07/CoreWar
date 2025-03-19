@@ -10,7 +10,7 @@ import java.util.*;
 
 
 public class Memoire extends ModeleEcoutable  {
-    private static final int TAILLE_MEMOIRE = 8000;
+    private static final int TAILLE_MEMOIRE = 40;
     private final Instruction[] cellules;
     public ListeProgrammes liste;
 

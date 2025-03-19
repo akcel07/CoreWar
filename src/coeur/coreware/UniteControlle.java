@@ -17,6 +17,7 @@ public class UniteControlle{
         this.liste=liste;
         this.programmeVanqueur=null;
         this.listePerdu = new ArrayList<>();
+        this.executerCycle(this.liste);
     }
 
     public ProgrammeRedCode getVanqueur(){
@@ -24,6 +25,7 @@ public class UniteControlle{
     }
 
     public void executerCycle(ListeProgrammes liste) {
+        System.out.println("la taille de la liste "+liste.size());
     while (liste.size() > 0) {
         parcourireListeProgrammes(liste);
         verifierVainqueur();
@@ -36,8 +38,10 @@ public class UniteControlle{
         while (iterator.hasNext()) {
             ProgrammeRedCode programme = iterator.next();  // Récupérer chaque programme
             if (programme.fileAttente.estVide()){
-                listePerdu.add(programme);
-                iterator.remove();;
+                programme.fileAttente.afficher();
+                System.out.println("erreurs car tout la file d'attente est vide ");
+                //listePerdu.add(programme);
+                iterator.remove();
             }
             else {
             int adresse =programme.fileAttente.retirer();
@@ -47,8 +51,10 @@ public class UniteControlle{
             if (prochaineAdresse != -1){
                 System.out.println("La prochaine adresse a executer est "+prochaineAdresse);
                 programme.fileAttente.ajouter(prochaineAdresse);
+                this.memoire.afficherMemoire();
+                System.out.println("erreur d'affichage memoire ");
             }
-            this.memoire.afficherMemoire();
+            
             }
         }
     }

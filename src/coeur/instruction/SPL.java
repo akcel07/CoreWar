@@ -19,3 +19,4 @@ public class SPL extends Instruction{
         return adresse + 1;
     }
 }
+

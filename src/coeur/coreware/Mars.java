@@ -24,5 +24,8 @@ public class Mars {
     public Memoire getMemoire() {
         return memoire;
     }
+    public UniteControlle getCU(){
+        return this.cu ; 
+    }
 
 }
