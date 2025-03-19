@@ -4,6 +4,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionListener;
 import java.util.Arrays;
+import coeur.coreware.*;
 
 public class Panneau extends JPanel implements Observateur {
     private JTextArea programmeA;
@@ -17,8 +18,10 @@ public class Panneau extends JPanel implements Observateur {
     private JButton reinitialiser;
     private JLabel[] casesMemoire;
     private static final int TAILLE_MEMOIRE = 8000;
-
-    public Panneau() {
+    private Memoire memoire;
+    public Panneau(Memoire memoire) {
+        this.memoire=memoire;
+        this.memoire.ajouterObservateur(this);
         setLayout(new BorderLayout());
 
         // Panneau pour le programme A (gauche)

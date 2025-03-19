@@ -3,6 +3,8 @@ import coeur.adressage.*;
 import coeur.instruction.*;
 import java.util.ArrayList;
 import java.util.Iterator;
+import java.util.List;
+
 
 public class UniteControlle{
     public Memoire memoire;
@@ -18,19 +20,18 @@ public class UniteControlle{
     }
 
     public ProgrammeRedCode getVanqueur(){
-        return this.programmeVanqueur;
+       return this.programmeVanqueur;
     }
 
     public void executerCycle(ListeProgrammes liste) {
-        while (liste.size()>0) {
-            parcourireListeProgrammes(liste);
-            verifierVainqueur();
-        }
-        System.out.println(" Programme gagnant : " + programmeVanqueur.getNom());
+    while (liste.size() > 0) {
+        parcourireListeProgrammes(liste);
+        verifierVainqueur();
     }
+}
 
     //parcourire la liste des programme 
-    public void parcourireListeProgrammes(ListeProgrammes liste){
+   public void parcourireListeProgrammes(ListeProgrammes liste){
         Iterator<ProgrammeRedCode> iterator = liste.iterator();  // Récupérer l'itérateur
         while (iterator.hasNext()) {
             ProgrammeRedCode programme = iterator.next();  // Récupérer chaque programme

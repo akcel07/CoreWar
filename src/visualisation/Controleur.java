@@ -27,42 +27,48 @@ public class Controleur {
 
     }
 
-    public void lancerSimulation() {
-        String programmeA = panneau.getZoneTexteA().getText();
-        String programmeB = panneau.getZoneTexteB().getText();
-        if (enExecution) {
-            System.out.println("La simulation est déjà en cours !");
-            return;
-        }
-
-        if (programmeA.isEmpty() || programmeB.isEmpty()) {
-            System.out.println("Erreur : les deux programmes doivent être saisis avant de lancer la simulation.");
-            return;
-        }
-
-        ProgrammeRedCode progA = interpreteur.textToProgramme(programmeA);
-        ProgrammeRedCode progB = interpreteur.textToProgramme(programmeB);
-
-        listeProgrammes.ajouterProgramme(progA);
-        listeProgrammes.ajouterProgramme(progB);
-
-        enExecution = true;
-        simulationThread = new Thread(() -> {
-            try {
-                System.out.println("Lancement de la simulation...");
-                UniteControlle uniteControlle = new UniteControlle(memoire, listeProgrammes);
-                while (enExecution) {
-                    uniteControlle.executerCycle(listeProgrammes);
-                    Thread.sleep(500);
-                }
-            } catch (InterruptedException e) {
-                System.out.println("Simulation interrompue !");
-            } finally {
-                enExecution = false;
-            }
-        });
-        simulationThread.start();
+   public void lancerSimulation() {
+    String programmeA = panneau.getZoneTexteA().getText();
+    String programmeB = panneau.getZoneTexteB().getText();
+    if (enExecution) {
+        System.out.println("La simulation est déjà en cours !");
+        return;
     }
+
+    if (programmeA.isEmpty() || programmeB.isEmpty()) {
+        System.out.println("Erreur : les deux programmes doivent être saisis avant de lancer la simulation.");
+        return;
+    }
+
+    // Instancier Mars au lieu de ListeProgrammes et UniteControlle
+    Mars mars = new Mars(listeProgrammes);  // Utilisation de Mars pour récupérer la liste et la mémoire
+    ProgrammeRedCode progA = interpreteur.textToProgramme(programmeA);
+    ProgrammeRedCode progB = interpreteur.textToProgramme(programmeB);
+
+    mars.getListeProgrammes().ajouterProgramme(progA);  // Utiliser getListeProgrammes() pour accéder à la liste
+    mars.getListeProgrammes().ajouterProgramme(progB);
+
+    enExecution = true;
+    simulationThread = new Thread(() -> {
+        try {
+            System.out.println("Lancement de la simulation...");
+           // System.out.println("Nombre de programmes dans la liste : " + mars.getListeProgrammes().size());
+            // Mars s'occupe déjà de l'instanciation de UniteControlle, on peut directement l'utiliser
+            while (enExecution) {
+                mars.cu.executerCycle(mars.getListeProgrammes());  // Utilisation de UniteControlle via Mars
+                Thread.sleep(500);
+                
+            }
+
+        } catch (InterruptedException e) {
+            System.out.println("Simulation interrompue !");
+        } finally {
+            enExecution = false;
+        }
+    });
+    simulationThread.start();
+}
+
 
     public void arreterSimulation() {
         enExecution = false;
