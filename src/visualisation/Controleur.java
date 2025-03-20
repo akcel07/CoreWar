@@ -7,31 +7,34 @@ public class Controleur {
     private Thread simulationThread;
     private volatile boolean enExecution;
     public Panneau panneau;
+    public ListeProgrammes liste ;
     public Mars mars;
-     public Controleur(Panneau panneau,Mars mars , Interpreteur interpreteur) {
+     public Controleur( Panneau panneau,Interpreteur interpreteur) {
         this.panneau = panneau;
         this.interpreteur = interpreteur;
-        this.mars = mars;
         // Ajouter l'observateur (la vue)
         //ajouterObservateur(panneau);
 
         // Gérer les événements des boutons
         //panneau.getGenererAButton().addActionListener(e -> genererProgrammes());
         //panneau.getGenererBButton().addActionListener(e -> genererProgrammes());
-        panneau.getLancerButton().addActionListener(e -> lancerSimulation());
-        panneau.getArreterButton().addActionListener(e -> arreterSimulation());
-        panneau.getReinitialiserButton().addActionListener(e -> reinitialiserSimulation());
+        this.panneau.getLancerButton().addActionListener(e -> lancerSimulation());
+        this.panneau.getArreterButton().addActionListener(e -> arreterSimulation());
+        this.panneau.getReinitialiserButton().addActionListener(e -> reinitialiserSimulation());
 
     }
-
+    public Panneau getPanneau(){
+        return this.panneau;
+    }
    public void lancerSimulation() {
-    String programmeA = panneau.getZoneTexteA().getText();
-    String programmeB = panneau.getZoneTexteB().getText();
+    String programmeA = this.panneau.getZoneTexteA().getText();
+    String programmeB = this.panneau.getZoneTexteB().getText();
     ProgrammeRedCode progA = interpreteur.textToProgramme(programmeA);
     ProgrammeRedCode progB = interpreteur.textToProgramme(programmeB);
-
-    this.mars.getListeProgrammes().ajouterProgramme(progA);  // Utiliser getListeProgrammes() pour accéder à la liste
-    this.mars.getListeProgrammes().ajouterProgramme(progB);
+    
+    this.panneau.getMars().getListeProgrammes().ajouterProgramme(progA);  // Utiliser getListeProgrammes() pour accéder à la liste
+    this.panneau.getMars().getListeProgrammes().ajouterProgramme(progB);
+    this.panneau.getMars().getMemoire().remplirMemoire(panneau.getMars().getListeProgrammes());
     if (enExecution) {
         System.out.println("La simulation est déjà en cours !");
         return;
@@ -43,17 +46,17 @@ public class Controleur {
     }
 
     // Instancier Mars au lieu de ListeProgrammes et UniteControlle
-    //Mars this.mars = new Mars(liste);  // Utilisation de Mars pour récupérer la liste et la mémoire
+    //Mars this.panneau.getMars() = new Mars(liste);  // Utilisation de Mars pour récupérer la liste et la mémoire
 
 
     enExecution = true;
     simulationThread = new Thread(() -> {
         try {
             System.out.println("Lancement de la simulation...");
-           // System.out.println("Nombre de programmes dans la liste : " + this.mars.getListeProgrammes().size());
+           // System.out.println("Nombre de programmes dans la liste : " + this.panneau.getMars().getListeProgrammes().size());
             // Mars s'occupe déjà de l'instanciation de UniteControlle, on peut directement l'utiliser
             while (enExecution) {
-                this.mars.getCU().executerCycle(mars.getListeProgrammes());  // Utilisation de UniteControlle via Mars
+                this.panneau.getMars().getCU().executerCycle();  // Utilisation de UniteControlle via Mars
                 Thread.sleep(500);
                 
             }
@@ -87,8 +90,8 @@ public class Controleur {
             }
         }
 
-        this.mars.getMemoire().initialiserMemoire();
-        this.mars.getListeProgrammes().vider();
+        this.panneau.getMars().getMemoire().initialiserMemoire();
+        this.panneau.getMars().getListeProgrammes().vider();
         System.out.println("Simulation réinitialisée.");
     }
 }

@@ -18,10 +18,12 @@ public class Panneau extends JPanel implements Observateur {
     private JButton reinitialiser;
     private JLabel[] casesMemoire;
     private static final int TAILLE_MEMOIRE = 8000;
-    private Memoire memoire;
-    public Panneau(Memoire memoire) {
-        this.memoire=memoire;
-        this.memoire.ajouterObservateur(this);
+    private Mars mars;
+
+
+    public Panneau(Mars mars) {
+        this.mars=mars;
+        this.mars.getMemoire().ajouterObservateur(this);
         setLayout(new BorderLayout());
 
         // Panneau pour le programme A (gauche)
@@ -108,7 +110,9 @@ public class Panneau extends JPanel implements Observateur {
         add(panelGrilleContainer, BorderLayout.CENTER);
         add(panelControle, BorderLayout.SOUTH);
     }
-
+    public Mars getMars(){
+        return this.mars;
+    }
 
     public void mettreAJourCase(int adresse, Color couleur) {
         int index = adresse % TAILLE_MEMOIRE; // Gestion circulaire de la mémoire

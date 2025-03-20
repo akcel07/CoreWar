@@ -11,10 +11,10 @@ public class Mars {
     public ListeProgrammes liste;
     public UniteControlle cu;
 
-    public Mars(ListeProgrammes liste) {
-        this.liste = liste;
-        this.memoire = new Memoire(this.liste);
-        this.cu = new UniteControlle(memoire,liste);
+    public Mars() {
+        this.liste = new ListeProgrammes();
+        this.memoire = new Memoire();
+        this.cu = new UniteControlle(this.memoire,this.liste);
     }
 
     //Getters 
@@ -27,5 +27,7 @@ public class Mars {
     public UniteControlle getCU(){
         return this.cu ; 
     }
+
+    
 
 }

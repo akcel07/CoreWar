@@ -12,22 +12,19 @@ import java.util.*;
 public class Memoire extends ModeleEcoutable  {
     private static final int TAILLE_MEMOIRE = 40;
     private final Instruction[] cellules;
-    public ListeProgrammes liste;
 
-    public Memoire(ListeProgrammes liste) {
+    public Memoire() {
         this.cellules = new Instruction[TAILLE_MEMOIRE];
         initialiserMemoire();
-        this.liste =liste;
-        this.remplirMemoire(this.liste);
     }
 
 
      // Initialise la mémoire avec des instructions DAT par défaut
-   public void initialiserMemoire() {
+    public void initialiserMemoire() {
     for (int i = 0; i < TAILLE_MEMOIRE; i++) {
         cellules[i] = new DAT(0, new ModeDirect(0), true); // On écrit directement sans notifier
     }
-   notifierObservateurs(); // On notifie une seule fois à la fin
+    notifierObservateurs(); // On notifie une seule fois à la fin
 }
 
 

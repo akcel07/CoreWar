@@ -16,18 +16,34 @@ public class UniteControlle{
         this.memoire=memoire;
         this.liste=liste;
         this.programmeVanqueur=null;
-        this.listePerdu = new ArrayList<>();
-        this.executerCycle(this.liste);
     }
+
+        // Getters
+    public Memoire getMemoire() {
+        return memoire;
+    }
+
+    public ListeProgrammes getListe() {
+        return liste;
+    }
+        // Setters
+    public void setMemoire(Memoire memoire) {
+        this.memoire = memoire;
+    }
+
+    public void setListe(ListeProgrammes liste) {
+        this.liste = liste;
+    }
+
 
     public ProgrammeRedCode getVanqueur(){
        return this.programmeVanqueur;
     }
 
-    public void executerCycle(ListeProgrammes liste) {
-        System.out.println("la taille de la liste "+liste.size());
-    while (liste.size() > 0) {
-        parcourireListeProgrammes(liste);
+    public void executerCycle() {
+        System.out.println("la taille de la liste "+this.liste.size());
+    while (this.liste.size() > 0) {
+        parcourireListeProgrammes(this.liste);
         verifierVainqueur();
     }
 }

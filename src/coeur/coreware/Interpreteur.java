@@ -5,10 +5,8 @@ import coeur.instruction.*;
 import java.util.*;
 
 public class Interpreteur {
-    private ListeProgrammes listeProgrammes;
 
-    public Interpreteur(ListeProgrammes listeProgrammes) {
-        this.listeProgrammes = listeProgrammes;
+    public Interpreteur() {
     }
 
     public Instruction creer(String ligne) {
