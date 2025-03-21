@@ -13,14 +13,14 @@ public class UniteControlle{
     public ProgrammeRedCode programmeVanqueur;
     public ArrayList<ProgrammeRedCode> listePerdu;
     private Controleur controleur;
-    public boolean enExecution;
+    public int nombreCycle;
 
     public UniteControlle(Memoire memoire , ListeProgrammes liste){
         this.memoire=memoire;
         this.liste=liste;
         this.controleur = controleur;  
         this.programmeVanqueur=null;
-        this.enExecution=false;
+
           
     }
 
@@ -46,33 +46,17 @@ public class UniteControlle{
        return this.programmeVanqueur;
     }
 
-        //Setters 
-        public void setEnExecution(boolean enExecution){
-            this.enExecution = enExecution;
-        }
 
-    public synchronized void executerCycle(boolean enExecution) {
-        if (!enExecution) {
-            System.out.println("Simulation en pause...");
-            return;
-        }
-        while (this.liste.size() > 0 && enExecution) {
+
+    public void executerCycle(int nombreCycle) {
+        for (int i = 0 ; i< nombreCycle;i++ ) {
             parcourireListeProgrammes(this.liste);
             verifierVainqueur();
-            
-            // Ajoute un mécanisme pour gérer les pauses si nécessaire
-            if (!enExecution) {
-                try {
-                    wait();  // Attend une notification pour reprendre
-                } catch (InterruptedException e) {
-                    Thread.currentThread().interrupt();
-                }
             }
-        }
     }
 
     //parcourire la liste des programme 
-   public void parcourireListeProgrammes(ListeProgrammes liste){
+   public synchronized void parcourireListeProgrammes(ListeProgrammes liste){
         Iterator<ProgrammeRedCode> iterator = liste.iterator();  // Récupérer l'itérateur
         while (iterator.hasNext()) {
             ProgrammeRedCode programme = iterator.next();  // Récupérer chaque programme

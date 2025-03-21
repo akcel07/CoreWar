@@ -5,7 +5,7 @@ import javax.swing.*;
 public class Controleur {
     private Interpreteur interpreteur;
     private Thread simulationThread;
-    public volatile boolean enExecution;
+    public volatile boolean enExecution = true;
     public Panneau panneau;
     public ListeProgrammes liste ;
     public Mars mars ;
@@ -44,53 +44,47 @@ public class Controleur {
          return;
      }
 
-     // Instancier Mars au lieu de ListeProgrammes et UniteControlle
-     //Mars this.panneau.getMars() = new Mars(liste);  // Utilisation de Mars pour récupérer la liste et la mémoire
 
-        enExecution = true;
+
+        this.enExecution = true;
         simulationThread = new Thread(() -> {
             try {
                 System.out.println("Lancement de la simulation...");
-                while (enExecution && !Thread.currentThread().isInterrupted()) {
-                    synchronized (this) {
-                        this.mars.getCU().executerCycle(enExecution);
-                        Thread.sleep(500);
-                    }
+
+                while(this.enExecution ) { 
+                    //System.out.println("Tread en cour d'execution... \n "+enExecution);
+                    this.mars.getCU().executerCycle(2);
+                    Thread.sleep(500);  // Petite pause pour éviter un usage excessif du CPU
                 }
             } catch (InterruptedException e) {
                 System.out.println("Simulation interrompue.");
                 Thread.currentThread().interrupt();  // Restauration de l'état d'interruption
             } finally {
                 System.out.println("Simulation terminée proprement.");
-                enExecution = false;
+                enExecution = false; // Fin de la simulation
             }
         });
-
-        // Démarrer le thread
-        simulationThread.start();
+        simulationThread.start(); // Lancement du thread
+    
     }
 
 
    public synchronized void arreterSimulation() {
-        enExecution = false;
-        this.mars.getCU().executerCycle(enExecution);
+        this.enExecution = false; // Mettre enExecution à false pour arrêter la boucle
+        System.out.println("apres stop \n"+this.enExecution);
         if (simulationThread != null) {
-            simulationThread.interrupt();
-            try {
-                simulationThread.join(); // Attend que le thread se termine proprement
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-            }
+            simulationThread.interrupt(); // Interrompt proprement le thread
         }
         System.out.println("Simulation arrêtée !");
     }
 
     public void reinitialiserSimulation() {
         if (simulationThread != null && simulationThread.isAlive()) {
-            enExecution = false;
+            this.enExecution = false;
             simulationThread.interrupt();
             try {
                 simulationThread.join();
+                this.mars.getMemoire().initialiserMemoire();
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
             }

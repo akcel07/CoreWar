@@ -33,12 +33,13 @@ public class Main {
             String ligne = scanner.nextLine().trim().toLowerCase();
 
             if (ligne.equals("non")) {
-                mars.getMemoire().remplirMemoire(mars.getListeProgrammes());
-                mars.getCU().executerCycle(true);
                 break;
             }
         }
-
+    mars.getMemoire().remplirMemoire(mars.getListeProgrammes());
+    while(true){
+        mars.getCU().executerCycle(5);
+    }
 
     }
 
