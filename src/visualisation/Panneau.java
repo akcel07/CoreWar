@@ -5,6 +5,7 @@ import java.awt.*;
 import java.awt.event.ActionListener;
 import java.util.Arrays;
 import coeur.coreware.*;
+import coeur.instruction.*;
 
 public class Panneau extends JPanel implements Observateur {
     private JTextArea programmeA;
@@ -80,7 +81,7 @@ public class Panneau extends JPanel implements Observateur {
         reinitialiser = new JButton("Réinitialiser");
         panelControle.setPreferredSize(new Dimension(300, 50));
 
-        // Changer la couleur des boutons
+        // Changer la couleur des aboutons
         lancer.setBackground(new Color(0, 100, 0)); // Vert foncé
         lancer.setForeground(Color.WHITE);
 
@@ -151,9 +152,18 @@ public class Panneau extends JPanel implements Observateur {
 
    @Override
     public void mettreAJour() {
-        System.out.println("refrecher");
+        Memoire memoire = mars.getMemoire();
+        for (int i = 0; i < TAILLE_MEMOIRE; i++) {
+            Instruction instr = memoire.lire(i);
+            if (instr instanceof DAT && ((DAT) instr).estParDefaut()) {
+                casesMemoire[i].setBackground(Color.GRAY); // Case vide
+            } else {
+                casesMemoire[i].setBackground(Color.BLACK); // Case occupée
+                casesMemoire[i].setToolTipText("Adresse: " + i + " | " + instr.getClass().getSimpleName());
+            }
+        }
         repaint();
-}
+    }
 
 
   
