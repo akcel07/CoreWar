@@ -53,14 +53,6 @@ public abstract class Instruction {
     public boolean hasSecondOperand() {
         return hasTwoOperands;
     }
-
-    public int getOrigineProgramme() {
-    return origineProgramme;
-    }       
-
-    public void setOrigineProgramme(int origineProgramme) {
-        this.origineProgramme = origineProgramme;
-    }
 }
 
 

@@ -64,9 +64,10 @@ public class UniteControlle{
             Instruction instr = this.memoire.lire(adresse);
             
             int prochaineAdresse = instr.execute(memoire,adresse,programme);
-            if (prochaineAdresse != -1){
-                System.out.println("La prochaine adresse a executer est "+prochaineAdresse);
-                programme.fileAttente.ajouter(prochaineAdresse);
+            int prochaineAdresseNormaliser =this.memoire.normaliserAdresse(prochaineAdresse);
+            if (prochaineAdresseNormaliser != -1){
+                System.out.println("La prochaine adresse a executer est "+prochaineAdresseNormaliser);
+                programme.fileAttente.ajouter(prochaineAdresseNormaliser);
                 this.memoire.afficherMemoire();
                 System.out.println("erreur d'affichage memoire ");
             }

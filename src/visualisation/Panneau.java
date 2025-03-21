@@ -115,11 +115,6 @@ public class Panneau extends JPanel implements Observateur {
         return this.mars;
     }
 
-    public void mettreAJourCase(int adresse, Color couleur) {
-        int index = adresse % TAILLE_MEMOIRE; // Gestion circulaire de la mémoire
-        casesMemoire[index].setBackground(couleur);
-        casesMemoire[index].setToolTipText("Adresse: " + adresse + " | Contenu: Modifié");
-    }
 
     public void mettreAJourInstruction(String instruction) {
         instructionEnCours.setText(instruction);

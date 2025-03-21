@@ -42,7 +42,7 @@ public class Memoire extends ModeleEcoutable  {
     }
 
     // Normalisation d'adresse avec vérification
-    private int normaliserAdresse(int adresse) {
+    public int normaliserAdresse(int adresse) {
         if (adresse < 0) {
             adresse = TAILLE_MEMOIRE + (adresse % TAILLE_MEMOIRE);
         }
