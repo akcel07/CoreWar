@@ -4,6 +4,7 @@ import coeur.instruction.*;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+import visualisation.Controleur;
 
 
 public class UniteControlle{
@@ -11,11 +12,16 @@ public class UniteControlle{
     public ListeProgrammes liste;
     public ProgrammeRedCode programmeVanqueur;
     public ArrayList<ProgrammeRedCode> listePerdu;
+    private Controleur controleur;
+    public boolean enExecution;
 
     public UniteControlle(Memoire memoire , ListeProgrammes liste){
         this.memoire=memoire;
         this.liste=liste;
+        this.controleur = controleur;  
         this.programmeVanqueur=null;
+        this.enExecution=false;
+          
     }
 
         // Getters
@@ -40,13 +46,30 @@ public class UniteControlle{
        return this.programmeVanqueur;
     }
 
-    public void executerCycle() {
-        System.out.println("la taille de la liste "+this.liste.size());
-    while (this.liste.size() > 0) {
-        parcourireListeProgrammes(this.liste);
-        verifierVainqueur();
+        //Setters 
+        public void setEnExecution(boolean enExecution){
+            this.enExecution = enExecution;
+        }
+
+    public synchronized void executerCycle(boolean enExecution) {
+        if (!enExecution) {
+            System.out.println("Simulation en pause...");
+            return;
+        }
+        while (this.liste.size() > 0 && enExecution) {
+            parcourireListeProgrammes(this.liste);
+            verifierVainqueur();
+            
+            // Ajoute un mécanisme pour gérer les pauses si nécessaire
+            if (!enExecution) {
+                try {
+                    wait();  // Attend une notification pour reprendre
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                }
+            }
+        }
     }
-}
 
     //parcourire la liste des programme 
    public void parcourireListeProgrammes(ListeProgrammes liste){
@@ -68,8 +91,8 @@ public class UniteControlle{
             if (prochaineAdresseNormaliser != -1){
                 System.out.println("La prochaine adresse a executer est "+prochaineAdresseNormaliser);
                 programme.fileAttente.ajouter(prochaineAdresseNormaliser);
-                this.memoire.afficherMemoire();
-                System.out.println("erreur d'affichage memoire ");
+                //this.memoire.afficherMemoire();
+                
             }
             
             }
@@ -85,5 +108,5 @@ public class UniteControlle{
         }
     }
 
-    
+
 }

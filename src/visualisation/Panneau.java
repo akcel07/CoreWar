@@ -149,16 +149,18 @@ public class Panneau extends JPanel implements Observateur {
     public void mettreAJour() {
         Memoire memoire = mars.getMemoire();
         for (int i = 0; i < TAILLE_MEMOIRE; i++) {
-            Instruction instr = memoire.lire(i);
-            if (instr instanceof DAT && ((DAT) instr).estParDefaut()) {
-                casesMemoire[i].setBackground(Color.GRAY); // Case vide
+            Instruction inst = memoire.lire(i);
+            if (inst instanceof DAT && ((DAT) inst).estParDefaut()) {
+                casesMemoire[i].setBackground(Color.GRAY);
+                casesMemoire[i].setToolTipText("Adresse: " + i + " | Contenu: Vide"); // Mémoire vide
             } else {
-                casesMemoire[i].setBackground(Color.BLACK); // Case occupée
-                casesMemoire[i].setToolTipText("Adresse: " + i + " | " + instr.getClass().getSimpleName());
+                casesMemoire[i].setBackground(inst.getCouleur());
+                casesMemoire[i].setToolTipText("Adresse: " + i + " | Instruction: " + inst.getClass().getSimpleName());
             }
         }
         repaint();
     }
+
 
 
   

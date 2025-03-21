@@ -34,7 +34,7 @@ public class Main {
 
             if (ligne.equals("non")) {
                 mars.getMemoire().remplirMemoire(mars.getListeProgrammes());
-                mars.getCU().executerCycle();
+                mars.getCU().executerCycle(true);
                 break;
             }
         }

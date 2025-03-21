@@ -5,13 +5,16 @@ import javax.swing.*;
 public class Controleur {
     private Interpreteur interpreteur;
     private Thread simulationThread;
-    private volatile boolean enExecution;
+    public volatile boolean enExecution;
     public Panneau panneau;
     public ListeProgrammes liste ;
-    public Mars mars;
-     public Controleur( Panneau panneau,Interpreteur interpreteur) {
+    public Mars mars ;
+    //private UniteControlle cu;
+     public Controleur( Mars mars ,Panneau panneau,Interpreteur interpreteur) {
+        this.mars = mars ;
         this.panneau = panneau;
         this.interpreteur = interpreteur;
+        //this.cu = new UniteControlle(this.panneau.getMars().getMemoire(), this.panneau.getMars().getListeProgrammes());
         // Ajouter l'observateur (la vue)
         //ajouterObservateur(panneau);
 
@@ -26,55 +29,58 @@ public class Controleur {
     public Panneau getPanneau(){
         return this.panneau;
     }
-   public void lancerSimulation() {
-    String programmeA = this.panneau.getZoneTexteA().getText();
-    String programmeB = this.panneau.getZoneTexteB().getText();
-    ProgrammeRedCode progA = interpreteur.textToProgramme(programmeA);
-    ProgrammeRedCode progB = interpreteur.textToProgramme(programmeB);
-    
-    this.panneau.getMars().getListeProgrammes().ajouterProgramme(progA);  // Utiliser getListeProgrammes() pour accéder à la liste
-    this.panneau.getMars().getListeProgrammes().ajouterProgramme(progB);
-    this.panneau.getMars().getMemoire().remplirMemoire(panneau.getMars().getListeProgrammes());
-    if (enExecution) {
-        System.out.println("La simulation est déjà en cours !");
-        return;
-    }
+    public synchronized void lancerSimulation() {
+     String programmeA = this.panneau.getZoneTexteA().getText();
+     String programmeB = this.panneau.getZoneTexteB().getText();
+     ProgrammeRedCode progA = interpreteur.textToProgramme(programmeA);
+     ProgrammeRedCode progB = interpreteur.textToProgramme(programmeB);
+     
+     this.mars.getListeProgrammes().ajouterProgramme(progA);  // Utiliser getListeProgrammes() pour accéder à la liste
+     this.mars.getListeProgrammes().ajouterProgramme(progB);
+     this.mars.getMemoire().remplirMemoire(this.mars.getListeProgrammes());
 
-    if (programmeA.isEmpty() || programmeB.isEmpty()) {
-        System.out.println("Erreur : les deux programmes doivent être saisis avant de lancer la simulation.");
-        return;
-    }
+     if (programmeA.isEmpty() || programmeB.isEmpty()) {
+         System.out.println("Erreur : les deux programmes doivent être saisis avant de lancer la simulation.");
+         return;
+     }
 
-    // Instancier Mars au lieu de ListeProgrammes et UniteControlle
-    //Mars this.panneau.getMars() = new Mars(liste);  // Utilisation de Mars pour récupérer la liste et la mémoire
+     // Instancier Mars au lieu de ListeProgrammes et UniteControlle
+     //Mars this.panneau.getMars() = new Mars(liste);  // Utilisation de Mars pour récupérer la liste et la mémoire
 
-
-    enExecution = true;
-    simulationThread = new Thread(() -> {
-        try {
-            System.out.println("Lancement de la simulation...");
-           // System.out.println("Nombre de programmes dans la liste : " + this.panneau.getMars().getListeProgrammes().size());
-            // Mars s'occupe déjà de l'instanciation de UniteControlle, on peut directement l'utiliser
-            while (enExecution) {
-                this.panneau.getMars().getCU().executerCycle();  // Utilisation de UniteControlle via Mars
-                Thread.sleep(500);
-                
+        enExecution = true;
+        simulationThread = new Thread(() -> {
+            try {
+                System.out.println("Lancement de la simulation...");
+                while (enExecution && !Thread.currentThread().isInterrupted()) {
+                    synchronized (this) {
+                        this.mars.getCU().executerCycle(enExecution);
+                        Thread.sleep(500);
+                    }
+                }
+            } catch (InterruptedException e) {
+                System.out.println("Simulation interrompue.");
+                Thread.currentThread().interrupt();  // Restauration de l'état d'interruption
+            } finally {
+                System.out.println("Simulation terminée proprement.");
+                enExecution = false;
             }
+        });
 
-        } catch (InterruptedException e) {
-            System.out.println("Simulation interrompue !");
-        } finally {
-            enExecution = false;
-        }
-    });
-    simulationThread.start();
-}
+        // Démarrer le thread
+        simulationThread.start();
+    }
 
 
-    public void arreterSimulation() {
+   public synchronized void arreterSimulation() {
         enExecution = false;
+        this.mars.getCU().executerCycle(enExecution);
         if (simulationThread != null) {
             simulationThread.interrupt();
+            try {
+                simulationThread.join(); // Attend que le thread se termine proprement
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
         }
         System.out.println("Simulation arrêtée !");
     }
@@ -88,10 +94,7 @@ public class Controleur {
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
             }
-        }
-
-        this.panneau.getMars().getMemoire().initialiserMemoire();
-        this.panneau.getMars().getListeProgrammes().vider();
-        System.out.println("Simulation réinitialisée.");
+        } 
     }
 }
+    

@@ -21,16 +21,14 @@ public class PreDecrement implements ModeAdressage {
         this.operande = Integer.parseInt(operande);
     }
     @Override
-    public int adresseCible(Memoire memoire , int adresse , int operande){
-        int cible = adresse+operande-1;
-        System.out.println("aloooooooooo");
-        if (memoire.lire(cible) instanceof DAT){
-            Instruction inst = memoire.lire(cible);
-            int valeurStocker = inst.getOperandeA();
-            return valeurStocker ;
-        }
-        else {
-                throw new IllegalArgumentException("Format d'instruction invalide : ");
-            }
+    public int adresseCible(Memoire memoire, int adresse, int operande) {
+        int cible = (adresse + operande - 1) % memoire.getTaille(); // Modulo pour éviter les débordements
+        System.out.println("Adresse cible après pré-décrément : " + cible);
+
+        // Lire l'instruction en mémoire
+        Instruction inst = memoire.lire(cible);
+
+        // Récupérer l'opérande de l'instruction ciblée (souvent A)
+        return cible; // On retourne l'adresse décrémentée
     }
 }

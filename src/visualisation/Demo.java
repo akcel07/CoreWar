@@ -13,7 +13,7 @@ public class Demo {
  
         
         // Créer le contrôleur et l'associer à la mémoire et à la vue
-        Controleur controleur = new Controleur(panneau,interpreteur);
+        Controleur controleur = new Controleur(mars ,panneau,interpreteur);
         
         // Créer et afficher la fenêtre principale avec le panneau
         FenetrePrincipale fenetre = new FenetrePrincipale(panneau);

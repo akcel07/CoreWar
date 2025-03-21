@@ -4,13 +4,13 @@ import coeur.instruction.*;
 import visualisation.*;
 
 import java.util.*;
-
+import java.awt.Color;
 
 
 
 
 public class Memoire extends ModeleEcoutable  {
-    private static final int TAILLE_MEMOIRE = 40;
+    private static final int TAILLE_MEMOIRE = 8000;
     private final Instruction[] cellules;
 
     public Memoire() {
@@ -79,19 +79,33 @@ public class Memoire extends ModeleEcoutable  {
     }
 
        // Remplir la mémoire avec les programmes de ListeProgrammes
-    public void remplirMemoire(ListeProgrammes liste){
-        Iterator<ProgrammeRedCode> iterator = liste.iterator();  // Récupérer l'itérateur
+    public void remplirMemoire(ListeProgrammes liste) {
+        Iterator<ProgrammeRedCode> iterator = liste.iterator();
+        int numProgramme = 1;  // 1 pour le premier programme, 2 pour le second
+
         while (iterator.hasNext()) {
-            ProgrammeRedCode programme = iterator.next();  // Récupérer chaque programme
-            int pointeur =this.placerProgrammeEnMemoire(programme);  // Placer dans la mémoire
-            System.out.println("Le programme commance à l'adresse : "+pointeur);
-            if (programme.fileAttente.estVide()){
-                programme.fileAttente.ajouter(pointeur);
-                programme.fileAttente.afficher();
-                System.out.println("Adresse "+pointeur+" est ajouter a la fille d'attente ");
+            ProgrammeRedCode programme = iterator.next();
+            int pointeur = this.placerProgrammeEnMemoire(programme);
+            Color couleurProgramme = (numProgramme == 1) ? Color.RED : Color.BLUE;
+
+            int index = 0;
+            Iterator<Instruction> it = programme.iterator();
+            while (it.hasNext()) {
+                Instruction inst = it.next();
+                inst.setOrigineProgramme(numProgramme);
+                inst.setCouleur(couleurProgramme);
+                this.ecrire(pointeur + index, inst);
+                index++;
             }
+
+            if (programme.fileAttente.estVide()) {
+                programme.fileAttente.ajouter(pointeur);
+            }
+
+            numProgramme++; // Alterne entre programme 1 et 2
         }
     }
+
 
     public void afficherMemoire() {
         for (int i = 0; i < TAILLE_MEMOIRE; i++) {
