@@ -1,7 +1,7 @@
 package coeur.instruction;
 import coeur.adressage.*;
 import coeur.coreware.*;
-import coeur.instruction.*;
+
 
 import java.awt.Color;
 
@@ -15,7 +15,7 @@ public abstract class Instruction {
     private boolean hasTwoOperands; // Pour l'affichage CMD
 
     // Constructeur pour les instructions avec 2 opérandes
-    public Instruction(int operandeA, int operandeB, ModeAdressage modeA, ModeAdressage modeB) {
+    public Instruction(int operandeA, int operandeB, ModeAdressage modeA, ModeAdressage modeB, int origineProgramme) {
         this.operandeA = operandeA;
         this.operandeB = operandeB;
         this.modeA = modeA;
@@ -26,7 +26,7 @@ public abstract class Instruction {
     }
 
     // Constructeur pour les instructions avec 1 seul opérande
-    public Instruction(int operandeA, ModeAdressage modeA) {
+    public Instruction(int operandeA, ModeAdressage modeA, int origineProgramme) {
         this.operandeA = operandeA;
         this.modeA = modeA;
         this.origineProgramme = origineProgramme;
@@ -34,7 +34,6 @@ public abstract class Instruction {
         this.hasTwoOperands = false;
     }
 
-    
     // Getters
     public int getOperandeA() {
         return operandeA;
@@ -47,6 +46,7 @@ public abstract class Instruction {
     public ModeAdressage getModeB(){
         return this.modeB;
     }
+
     public int getOperandeB() {
         return operandeB;
     }
@@ -63,21 +63,15 @@ public abstract class Instruction {
         this.origineProgramme = origineProgramme;
         this.couleur = (origineProgramme == 1) ? Color.RED : Color.BLUE; // Mettre à jour la couleur si besoin
     }
+    public int getOrigineProgramme(){
+        return this.origineProgramme;
+    }
 
     public void setCouleur(Color couleur) {
         this.couleur = couleur;
     }
 
-
-
-    public int execute (Memoire memoire,int adresse ,ProgrammeRedCode programme){
+    public int execute(Memoire memoire, int adresse, ProgrammeRedCode programme) {
         return 10;
     }
-
-
-    // Méthode pour savoir quel constructeur a été utilisé
-    //Pour l'affichage sur le CMD 
-    
-
-
 }

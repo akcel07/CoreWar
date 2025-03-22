@@ -11,7 +11,7 @@ public class Main {
         //ListeProgrammes listeProgrammes = new ListeProgrammes();
                 // Initialisation du jeu
         Mars mars = new Mars();
-        Interpreteur inter = new Interpreteur();
+        Interpreteur inter = new Interpreteur(1);
         Scanner scanner = new Scanner(System.in);
         System.out.println("Bienvenue dans CoreWar !");
         int numeroProgramme = 1;

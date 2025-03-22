@@ -1,22 +1,22 @@
 package coeur.instruction;
 
 import coeur.coreware.*;
-import coeur.instruction.*;
 import coeur.adressage.*;
-public class SPL extends Instruction{
-        public SPL(int operandeA,  ModeAdressage modeA) {
-        super(operandeA, modeA);
+
+public class SPL extends Instruction {
+    public SPL(int operandeA, ModeAdressage modeA, int origineProgramme) {
+        super(operandeA, modeA, origineProgramme);
     }
-    
-    
 
     @Override
-    public int execute (Memoire memoire, int adresse , ProgrammeRedCode programme){
-        int adresseCible1 =super.modeA.adresseCible(memoire,adresse,operandeA);
+    public int execute(Memoire memoire, int adresse, ProgrammeRedCode programme) {
+        int adresseCible1 = modeA.adresseCible(memoire, adresse, operandeA);
 
-        programme.fileAttente.ajouter(adresseCible1);
-
+        if (programme.fileAttente.taille() < 1000) {  // Supposons une limite de 1000
+            programme.fileAttente.ajouter(adresseCible1);
+        } else {
+            System.out.println("Impossible d'ajouter un processus, la file d'attente est pleine.");
+        }
         return adresse + 1;
     }
 }
-

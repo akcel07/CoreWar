@@ -22,7 +22,7 @@ public class Memoire extends ModeleEcoutable  {
      // Initialise la mémoire avec des instructions DAT par défaut
     public void initialiserMemoire() {
     for (int i = 0; i < TAILLE_MEMOIRE; i++) {
-        cellules[i] = new DAT(0, new ModeDirect(0), true); // On écrit directement sans notifier
+        cellules[i] = new DAT(0, new ModeDirect(0), true ,1); // On écrit directement sans notifier
     }
     notifierObservateurs(); // On notifie une seule fois à la fin
 }
@@ -92,8 +92,7 @@ public class Memoire extends ModeleEcoutable  {
             Iterator<Instruction> it = programme.iterator();
             while (it.hasNext()) {
                 Instruction inst = it.next();
-                inst.setOrigineProgramme(numProgramme);
-                inst.setCouleur(couleurProgramme);
+                inst.setOrigineProgramme(numProgramme); // Définir l'origine et la couleur
                 this.ecrire(pointeur + index, inst);
                 index++;
             }
@@ -105,8 +104,6 @@ public class Memoire extends ModeleEcoutable  {
             numProgramme++; // Alterne entre programme 1 et 2
         }
     }
-
-
     public void afficherMemoire() {
         for (int i = 0; i < TAILLE_MEMOIRE; i++) {
             Instruction instruction = cellules[i];

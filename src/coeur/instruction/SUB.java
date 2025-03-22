@@ -4,8 +4,8 @@ import coeur.coreware.*;
 import coeur.instruction.*;
 import coeur.adressage.*;
 public class SUB extends Instruction{
-        public SUB(int operandeA, int operandeB, ModeAdressage modeA, ModeAdressage modeB) {
-        super(operandeA, operandeB, modeA, modeB);
+        public SUB(int operandeA, int operandeB, ModeAdressage modeA, ModeAdressage modeB, int origineProgramme) {
+        super(operandeA, operandeB, modeA, modeB, origineProgramme);
     }
     
     
@@ -28,7 +28,7 @@ public class SUB extends Instruction{
              soustraction = valeur1-valeur2;
         }
 
-        Instruction inst = new DAT(soustraction,new ModeDirect(soustraction),true);
+        Instruction inst = new DAT(soustraction, new ModeDirect(soustraction),false, getOrigineProgramme());
         memoire.ecrire(adresseCible2 , inst);
         return adresse + 1;
     }

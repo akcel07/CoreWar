@@ -73,7 +73,7 @@ public class UniteControlle{
             int prochaineAdresse = instr.execute(memoire,adresse,programme);
             int prochaineAdresseNormaliser =this.memoire.normaliserAdresse(prochaineAdresse);
             if (prochaineAdresseNormaliser != -1){
-                //System.out.println("La prochaine adresse a executer est "+prochaineAdresseNormaliser);
+               // System.out.println("La prochaine adresse a executer est "+prochaineAdresseNormaliser);
                 programme.fileAttente.ajouter(prochaineAdresseNormaliser);
                 //this.memoire.afficherMemoire();
                 
