@@ -2,7 +2,6 @@ package visualisation;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ActionListener;
 import java.util.Arrays;
 import coeur.coreware.*;
 import coeur.instruction.*;
@@ -12,8 +11,6 @@ public class Panneau extends JPanel implements Observateur {
     private JTextArea programmeB;
     private JPanel grilleMemoire;
     private JTextArea instructionEnCours;
-    private JButton genererA;
-    private JButton genererB;
     private JButton lancer;
     private JButton arreter;
     private JButton reinitialiser;
@@ -21,30 +18,39 @@ public class Panneau extends JPanel implements Observateur {
     private static final int TAILLE_MEMOIRE = 8000;
     private Mars mars;
 
-
     public Panneau(Mars mars) {
-        this.mars=mars;
+        this.mars = mars;
         this.mars.getMemoire().ajouterObservateur(this);
         setLayout(new BorderLayout());
 
         // Panneau pour le programme A (gauche)
         JPanel panelProgrammeA = new JPanel(new BorderLayout());
-        genererA = new JButton("Générer A");
+        JLabel labelA = new JLabel("Programme A", SwingConstants.CENTER);
+        labelA.setOpaque(true);
+        labelA.setBackground(Color.RED);
+        labelA.setForeground(Color.WHITE);
+        labelA.setFont(new Font("Arial", Font.BOLD, 16));
+        labelA.setPreferredSize(new Dimension(200, 40)); 
+        labelA.setBorder(BorderFactory.createEmptyBorder(10, 0, 10, 0));
         programmeA = new JTextArea(20, 20);
-        panelProgrammeA.add(genererA, BorderLayout.NORTH);
+        panelProgrammeA.add(labelA, BorderLayout.NORTH);
         panelProgrammeA.add(new JScrollPane(programmeA), BorderLayout.CENTER);
-        panelProgrammeA.add(new JLabel("Programme A", SwingConstants.CENTER), BorderLayout.SOUTH);
 
         // Panneau pour le programme B (droite)
         JPanel panelProgrammeB = new JPanel(new BorderLayout());
-        genererB = new JButton("Générer B");
+        JLabel labelB = new JLabel("Programme B", SwingConstants.CENTER);
+        labelB.setOpaque(true);
+        labelB.setBackground(Color.BLUE);
+        labelB.setForeground(Color.WHITE);
+        labelB.setFont(new Font("Arial", Font.BOLD, 16)); // Augmenter la taille du texte
+        labelB.setPreferredSize(new Dimension(200, 40)); // Augmenter la hauteur
+        labelB.setBorder(BorderFactory.createEmptyBorder(10, 0, 10, 0));
         programmeB = new JTextArea(20, 20);
-        panelProgrammeB.add(genererB, BorderLayout.NORTH);
+        panelProgrammeB.add(labelB, BorderLayout.NORTH);
         panelProgrammeB.add(new JScrollPane(programmeB), BorderLayout.CENTER);
-        panelProgrammeB.add(new JLabel("Programme B", SwingConstants.CENTER), BorderLayout.SOUTH);
 
         // Panneau pour la grille mémoire (centre)
-        grilleMemoire = new JPanel(new GridLayout(80, 100, 1, 1)); // Espacement entre cases
+        grilleMemoire = new JPanel(new GridLayout(80, 100, 1, 1)); 
         casesMemoire = new JLabel[TAILLE_MEMOIRE];
         for (int i = 0; i < TAILLE_MEMOIRE; i++) {
             casesMemoire[i] = new JLabel();
@@ -57,7 +63,7 @@ public class Panneau extends JPanel implements Observateur {
         JScrollPane scrollPane = new JScrollPane(grilleMemoire, JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED, JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED);
         scrollPane.setPreferredSize(new Dimension(600, 500));
 
-        // Panneau pour l'instruction en cours (zone de texte stylisée avec label)
+        // Panneau pour l'instruction en cours
         JPanel panelInstruction = new JPanel(new BorderLayout());
         JLabel labelInstruction = new JLabel("Instruction en cours d'exécution", SwingConstants.CENTER);
         instructionEnCours = new JTextArea(1, 50);
@@ -69,7 +75,7 @@ public class Panneau extends JPanel implements Observateur {
         panelInstruction.add(labelInstruction, BorderLayout.NORTH);
         panelInstruction.add(new JScrollPane(instructionEnCours), BorderLayout.CENTER);
 
-        // Panneau pour contenir la grille mémoire et l'instruction
+        // Panneau pour la grille mémoire et l'instruction
         JPanel panelGrilleContainer = new JPanel(new BorderLayout());
         panelGrilleContainer.add(scrollPane, BorderLayout.CENTER);
         panelGrilleContainer.add(panelInstruction, BorderLayout.SOUTH);
@@ -77,17 +83,15 @@ public class Panneau extends JPanel implements Observateur {
         // Panneau de contrôle (bas)
         JPanel panelControle = new JPanel();
         lancer = new JButton("Lancer");
-        arreter = new JButton("Arrêter");
+        arreter = new JButton("Pause");
         reinitialiser = new JButton("Réinitialiser");
         panelControle.setPreferredSize(new Dimension(300, 50));
 
-        // Changer la couleur des aboutons
-        lancer.setBackground(new Color(0, 100, 0)); // Vert foncé
+        // Couleurs des boutons
+        lancer.setBackground(new Color(0, 100, 0)); 
         lancer.setForeground(Color.WHITE);
-
         arreter.setBackground(Color.RED);
-        arreter.setForeground(Color.WHITE); // Texte blanc pour contraster avec le rouge
-
+        arreter.setForeground(Color.WHITE);
         reinitialiser.setBackground(Color.BLUE);
         reinitialiser.setForeground(Color.WHITE);
 
@@ -96,35 +100,23 @@ public class Panneau extends JPanel implements Observateur {
         panelControle.add(arreter);
         panelControle.add(reinitialiser);
 
-        // Action du bouton "Réinitialiser"
-        reinitialiser.addActionListener(e -> {
-            // Réinitialisation de l'état de la mémoire
-            for (JLabel caseMemoire : casesMemoire) {
-                caseMemoire.setBackground(Color.DARK_GRAY); // Remettre les cases à leur couleur initiale
-                caseMemoire.setToolTipText("Adresse: " + Arrays.asList(casesMemoire).indexOf(caseMemoire) + " | Contenu: Vide");
-            }
-        });
 
-        // Ajouter les panneaux à ce panneau principal
+        // Ajouter les panneaux au panneau principal
         this.add(panelProgrammeA, BorderLayout.WEST);
         add(panelProgrammeB, BorderLayout.EAST);
         add(panelGrilleContainer, BorderLayout.CENTER);
         add(panelControle, BorderLayout.SOUTH);
     }
-    public Mars getMars(){
+
+    public Mars getMars() {
         return this.mars;
     }
-
 
     public void mettreAJourInstruction(String instruction) {
         instructionEnCours.setText(instruction);
     }
 
-    // Méthodes pour obtenir les boutons et les zones de texte
-    public JButton getGenererAButton() {
-        return genererA;
-    }
-
+    // Obtenir les boutons et zones de texte
     public JTextArea getZoneTexteA() {
         return programmeA;
     }
@@ -145,14 +137,14 @@ public class Panneau extends JPanel implements Observateur {
         return reinitialiser;
     }
 
-   @Override
+    @Override
     public void mettreAJour() {
         Memoire memoire = mars.getMemoire();
         for (int i = 0; i < TAILLE_MEMOIRE; i++) {
             Instruction inst = memoire.lire(i);
             if (inst instanceof DAT && ((DAT) inst).estParDefaut()) {
                 casesMemoire[i].setBackground(Color.GRAY);
-                casesMemoire[i].setToolTipText("Adresse: " + i + " | Contenu: Vide"); // Mémoire vide
+                casesMemoire[i].setToolTipText("Adresse: " + i + " | Contenu: Vide");
             } else {
                 casesMemoire[i].setBackground(inst.getCouleur());
                 casesMemoire[i].setToolTipText("Adresse: " + i + " | Instruction: " + inst.getClass().getSimpleName());
@@ -160,9 +152,4 @@ public class Panneau extends JPanel implements Observateur {
         }
         repaint();
     }
-
-
-
-  
-
 }
