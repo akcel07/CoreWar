@@ -7,7 +7,10 @@ public class SPL extends Instruction {
     public SPL(int operandeA, ModeAdressage modeA, int origineProgramme) {
         super(operandeA, modeA, origineProgramme);
     }
-
+    @Override
+    public Instruction clone() {
+        return new SPL(this.operandeA, this.modeA, this.getOrigineProgramme());
+    }
     @Override
     public int execute(Memoire memoire, int adresse, ProgrammeRedCode programme) {
         int adresseCible1 = modeA.adresseCible(memoire, adresse, operandeA);

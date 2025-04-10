@@ -10,7 +10,7 @@ public abstract class Instruction {
     protected int operandeB;
     protected ModeAdressage modeA;
     protected ModeAdressage modeB;
-    private int origineProgramme; // 1 ou 2 selon le programme
+    protected int origineProgramme; // 1 ou 2 selon le programme
     private Color couleur; // Couleur associée à l'instruction
     private boolean hasTwoOperands; // Pour l'affichage CMD
 
@@ -74,4 +74,13 @@ public abstract class Instruction {
     public int execute(Memoire memoire, int adresse, ProgrammeRedCode programme) {
         return 10;
     }
+
+    public void setOperandeB(int valeur) {
+        this.operandeB = valeur;
+    }
+    public void setOperandeA(int valeur) {
+        this.operandeA = valeur;
+    }
+    public abstract Instruction clone();
+    
 }

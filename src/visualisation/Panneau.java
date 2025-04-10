@@ -2,7 +2,6 @@ package visualisation;
 
 import javax.swing.*;
 import java.awt.*;
-import java.util.Arrays;
 import coeur.coreware.*;
 import coeur.instruction.*;
 

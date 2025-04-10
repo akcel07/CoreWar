@@ -1,35 +1,46 @@
 package coeur.instruction;
 
 import coeur.coreware.*;
-import coeur.instruction.*;
+
 import coeur.adressage.*;
 public class SUB extends Instruction{
         public SUB(int operandeA, int operandeB, ModeAdressage modeA, ModeAdressage modeB, int origineProgramme) {
         super(operandeA, operandeB, modeA, modeB, origineProgramme);
     }
     
-    
+    @Override
+public Instruction clone() {
+    return new SUB(this.operandeA, this.operandeB, this.modeA, this.modeB, origineProgramme);
+}
+
 
     @Override
-     public int execute (Memoire memoire, int adresse , ProgrammeRedCode programme){
-        int adresseCible1 =super.modeA.adresseCible(memoire,adresse,operandeA);
-        int adresseCible2 =super.modeB.adresseCible(memoire,adresse,operandeB);
+    public int execute(Memoire memoire, int adresse, ProgrammeRedCode programme) {
+        int adresseCible1 = modeA.adresseCible(memoire, adresse, operandeA);
+        int adresseCible2 = modeB.adresseCible(memoire, adresse, operandeB);
 
-        System.out.println("adresse 1 :"+adresseCible1);
-        System.out.println("adresse 2:"+adresseCible2);
+        //System.out.println("adresse 1 :" + adresseCible1);
+        //System.out.println("adresse 2:" + adresseCible2);
+        Instruction instB = memoire.lire(adresseCible2);
+        if (modeA instanceof ModeImmediat) {
+            // Cas 1 : A est immédiat → on ajoute A à B.B
+            int nouveauOperandeB = instB.getOperandeB() - operandeA;
+            instB.setOperandeB(nouveauOperandeB);
+        } else {
+            // Cas 2 : A est une instruction → additionner les champs A et B
+            Instruction instA = memoire.lire(adresseCible1);
 
-        int valeur2 = memoire.lire(adresseCible2).getOperandeA();
-        int soustraction ;
 
-        if (super.modeA instanceof ModeImmediat) {
-             soustraction = adresseCible1-valeur2;
-        }else {
-            int valeur1 = memoire.lire(adresseCible1).getOperandeA();
-             soustraction = valeur1-valeur2;
+            int nouveauA = instB.getOperandeA() - instA.getOperandeA();
+            int nouveauB = instB.getOperandeB() - instA.getOperandeB();
+            
+
+            instB.setOperandeA(nouveauA);
+            instB.setOperandeB(nouveauB);
         }
 
-        Instruction inst = new DAT(soustraction, new ModeDirect(soustraction),false, getOrigineProgramme());
-        memoire.ecrire(adresseCible2 , inst);
+        memoire.ecrire(adresseCible2, instB);
+
         return adresse + 1;
     }
 }

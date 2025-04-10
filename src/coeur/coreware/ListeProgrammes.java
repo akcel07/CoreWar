@@ -1,6 +1,5 @@
 package coeur.coreware;
-import coeur.adressage.*;
-import coeur.instruction.*;
+
 
 import java.util.ArrayList;
 import java.util.Iterator;

@@ -1,7 +1,7 @@
 package coeur.adressage;
 
 import coeur.coreware.*;
-import coeur.instruction.*;
+
 
 
 public class ModeDirect implements ModeAdressage {
@@ -15,7 +15,6 @@ public class ModeDirect implements ModeAdressage {
     public int obtenirAdresseEffective(int adresse, int operande) {
         return this.operande;
     }*/
-
 
     @Override
     public int adresseCible(Memoire memoire , int adresse , int operande){

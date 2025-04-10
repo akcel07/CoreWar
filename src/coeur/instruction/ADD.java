@@ -7,6 +7,10 @@ public class ADD extends Instruction {
     public ADD(int operandeA, int operandeB, ModeAdressage modeA, ModeAdressage modeB, int origineProgramme) {
         super(operandeA, operandeB, modeA, modeB, origineProgramme);
     }
+    @Override
+    public Instruction clone() {
+        return new ADD(this.operandeA, this.operandeB, this.modeA, this.modeB, this.getOrigineProgramme());
+    }
 
     @Override
     public int execute(Memoire memoire, int adresse, ProgrammeRedCode programme) {
@@ -15,19 +19,29 @@ public class ADD extends Instruction {
 
         //System.out.println("adresse 1 :" + adresseCible1);
         //System.out.println("adresse 2:" + adresseCible2);
-
-        int valeur2 = memoire.lire(adresseCible2).getOperandeA();
-        int somme;
-
+        Instruction instB = memoire.lire(adresseCible2);
         if (modeA instanceof ModeImmediat) {
-            somme = adresseCible1 + valeur2;
+            // Cas 1 : A est immédiat → on ajoute A à B.B
+            int nouveauOperandeB = instB.getOperandeB() + operandeA;
+            instB.setOperandeB(nouveauOperandeB);
         } else {
-            int valeur1 = memoire.lire(adresseCible1).getOperandeA();
-            somme = valeur1 + valeur2;
+            // Cas 2 : A est une instruction → additionner les champs A et B
+            Instruction instA = memoire.lire(adresseCible1);
+
+
+            //int nouveauA = instB.getOperandeA() + instA.getOperandeA();
+            int nouveauB = instB.getOperandeB() + instA.getOperandeB();
+            
+
+            //instB.setOperandeA(nouveauA);
+            instB.setOperandeB(nouveauB);
         }
 
-        Instruction inst = new DAT(somme, new ModeDirect(somme), false,getOrigineProgramme());
-        memoire.ecrire(adresseCible2, inst);
+        memoire.ecrire(adresseCible2, instB);
+
+     
+
+
         return adresse + 1;
     }
 }

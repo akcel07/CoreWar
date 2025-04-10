@@ -1,6 +1,7 @@
 package coeur.instruction;
 
 import coeur.coreware.*;
+
 import coeur.adressage.*;
 
 public class DAT extends Instruction {
@@ -16,6 +17,11 @@ public class DAT extends Instruction {
         super(operandeA, modeA, origineProgramme);
         this.parDefaut = parDefaut;
     }
+    @Override
+public Instruction clone() {
+    return new DAT(this.operandeA, this.modeA, this.estParDefaut(), this.origineProgramme);
+}
+
 
     public int getValeur() {
         return operandeA;
@@ -31,6 +37,6 @@ public class DAT extends Instruction {
 
     @Override
     public int execute(Memoire memoire, int adresse, ProgrammeRedCode programme) {
-        return -1;
+        return -8000;
     }
 }

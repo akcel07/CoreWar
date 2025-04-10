@@ -1,19 +1,19 @@
 package coeur.adressage;
 
 import coeur.coreware.*;
-import coeur.instruction.*;
-//import coreware.Memoire;
+
+
 
 public class ModeImmediat implements ModeAdressage {
-    private int operand;
+    private int operande;
 
     public ModeImmediat(int operand) {
-        this.operand=operand;
+        this.operande=operand;
     }
 
     @Override
     public int adresseCible(Memoire memoire , int adresse , int operande){
-        return operande ;
+        return this.operande ;
     }
 
 

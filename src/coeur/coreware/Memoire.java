@@ -11,7 +11,7 @@ import java.awt.Color;
 
 public class Memoire extends ModeleEcoutable  {
     private static final int TAILLE_MEMOIRE = 8000;
-    private final Instruction[] cellules;
+    public Instruction[] cellules;
 
     public Memoire() {
         this.cellules = new Instruction[TAILLE_MEMOIRE];
@@ -49,58 +49,68 @@ public class Memoire extends ModeleEcoutable  {
         return adresse % TAILLE_MEMOIRE;
     }
        // Place un programme en mémoire et retourne l'adresse de départ
-    public int placerProgrammeEnMemoire(ProgrammeRedCode programme) {
-        int adresseDepart;
-        //System.out.println("ca passe il virifie si cette zonne est occuper ");
-        do {
-            adresseDepart = new Random().nextInt(TAILLE_MEMOIRE);
+       public int placerProgrammeEnMemoire(ProgrammeRedCode programme) {
+        int tailleProgramme = programme.getSizeOfProgramme();
+        int maxEssais = TAILLE_MEMOIRE / 2; // Évite les boucles inutiles
+        Random random = new Random();
+        HashSet<Integer> positionsTestees = new HashSet<>(); // Pour éviter les doublons
+    
+        int essais = 0;
+        while (essais < maxEssais) {
+            int adresseDepart = random.nextInt(TAILLE_MEMOIRE);
+            
+            // Vérifie si cette adresse a déjà été testée
+            if (positionsTestees.contains(adresseDepart)) continue;
+            positionsTestees.add(adresseDepart);
+    
+            if (!zoneMemoireOccupee(adresseDepart, tailleProgramme)) {
+                int index = 0;
+                Iterator<Instruction> it = programme.iterator();
+                while (it.hasNext()) {
+                    this.ecrire(adresseDepart + index, it.next());
+                    index++;
+                }
+                return adresseDepart;
+            }
+            essais++;
         }
-         while (zoneMemoireOccupee(adresseDepart, programme.getSizeOfProgramme()));
-        
-        int index = 0;
-        Iterator<Instruction> it = programme.iterator();
-        while (it.hasNext()) {
-            this.ecrire(adresseDepart + index, it.next());
-            index++;
-        }
-
-        return adresseDepart;
+    
+        throw new RuntimeException("Pas d’espace libre pour placer le programme !");
     }
-
+    
     private boolean zoneMemoireOccupee(int adresse, int taille) {
         for (int i = 0; i < taille; i++) {
-            Instruction instruction = this.lire(adresse);
-            // Vérifie si l'instruction n'est pas un DAT 0 "par défaut"
+            Instruction instruction = this.lire((adresse + i) % TAILLE_MEMOIRE); // Wrap-around
             if (!(instruction instanceof DAT && ((DAT) instruction).estParDefaut())) {
-                return true; // Zone occupée
-                }
+                return true;
             }
+        }
         return false;
     }
-
-       // Remplir la mémoire avec les programmes de ListeProgrammes
+    
+    // Remplir la mémoire avec les programmes
     public void remplirMemoire(ListeProgrammes liste) {
         Iterator<ProgrammeRedCode> iterator = liste.iterator();
-        int numProgramme = 1;  // 1 pour le premier programme, 2 pour le second
-
+        int numProgramme = 1; // 1 pour le premier programme, 2 pour le second
+    
         while (iterator.hasNext()) {
             ProgrammeRedCode programme = iterator.next();
             int pointeur = this.placerProgrammeEnMemoire(programme);
-            Color couleurProgramme = (numProgramme == 1) ? Color.RED : Color.BLUE;
-
+            Color color = (numProgramme == 1) ? Color.RED : Color.BLUE;
+    
             int index = 0;
             Iterator<Instruction> it = programme.iterator();
             while (it.hasNext()) {
                 Instruction inst = it.next();
-                inst.setOrigineProgramme(numProgramme); // Définir l'origine et la couleur
+                inst.setOrigineProgramme(numProgramme);
                 this.ecrire(pointeur + index, inst);
                 index++;
             }
-
+    
             if (programme.fileAttente.estVide()) {
                 programme.fileAttente.ajouter(pointeur);
             }
-
+    
             numProgramme++; // Alterne entre programme 1 et 2
         }
     }

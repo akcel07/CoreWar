@@ -2,8 +2,6 @@
 package coeur.coreware;
 
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
 import coeur.instruction.Instruction;
 import java.util.Iterator;
 

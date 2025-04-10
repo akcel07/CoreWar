@@ -1,6 +1,6 @@
 package visualisation;
 import coeur.coreware.*;
-import javax.swing.*;
+
 
 public class Controleur {
     private Interpreteur interpreteur;
@@ -53,7 +53,7 @@ public class Controleur {
                 System.out.println("Reprise de la simulation...");
                 while (this.enExecution) {
                     this.mars.getCU().executerCycle(2);
-                    Thread.sleep(50);
+                    Thread.sleep(10);
                 }
             } catch (InterruptedException e) {
                 System.out.println("Simulation interrompue.");

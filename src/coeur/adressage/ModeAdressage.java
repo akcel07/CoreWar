@@ -1,7 +1,7 @@
 package coeur.adressage;
 
 import coeur.coreware.*;
-import coeur.instruction.*;
+
 
 public interface  ModeAdressage {
 

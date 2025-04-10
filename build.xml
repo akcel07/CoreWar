@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="MonProjetJava" default="run" basedir=".">
+
+    <!-- Définition des chemins -->
+    <property name="src.dir" value="src"/>
+    <property name="build.dir" value="build"/>
+    <property name="bin.dir" value="${build.dir}"/>
+    
+    <!-- Création des répertoires nécessaires -->
+    <target name="init">
+        <mkdir dir="${bin.dir}"/>
+    </target>
+    
+    <!-- Compilation des fichiers sources -->
+    <target name="compile" depends="init">
+        <javac source="11" target="11" srcdir="${src.dir}" destdir="${bin.dir}" includeantruntime="false"/>
+    </target>
+    
+    <!-- Exécution de Demo.java -->
+    <target name="run" depends="compile">
+        <java classname="visualisation.Demo" fork="true">
+            <classpath>
+                <pathelement path="${bin.dir}"/>
+            </classpath>
+        </java>
+    </target>
+    
+    <!-- Nettoyage des fichiers compilés -->
+    <target name="clean">
+        <delete dir="${build.dir}"/>
+    </target>
+    
+</project>
+

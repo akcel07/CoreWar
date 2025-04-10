@@ -7,6 +7,10 @@ public class JMN extends Instruction {
     public JMN(int operandeA, int operandeB, ModeAdressage modeA, ModeAdressage modeB, int origineProgramme) {
         super(operandeA, operandeB, modeA, modeB, origineProgramme);
     }
+    @Override
+    public Instruction clone() {
+        return new JMN(this.operandeA, this.operandeB, this.modeA, this.modeB, this.getOrigineProgramme());
+    }
 
     @Override
     public int execute(Memoire memoire, int adresse, ProgrammeRedCode programme) {

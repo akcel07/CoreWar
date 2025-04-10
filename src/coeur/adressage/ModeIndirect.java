@@ -5,7 +5,7 @@ import coeur.instruction.*;
 //import coreware.Memoire;
 
 public class ModeIndirect implements ModeAdressage {
-    private int operande;
+    public int operande;
 
     public ModeIndirect(String operande) {
         super();
@@ -22,14 +22,9 @@ public class ModeIndirect implements ModeAdressage {
     }
     @Override
     public int adresseCible(Memoire memoire , int adresse , int operande){
-        int cible = adresse+operande;
-        if (memoire.lire(cible) instanceof DAT){
+            int cible = adresse+operande;
             Instruction inst = memoire.lire(cible);
-            int valeurStocker = inst.getOperandeA();
-            return valeurStocker ;
-        }
-        else {
-                throw new IllegalArgumentException("Format d'instruction invalide : ");
-            }
+            int valeurStocker = inst.getOperandeB();
+            return valeurStocker+cible;
     }
 }
