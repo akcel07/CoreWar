@@ -10,37 +10,39 @@ public class SUB extends Instruction{
     
     @Override
 public Instruction clone() {
-    return new SUB(this.operandeA, this.operandeB, this.modeA, this.modeB, origineProgramme);
+    return new SUB(this.operandeA, this.operandeB, this.modeA.clone(), this.modeB.clone(), origineProgramme);
 }
 
 
-    @Override
-    public int execute(Memoire memoire, int adresse, ProgrammeRedCode programme) {
-        int adresseCible1 = modeA.adresseCible(memoire, adresse, operandeA);
-        int adresseCible2 = modeB.adresseCible(memoire, adresse, operandeB);
+@Override
+public int execute(Memoire memoire, int adresse, ProgrammeRedCode programme) {
+    int adresseCibleA = modeA.adresseCible(memoire, adresse, operandeA);
+    int adresseCibleB = modeB.adresseCible(memoire, adresse, operandeB);
 
-        //System.out.println("adresse 1 :" + adresseCible1);
-        //System.out.println("adresse 2:" + adresseCible2);
-        Instruction instB = memoire.lire(adresseCible2);
-        if (modeA instanceof ModeImmediat) {
-            // Cas 1 : A est immédiat → on ajoute A à B.B
-            int nouveauOperandeB = instB.getOperandeB() - operandeA;
-            instB.setOperandeB(nouveauOperandeB);
-        } else {
-            // Cas 2 : A est une instruction → additionner les champs A et B
-            Instruction instA = memoire.lire(adresseCible1);
+    Instruction cible = memoire.lire(adresseCibleB);
 
-
-            int nouveauA = instB.getOperandeA() - instA.getOperandeA();
-            int nouveauB = instB.getOperandeB() - instA.getOperandeB();
-            
-
-            instB.setOperandeA(nouveauA);
-            instB.setOperandeB(nouveauB);
-        }
-
-        memoire.ecrire(adresseCible2, instB);
-
-        return adresse + 1;
+    if (modeA instanceof ModeImmediat) {
+        // Cas 1 : A immédiat → B.B - A
+        int nouveauB = cible.getOperandeB() - operandeA;
+        cible.setOperandeB(nouveauB);
+    } else {
+        // Cas 2 : B = B - A (champ A et B)
+        Instruction source = memoire.lire(adresseCibleA);
+        int nouveauA = cible.getOperandeA() - source.getOperandeA();
+        int nouveauB = cible.getOperandeB() - source.getOperandeB();
+        cible.setOperandeA(nouveauA);
+        cible.setOperandeB(nouveauB);
     }
+
+    // Met à jour l'origine et la coloration si DAT
+    cible.setOrigineProgramme(this.origineProgramme);
+    if (cible instanceof DAT) {
+        ((DAT) cible).setParDefaut(false);
+    }
+
+    memoire.ecrire(adresseCibleB, cible);
+
+    return adresse + 1;
+}
+
 }

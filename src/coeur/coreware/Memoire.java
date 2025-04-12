@@ -9,8 +9,9 @@ import java.awt.Color;
 
 
 
+
 public class Memoire extends ModeleEcoutable  {
-    private static final int TAILLE_MEMOIRE = 8000;
+    private static final int TAILLE_MEMOIRE = 40;
     public Instruction[] cellules;
 
     public Memoire() {
@@ -19,13 +20,13 @@ public class Memoire extends ModeleEcoutable  {
     }
 
 
-     // Initialise la mémoire avec des instructions DAT par défaut
     public void initialiserMemoire() {
-    for (int i = 0; i < TAILLE_MEMOIRE; i++) {
-        cellules[i] = new DAT(0, new ModeDirect(0), true ,1); // On écrit directement sans notifier
+        for (int i = 0; i < TAILLE_MEMOIRE; i++) {
+            cellules[i] = new DAT(0, 0,new ModeDirect(0), new ModeDirect(0), true, 1);
+        }
+        notifierObservateurs(); // On notifie une seule fois à la fin
     }
-    notifierObservateurs(); // On notifie une seule fois à la fin
-}
+
 
 
     // Écriture en mémoire
@@ -117,16 +118,26 @@ public class Memoire extends ModeleEcoutable  {
     public void afficherMemoire() {
         for (int i = 0; i < TAILLE_MEMOIRE; i++) {
             Instruction instruction = cellules[i];
-
-                String instructionStr = instruction.getClass().getSimpleName();
-                if (instruction.hasSecondOperand()) {
-                    instructionStr += " " + instruction.getOperandeA() + " " + instruction.getOperandeB();
-                } else {
-                    instructionStr += " " + instruction.getOperandeA();
-                }
-                System.out.println(i + " : " + instructionStr);
+            String instructionStr = instruction.getClass().getSimpleName().toUpperCase();
+    
+            String affA = formatOperande(instruction.getModeA(), instruction.getOperandeA());
             
+            if (instruction.hasSecondOperand()) {
+                String affB = formatOperande(instruction.getModeB(), instruction.getOperandeB());
+                instructionStr += " " + affA + " " + affB;
+            } else {
+                instructionStr += " " + affA;
+            }
+    
+            System.out.println(i + " : " + instructionStr);
         }
+    }
+    
+    private String formatOperande(ModeAdressage mode, int operande) {
+        if (mode instanceof ModeImmediat) return "#" + operande;
+        if (mode instanceof ModeIndirect) return "@" + operande;
+        if (mode instanceof PreDecrement) return "<" + operande;
+        return String.valueOf(operande); // direct ou autre
     }
 
     public int getTaille() {

@@ -9,21 +9,33 @@ public class CMP extends Instruction {
     }
     @Override
     public Instruction clone() {
-        return new CMP(this.operandeA, this.operandeB, this.modeA, this.modeB, this.getOrigineProgramme());
+        return new CMP(this.operandeA, this.operandeB, this.modeA.clone(), this.modeB.clone(), this.getOrigineProgramme());
     }
 
     @Override
     public int execute(Memoire memoire, int adresse, ProgrammeRedCode programme) {
-        int adresseCible1 = modeA.adresseCible(memoire, adresse, operandeA);
-        int adresseCible2 = modeB.adresseCible(memoire, adresse, operandeB);
+        boolean sontEgaux;
 
-        int valeur1 = memoire.lire(adresseCible1).getOperandeA();
-        int valeur2 = memoire.lire(adresseCible2).getOperandeA();
-
-        if (valeur1 == valeur2) {
-            return adresse + 2;
+        if (modeA instanceof ModeImmediat) {
+            // Cas 1 : comparaison valeur immédiate vs champ B de l'instruction pointée par B
+            int adresseB = modeB.adresseCible(memoire, adresse, operandeB);
+            Instruction instrB = memoire.lire(adresseB);
+            sontEgaux = (this.operandeA == instrB.getOperandeB());
         } else {
-            return adresse + 1;
+            // Cas 2 : comparaison de deux instructions entières
+            int adresseA = modeA.adresseCible(memoire, adresse, operandeA);
+            int adresseB = modeB.adresseCible(memoire, adresse, operandeB);
+            Instruction instrA = memoire.lire(adresseA);
+            Instruction instrB = memoire.lire(adresseB);
+            sontEgaux = instrA.equals(instrB);
+        }
+
+        if (sontEgaux) {
+            // Sauter l'instruction suivante
+            return (adresse + 2) % memoire.getTaille();
+        } else {
+            // Continuer normalement
+            return (adresse + 1) % memoire.getTaille();
         }
     }
 }

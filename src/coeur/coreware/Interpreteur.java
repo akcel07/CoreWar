@@ -12,7 +12,6 @@ public class Interpreteur {
         this.origineProgramme = origineProgramme;
     }
 
-
     public Instruction creer(String ligne) {
         if (ligne == null || ligne.trim().isEmpty()) {
             throw new IllegalArgumentException("La ligne ne peut pas être vide.");
@@ -26,36 +25,34 @@ public class Interpreteur {
 
         String opcode = parties[0].toUpperCase();
         String[] operandes = Arrays.copyOfRange(parties, 1, parties.length);
+
+        // ✅ MODIF 1 : compléter automatiquement un opérande manquant
+        if (operandes.length == 1) {
+            operandes = new String[] { operandes[0], "0" };
+        }
+
         System.out.println("OpCode : " + opcode);
         System.out.println("Opérandes : " + Arrays.toString(operandes));
 
         try {
-            // Charger la classe correspondant à l'opcode
+            // Chargement dynamique de la classe de l'instruction
             Class<?> classe = Class.forName("coeur.instruction." + opcode);
             System.out.println("Classe chargée : " + classe.getName());
 
-            // Créer l'instruction en fonction du nombre d'opérandes
-            Instruction instruction;
-            if (operandes.length == 1) {
-                ModeAdressage modeA = analyserMode(operandes[0]);
-                int valeurA = extraireValeur(operandes[0]);
+            // ✅ MODIF 2 : on suppose toujours 2 opérandes
+            ModeAdressage modeA = analyserMode(operandes[0]);
+            ModeAdressage modeB = analyserMode(operandes[1]);
 
-                instruction = (Instruction) classe.getDeclaredConstructor(int.class, ModeAdressage.class, int.class)
-                        .newInstance(valeurA, modeA, origineProgramme);
-            } else if (operandes.length == 2) {
-                ModeAdressage modeA = analyserMode(operandes[0]);
-                ModeAdressage modeB = analyserMode(operandes[1]);
+            int valeurA = extraireValeur(operandes[0]);
+            int valeurB = extraireValeur(operandes[1]);
 
-                int valeurA = extraireValeur(operandes[0]);
-                int valeurB = extraireValeur(operandes[1]);
-
-                instruction = (Instruction) classe.getDeclaredConstructor(int.class, int.class, ModeAdressage.class, ModeAdressage.class, int.class)
-                        .newInstance(valeurA, valeurB, modeA, modeB, origineProgramme);
-            } else {
-                throw new IllegalArgumentException("Format d'instruction invalide : " + ligne);
-            }
+            // ✅ MODIF 3 : appel au constructeur à 5 arguments (toujours 2 opérandes)
+            Instruction instruction = (Instruction) classe.getDeclaredConstructor(
+                int.class, int.class, ModeAdressage.class, ModeAdressage.class, int.class
+            ).newInstance(valeurA, valeurB, modeA, modeB, origineProgramme);
 
             return instruction;
+
         } catch (ClassNotFoundException e) {
             System.err.println("Erreur : L'instruction '" + opcode + "' n'existe pas.");
         } catch (NumberFormatException e) {
@@ -70,9 +67,6 @@ public class Interpreteur {
 
     /**
      * Analyse un opérande pour déterminer son mode d'adressage.
-     *
-     * @param operande L'opérande à analyser.
-     * @return Le mode d'adressage correspondant.
      */
     private static ModeAdressage analyserMode(String operande) {
         if (operande == null || operande.isEmpty()) {
@@ -92,25 +86,19 @@ public class Interpreteur {
 
     /**
      * Extrait la valeur numérique d'un opérande en ignorant les symboles.
-     *
-     * @param operande L'opérande à analyser.
-     * @return La valeur numérique extraite.
      */
     private static int extraireValeur(String operande) {
-        String valeurStr = operande.replaceAll("[^\\d-]", ""); // Supprime tout sauf les chiffres et le '-'
+        String valeurStr = operande.replaceAll("[^\\d-]", ""); // Garde les chiffres et le "-"
         return valeurStr.isEmpty() ? 0 : Integer.parseInt(valeurStr);
     }
 
     /**
      * Convertit un texte en programme RedCode.
-     *
-     * @param text Le texte contenant les instructions RedCode.
-     * @return Le programme RedCode créé.
      */
     public ProgrammeRedCode textToProgramme(String text) {
         ProgrammeRedCode programme = new ProgrammeRedCode();
 
-        for (String ligne : text.split("\n")) {
+        for (String ligne : text.split("\\n")) {
             ligne = ligne.trim();
             if (ligne.isEmpty()) continue;
 
@@ -126,9 +114,7 @@ public class Interpreteur {
     }
 
     /**
-     * Demande à l'utilisateur d'entrer un programme RedCode via la console.
-     *
-     * @return Le programme RedCode créé.
+     * Saisie interactive d'un programme via la console.
      */
     public ProgrammeRedCode saisirProgramme() {
         Scanner scanner = new Scanner(System.in);

@@ -5,23 +5,23 @@ import coeur.coreware.*;
 import coeur.adressage.*;
 
 public class DAT extends Instruction {
-    private boolean parDefaut; // Indicateur pour différencier les DAT initiaux
+    private boolean parDefaut; // Indique si l'instruction est une cellule vide initiale
 
-    public DAT(int operandeA, ModeAdressage modeA, int origineProgramme) {
-        super(operandeA, modeA, origineProgramme);
-        this.parDefaut = false; // Par défaut, un DAT appartient à un programme
+    public DAT(int operandeA, int operandeB, ModeAdressage modeA, ModeAdressage modeB, int origineProgramme) {
+        super(operandeA, operandeB, modeA, modeB, origineProgramme);
+        this.parDefaut = false;
     }
 
-    // Constructeur spécial pour la mémoire initiale
-    public DAT(int operandeA, ModeAdressage modeA, boolean parDefaut, int origineProgramme) {
-        super(operandeA, modeA, origineProgramme);
+    // Constructeur pour initialiser une case mémoire "vide"
+    public DAT(int operandeA, int operandeB, ModeAdressage modeA, ModeAdressage modeB, boolean parDefaut,int origineProgramme) {
+        super(operandeA, operandeB, modeA, modeB, origineProgramme);
         this.parDefaut = parDefaut;
     }
-    @Override
-public Instruction clone() {
-    return new DAT(this.operandeA, this.modeA, this.estParDefaut(), this.origineProgramme);
-}
 
+    @Override
+    public Instruction clone() {
+        return new DAT(this.operandeA, this.operandeB, this.modeA.clone(), this.modeB.clone(), this.origineProgramme);
+    }
 
     public int getValeur() {
         return operandeA;
@@ -34,6 +34,11 @@ public Instruction clone() {
     public boolean estParDefaut() {
         return parDefaut;
     }
+
+    public void setParDefaut(boolean parDefaut) {
+        this.parDefaut = parDefaut;
+    }
+
 
     @Override
     public int execute(Memoire memoire, int adresse, ProgrammeRedCode programme) {

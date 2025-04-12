@@ -16,5 +16,10 @@ public class ModeImmediat implements ModeAdressage {
         return this.operande ;
     }
 
+    @Override
+    public ModeAdressage clone() {
+        return new ModeImmediat(this.operande);
+    }
+
 
 }

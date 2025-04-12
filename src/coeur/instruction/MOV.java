@@ -9,7 +9,7 @@ public class MOV extends Instruction {
     }
     @Override
 public Instruction clone() {
-    return new MOV(this.operandeA, this.operandeB, this.modeA, this.modeB, this.origineProgramme);
+    return new MOV(this.operandeA, this.operandeB, this.modeA.clone(), this.modeB.clone(), this.origineProgramme);
 }
 
 
@@ -18,17 +18,21 @@ public Instruction clone() {
         int adresseCible1 = modeA.adresseCible(memoire, adresse, this.operandeA);
         int adresseDepot = modeB.adresseCible(memoire, adresse, this.operandeB);
 
-        System.out.println("adresseCible1 :" +adresseCible1);
-        System.out.println("adresseDepot :" +adresseDepot);
+        ///System.out.println("adresseCible1 :" +adresseCible1);
+        //System.out.println("adresseDepot :" +adresseDepot);
 
         if (modeA instanceof ModeImmediat) {
             Instruction instB = memoire.lire(adresseDepot);
+            if (instB instanceof DAT) {
+                ((DAT) instB).setParDefaut(false); // sinon affiché gris !
+            }
             instB.setOperandeB(operandeA);
+            instB.setOrigineProgramme(this.origineProgramme); 
             memoire.ecrire(adresseDepot, instB);
         } else {
             Instruction instructionACopier = memoire.lire(adresseCible1).clone();
+            instructionACopier.setOrigineProgramme(this.origineProgramme);
             memoire.ecrire(adresseDepot, instructionACopier);
-            System.out.println("le contenu de la celulle est :" +memoire.cellules[0]);
            
             
         }

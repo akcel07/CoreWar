@@ -9,24 +9,40 @@ public class DJN extends Instruction {
     }
     @Override
     public Instruction clone() {
-        return new DJN(this.operandeA, this.operandeB, this.modeA, this.modeB, this.getOrigineProgramme());
+        return new DJN(this.operandeA, this.operandeB, this.modeA.clone(), this.modeB.clone(), this.getOrigineProgramme());
     }
 
     @Override
     public int execute(Memoire memoire, int adresse, ProgrammeRedCode programme) {
-        int adresseSuivante = super.modeA.adresseCible(memoire, adresse, operandeA);
-        int adresseCible2 = super.modeB.adresseCible(memoire, adresse, operandeB) - 1;
+        int valeur;
 
-        Instruction inst1 = memoire.lire(adresseCible2);
-
-    if (inst1 instanceof DAT) {
-            if (((DAT) inst1).getValeur() == 0) {
-                return adresseSuivante;
-            } else {
-                return adresse + 1;  
-            }
+        if (modeB instanceof ModeImmediat) {
+            this.operandeB--;  // décrémentation locale
+            valeur = this.operandeB;
         } else {
-            throw new IllegalArgumentException("Erreur : DJN attend une instruction DAT à l'adresse " + adresseCible2);
+            int adresseB = modeB.adresseCible(memoire, adresse, operandeB);
+            Instruction instrB = memoire.lire(adresseB);
+
+            // Décrémenter son champ B
+            int nouveauB = instrB.getOperandeB() - 1;
+            instrB.setOperandeB(nouveauB);
+
+            // Mise à jour de l’origine et affichage couleur
+            instrB.setOrigineProgramme(this.origineProgramme);
+            if (instrB instanceof DAT) {
+                ((DAT) instrB).setParDefaut(false);
+            }
+
+            memoire.ecrire(adresseB, instrB); // Notifie les observateurs
+            valeur = nouveauB;
+        }
+
+        if (valeur != 0) {
+            int adresseA = modeA.adresseCible(memoire, adresse, operandeA);
+            return adresseA; // saut vers A
+        } else {
+            return (adresse + 1) % memoire.getTaille(); // continue
         }
     }
+
 }

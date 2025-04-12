@@ -9,24 +9,20 @@ public class JMN extends Instruction {
     }
     @Override
     public Instruction clone() {
-        return new JMN(this.operandeA, this.operandeB, this.modeA, this.modeB, this.getOrigineProgramme());
+        return new JMN(this.operandeA, this.operandeB, this.modeA.clone(), this.modeB.clone(), this.getOrigineProgramme());
     }
 
     @Override
     public int execute(Memoire memoire, int adresse, ProgrammeRedCode programme) {
-        int adresseSuivante = modeA.adresseCible(memoire, adresse, operandeA);
-        int adresseCible2 = modeB.adresseCible(memoire, adresse, operandeB);
+        int adresseB = modeB.adresseCible(memoire, adresse, operandeB);
+        Instruction instructionB = memoire.lire(adresseB);
 
-        Instruction inst1 = memoire.lire(adresseCible2);
-
-        if (inst1 instanceof DAT) {
-            if (((DAT) inst1).getValeur() != 0) {
-                return adresseSuivante;
-            } else {
-                return adresse + 1;
-            }
+        // Si le champ B de l'instruction pointée n'est PAS zéro
+        if (instructionB.getOperandeB() != 0) {
+            int adresseA = modeA.adresseCible(memoire, adresse, operandeA);
+            return adresseA;
         } else {
-            throw new IllegalArgumentException("Erreur : JMN attend une instruction DAT à l'adresse " + adresseCible2);
+            return (adresse + 1) % memoire.getTaille();
         }
     }
 }

@@ -9,24 +9,29 @@ public class SLT extends Instruction {
     }
     @Override
     public Instruction clone() {
-        return new SLT(this.operandeA, this.operandeB, this.modeA, this.modeB, this.getOrigineProgramme());
+        return new SLT(this.operandeA, this.operandeB, this.modeA.clone(), this.modeB.clone(), this.getOrigineProgramme());
     }
 
     @Override
     public int execute(Memoire memoire, int adresse, ProgrammeRedCode programme) {
-        int adresseSuivante = modeA.adresseCible(memoire, adresse, operandeA);
-        int adresseCible2 = modeB.adresseCible(memoire, adresse, operandeB) - 1;
+        int valeurA, valeurB;
 
-        Instruction inst1 = memoire.lire(adresseCible2);
-
-        if (inst1 instanceof DAT) {
-            if (((DAT) inst1).getValeur() != 0) {
-                return adresseSuivante;
-            } else {
-                return adresse + 1;
-            }
+        // Récupération de la valeur de A
+        if (modeA instanceof ModeImmediat) {
+            valeurA = operandeA;
         } else {
-            throw new IllegalArgumentException("Erreur : SLT attend une instruction DAT à l'adresse " + adresseCible2);
+            int adresseA = modeA.adresseCible(memoire, adresse, operandeA);
+            valeurA = memoire.lire(adresseA).getOperandeB();
+        }
+
+        // Récupération de la valeur de B
+        int adresseB = modeB.adresseCible(memoire, adresse, operandeB);
+        valeurB = memoire.lire(adresseB).getOperandeB();
+
+        if (valeurA < valeurB) {
+            return (adresse + 2) % memoire.getTaille(); // Sauter l'instruction suivante
+        } else {
+            return (adresse + 1) % memoire.getTaille(); // Continuer normalement
         }
     }
 }

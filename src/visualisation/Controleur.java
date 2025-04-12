@@ -53,7 +53,7 @@ public class Controleur {
                 System.out.println("Reprise de la simulation...");
                 while (this.enExecution) {
                     this.mars.getCU().executerCycle(2);
-                    Thread.sleep(10);
+                    Thread.sleep(1);
                 }
             } catch (InterruptedException e) {
                 System.out.println("Simulation interrompue.");

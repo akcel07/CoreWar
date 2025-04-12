@@ -7,6 +7,9 @@ import coeur.coreware.*;
 public class ModeDirect implements ModeAdressage {
     private int operande;
 
+
+
+
     public ModeDirect(int operande) {
         this.operande = operande;
     }
@@ -19,5 +22,11 @@ public class ModeDirect implements ModeAdressage {
     @Override
     public int adresseCible(Memoire memoire , int adresse , int operande){
         return adresse+operande ;
+    }
+
+
+    @Override
+    public ModeAdressage clone() {
+        return new ModeDirect(this.operande);
     }
 }

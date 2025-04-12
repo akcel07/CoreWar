@@ -2,7 +2,7 @@ package coeur.adressage;
 
 import coeur.coreware.*;
 import coeur.instruction.*;
-//import coreware.Memoire;
+
 
 public class ModeIndirect implements ModeAdressage {
     public int operande;
@@ -26,5 +26,9 @@ public class ModeIndirect implements ModeAdressage {
             Instruction inst = memoire.lire(cible);
             int valeurStocker = inst.getOperandeB();
             return valeurStocker+cible;
+    }
+
+    public ModeAdressage clone() {
+        return new ModeIndirect(String.valueOf(this.operande));
     }
 }

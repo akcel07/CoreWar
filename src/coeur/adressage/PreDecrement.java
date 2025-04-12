@@ -26,16 +26,25 @@ public class PreDecrement implements ModeAdressage {
 
     @Override
     public int adresseCible(Memoire memoire, int adresse, int operande) {
-        int cible = adresse + operande;
-    
-        Instruction inst = memoire.lire(cible);
-        if (inst == null) {
-            throw new IllegalArgumentException("Aucune instruction à l'adresse " + cible);
-        }
-    
-        // Décrément local du champ B (sans modifier l'instruction en mémoire)
+        int taille = memoire.getTaille();
+        int cible = (adresse + operande + taille) % taille;
+
+        Instruction inst = memoire.lire(cible).clone();
+
         int valeurDecremente = inst.getOperandeB() - 1;
+        inst.setOperandeB(valeurDecremente);
+        memoire.ecrire(cible, inst);
+
+        return (cible + valeurDecremente + taille) % taille;
+    }
+
+
+
+
+
+    @Override
+    public ModeAdressage clone() {
+        return new PreDecrement(String.valueOf(this.operande));
+    }
     
-        return cible + valeurDecremente;
-    }
-    }
+}
