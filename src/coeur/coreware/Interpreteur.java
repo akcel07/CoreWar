@@ -95,8 +95,8 @@ public class Interpreteur {
     /**
      * Convertit un texte en programme RedCode.
      */
-    public ProgrammeRedCode textToProgramme(String text) {
-        ProgrammeRedCode programme = new ProgrammeRedCode();
+    public ProgrammeRedCode textToProgramme(String text , String nom) {
+        ProgrammeRedCode programme = new ProgrammeRedCode(nom);
 
         for (String ligne : text.split("\\n")) {
             ligne = ligne.trim();

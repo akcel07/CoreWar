@@ -36,9 +36,11 @@ public class Main {
             }
         }
     mars.getMemoire().remplirMemoire(mars.getListeProgrammes());
-    while(true){
-        mars.getCU().executerCycle(5);
+    while(!mars.getCU().getJeuTerminer()){
+        mars.getCU().executerCycle();
     }
+    System.out.println("je suis en dehors la boucle ");
+    System.out.println("le programme vanqueur est : "+mars.getCU().getProgrammeVanqueur().getNom());
 
     }
     

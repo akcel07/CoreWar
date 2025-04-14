@@ -1,6 +1,6 @@
 package visualisation;
-
 import coeur.coreware.*;
+import javax.swing.JOptionPane;
 
 
 public class Controleur {
@@ -11,13 +11,15 @@ public class Controleur {
     public ListeProgrammes liste ;
     public Mars mars ;
     private boolean premierLancement = true; 
-    
+    private String gagnant ;
 
      public Controleur( Mars mars ,Panneau panneau,Interpreteur interpreteur) {
         this.mars = mars ;
         this.panneau = panneau;
         this.interpreteur = interpreteur;
- 
+        this.gagnant =gagnant ;
+
+
         this.panneau.getLancerButton().addActionListener(e -> lancerSimulation());
         this.panneau.getArreterButton().addActionListener(e -> arreterSimulation());
         this.panneau.getReinitialiserButton().addActionListener(e -> reinitialiserSimulation());
@@ -27,39 +29,64 @@ public class Controleur {
         return this.panneau;
     }
     public synchronized void lancerSimulation() {
-        if (this.enExecution) return; // Empêcher de relancer si déjà en cours
+        //if (this.enExecution) return; // Empêcher de relancer si déjà en cours
         
         if (premierLancement) { 
             // Charger les programmes SEULEMENT AU PREMIER LANCEMENT
             String programmeA = this.panneau.getZoneTexteA().getText();
             String programmeB = this.panneau.getZoneTexteB().getText();
-    
+
             if (programmeA.isEmpty() || programmeB.isEmpty()) {
                 System.out.println("Erreur : les deux programmes doivent être saisis avant de lancer la simulation.");
                 return;
             }
-    
-            ProgrammeRedCode progA = interpreteur.textToProgramme(programmeA);
-            ProgrammeRedCode progB = interpreteur.textToProgramme(programmeB);
+            String nom1 = "programmeA";
+            String nom2 = "programmeB";
+            ProgrammeRedCode progA = interpreteur.textToProgramme(programmeA , nom1);
+            ProgrammeRedCode progB = interpreteur.textToProgramme(programmeB, nom2);
             
             this.mars.getListeProgrammes().ajouterProgramme(progA);
             this.mars.getListeProgrammes().ajouterProgramme(progB);
             this.mars.getMemoire().remplirMemoire(this.mars.getListeProgrammes());
-    
+
             premierLancement = false; // On ne recharge plus les programmes
         }
-    
+
         this.enExecution = true;
         simulationThread = new Thread(() -> {
             try {
                 System.out.println("Reprise de la simulation...");
                 while (this.enExecution) {
+                    if(!this.mars.getCU().getJeuTerminer()){
                     // Lire la valeur du curseur pour ajuster la vitesse (en ms)
-                    int vitesse = this.panneau.getVitesse(); // Utiliser la méthode publique
-                    
-                    // Exécuter le cycle avec le délai ajusté
-                    this.mars.getCU().executerCycle(10);
-                    Thread.sleep(vitesse); // Attendre avant d'exécuter le prochain cycle
+                    	int vitesse = this.panneau.getVitesse(); // Utiliser la méthode publique
+                        this.mars.getCU().executerCycle();
+                        Thread.sleep(vitesse); // Attendre avant d'exécuter le prochain cycle
+                        System.out.println(this.mars.getCU().getProgrammeVanqueur());
+                        //System.out.println("pas d'erreurs ");
+                    }else{
+                        
+                        System.out.println("J'ai passé par la ");
+                        if(this.mars.getCU().getProgrammeVanqueur() != null ){
+                            this.gagnant = this.mars.getCU().getProgrammeVanqueur().getNom();
+                            JOptionPane.showMessageDialog(
+                            null,
+                            "Le gagnant est : " + gagnant + " 🎉",
+                            "Fin du jeu",
+                            JOptionPane.INFORMATION_MESSAGE
+                        );
+                        arreterSimulation();
+                        } else{
+                            JOptionPane.showMessageDialog(
+                            null,
+                            "Match null ",
+                            "Fin du jeu",
+                            JOptionPane.INFORMATION_MESSAGE
+                        );
+                        arreterSimulation();
+                        }
+                        
+                    }
                 }
             } catch (InterruptedException e) {
                 System.out.println("Simulation interrompue.");
@@ -71,12 +98,12 @@ public class Controleur {
         });
         simulationThread.start();
     }
-    
-    
+
+
 
    public synchronized void arreterSimulation() {
         this.enExecution = false; // Mettre enExecution à false pour arrêter la boucle
-        System.out.println("apres stop \n"+this.enExecution);
+        //System.out.println("apres stop \n"+this.enExecution);
         if (simulationThread != null) {
             simulationThread.interrupt(); // Interrompt proprement le thread
         }
@@ -87,7 +114,7 @@ public class Controleur {
         System.out.println("Réinitialisation de la simulation...");
         
         // Arrêter la simulation proprement
-        if (simulationThread != null && simulationThread.isAlive()) {
+        //if (simulationThread != null && simulationThread.isAlive()) {
             this.enExecution = false;
             simulationThread.interrupt();
             try {
@@ -95,11 +122,14 @@ public class Controleur {
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
             }
-        }
+        //}
 
         // Réinitialisation complète
-        mars.getMemoire().initialiserMemoire();
-        mars.getListeProgrammes().vider();
+        this.mars.getMemoire().initialiserMemoire();
+        this.mars.getListeProgrammes().vider();
+        this.mars.getCU().setJeuTerminer(false) ;
+        this.mars.getCU().setProgrammeVanqueur(null);
+        this.mars.getCU().setNombreCycle(0);
         panneau.mettreAJour();
         panneau.mettreAJourInstruction("");
 

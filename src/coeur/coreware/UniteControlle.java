@@ -13,13 +13,14 @@ public class UniteControlle extends ModeleEcoutable{
     public ProgrammeRedCode programmeVanqueur;
     public ArrayList<ProgrammeRedCode> listePerdu;
     public int nombreCycle;
+    public boolean jeuTerminer ; 
 
     public UniteControlle(Memoire memoire , ListeProgrammes liste){
         this.memoire=memoire;
         this.liste=liste;
-
         this.programmeVanqueur=null;
-
+        this.jeuTerminer = false ;
+        this.nombreCycle=0;
           
     }
 
@@ -31,8 +32,29 @@ public class UniteControlle extends ModeleEcoutable{
     public ListeProgrammes getListe() {
         return liste;
     }
-        // Setters
-    public void setMemoire(Memoire memoire) {
+
+    public ProgrammeRedCode getProgrammeVanqueur(){
+       return this.programmeVanqueur;
+    }
+
+    public boolean getJeuTerminer (){
+        return this.jeuTerminer;
+    }
+
+    public int getNombreCycle(){
+        return this.nombreCycle;
+    }
+
+    //Setters
+    public void setProgrammeVanqueur (ProgrammeRedCode programmeVanqueur){
+        this.programmeVanqueur=programmeVanqueur;
+    }
+
+    public void setJeuTerminer (boolean jeuTerminer){
+        this.jeuTerminer = jeuTerminer;
+    }
+
+        public void setMemoire(Memoire memoire) {
         this.memoire = memoire;
     }
 
@@ -40,16 +62,18 @@ public class UniteControlle extends ModeleEcoutable{
         this.liste = liste;
     }
 
-
-    public ProgrammeRedCode getVanqueur(){
-       return this.programmeVanqueur;
+    public void setNombreCycle(int nombreCycle){
+        this.nombreCycle=nombreCycle;
     }
 
 
-
-    public void executerCycle(int nombreCycle) {
-        for (int i = 0 ; i< nombreCycle;i++ ) {
+    public void executerCycle() {
+        if(liste.size() > 1){
             parcourireListeProgrammes(this.liste);
+            this.nombreCycle=this.nombreCycle+1;
+            System.out.println(this.nombreCycle);
+        }else {
+            setJeuTerminer(true);
             verifierVainqueur();
             }
     }
@@ -62,14 +86,14 @@ public class UniteControlle extends ModeleEcoutable{
         ProgrammeRedCode programme = iterator.next();
 
         if (programme.fileAttente.estVide()) {
-            this.memoire.afficherMemoire();
+            //this.memoire.afficherMemoire();
             iterator.remove();
             continue;
         }
 
         int adresse = programme.fileAttente.retirer();
         Instruction instr = memoire.lire(adresse);
-        memoire.afficherMemoire();
+        //memoire.afficherMemoire();
 
         notifierObservateurs(instr.toString());
 
@@ -85,9 +109,10 @@ public class UniteControlle extends ModeleEcoutable{
 
     public void verifierVainqueur(){
         if(this.liste.size()==1){
-            this.programmeVanqueur=this.liste.get(0);
+            setProgrammeVanqueur(this.liste.get(0));
         }
         else if (this.liste.size()==0){
+            //setProgrammeVanqueur(null);
             System.out.println("Matche null");
         }
     }

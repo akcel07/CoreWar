@@ -10,7 +10,7 @@ import java.awt.Color;
 
 
 public class Memoire extends ModeleEcoutable  {
-    private static final int TAILLE_MEMOIRE = 60;
+    private static final int TAILLE_MEMOIRE = 8000;
     public Instruction[] cellules;
 
     public Memoire() {
