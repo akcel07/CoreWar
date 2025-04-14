@@ -14,37 +14,41 @@ public class PreDecrement implements ModeAdressage {
         this.operande = Integer.parseInt(operande);
     }
 
-    /*@Override
-    public int obtenirAdresseEffective(int adresse, int operande, Memoire memoire) {
-        return memoire.lire(this.operande).getOperandeA();  
-    }*/
-
+   
     public void initialiserOperande(String operande) {
         this.operande = Integer.parseInt(operande);
     }
    
 
-    @Override
-    public int adresseCible(Memoire memoire, int adresse, int operande) {
-        int taille = memoire.getTaille();
-        int cible = (adresse + operande + taille) % taille;
+@Override
+public int adresseCible(Memoire memoire, int adresse, int operande) {
+    int taille = memoire.getTaille();
+    int cible = (adresse + operande + taille) % taille;
 
-        Instruction inst = memoire.lire(cible).clone();
+    Instruction inst = memoire.lire(cible).clone();
 
-        int valeurDecremente = inst.getOperandeB() - 1;
-        inst.setOperandeB(valeurDecremente);
-        memoire.ecrire(cible, inst);
+    // Préserver explicitement l'origine du programme original
+    int origineOriginale = memoire.lire(cible).getOrigineProgramme();
+    inst.setOrigineProgramme(origineOriginale);
 
-        return (cible + valeurDecremente + taille) % taille;
-    }
+    int valeurDecremente = inst.getOperandeB() - 1;
+    inst.setOperandeB(valeurDecremente);
+    memoire.ecrire(cible, inst);
 
-
-
+    return (adresse + valeurDecremente + taille) % taille;
+}
 
 
     @Override
     public ModeAdressage clone() {
         return new PreDecrement(String.valueOf(this.operande));
+    }
+
+
+
+    @Override
+    public String toString() {
+        return "<";
     }
     
 }

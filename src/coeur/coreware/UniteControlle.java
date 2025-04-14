@@ -1,14 +1,13 @@
 package coeur.coreware;
 import coeur.adressage.ModeDirect;
 import coeur.instruction.*;
-
-
 import java.util.ArrayList;
 import java.util.Iterator;
+import visualisation.*;
 
 
 
-public class UniteControlle{
+public class UniteControlle extends ModeleEcoutable{
     public Memoire memoire;
     public ListeProgrammes liste;
     public ProgrammeRedCode programmeVanqueur;
@@ -64,58 +63,24 @@ public class UniteControlle{
 
         if (programme.fileAttente.estVide()) {
             this.memoire.afficherMemoire();
-            iterator.remove(); // Le programme est éliminé
-        } else {
-            int adresse = programme.fileAttente.retirer();
-            Instruction instr = this.memoire.lire(adresse);
-            int prochaineAdresse = instr.execute(memoire, adresse, programme);
+            iterator.remove();
+            continue;
+        }
 
-            // 🔥 CAS SPÉCIAL : SPL exécuté, on ajoute le père PUIS le fils
-            if (instr instanceof SPL && prochaineAdresse == -8001) {
-                int adressePere = memoire.normaliserAdresse(adresse + 1);
-                int adresseFils = memoire.normaliserAdresse(((SPL) instr).getSpawnTarget());
+        int adresse = programme.fileAttente.retirer();
+        Instruction instr = memoire.lire(adresse);
+        memoire.afficherMemoire();
 
-                programme.fileAttente.ajouter(adressePere); // le père (MOV)
-                programme.fileAttente.ajouter(adresseFils); // le fils (SPL)
-                int prochaine = programme.fileAttente.consulterPremier();
-                System.out.println("🧠 Prochaine adresse à exécuter je suis dans spl : " + prochaine);
-                continue;
-            }
+        notifierObservateurs(instr.toString());
 
-            // Cas standard
-            if (prochaineAdresse != -8000) {
-                int prochaineAdresseNormalisee = memoire.normaliserAdresse(prochaineAdresse);
-                Instruction cible = memoire.lire(prochaineAdresseNormalisee);
+        int prochaineAdresse = instr.execute(memoire, adresse, programme);
 
-                Instruction instructionAPlacer;
-               this.memoire.afficherMemoire();
-
-                if (cible instanceof DAT && ((DAT) cible).estParDefaut()) {
-                    instructionAPlacer = new DAT(
-                        0, 0,
-                        new ModeDirect(0),
-                        new ModeDirect(0),
-                        false,
-                        instr.getOrigineProgramme()
-                    );
-                } else {
-                    instructionAPlacer = cible.clone();
-                    instructionAPlacer.setOrigineProgramme(instr.getOrigineProgramme());
-                }
-
-                memoire.ecrire(prochaineAdresseNormalisee, instructionAPlacer);
-                programme.fileAttente.ajouter(prochaineAdresseNormalisee);
-                programme.fileAttente.afficher();
-                int prochaine = programme.fileAttente.consulterPremier();
-                System.out.println("🧠 Prochaine adresse à exécuter je suis dans l ut : " + prochaine);
-            }
+        if (prochaineAdresse != -8000) {
+            int prochaineAdresseNormalisee = memoire.normaliserAdresse(prochaineAdresse);
+            programme.fileAttente.ajouter(prochaineAdresseNormalisee);
         }
     }
-}
-
-
-
-
+ }
 
 
     public void verifierVainqueur(){

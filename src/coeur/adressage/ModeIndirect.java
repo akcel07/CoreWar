@@ -12,10 +12,7 @@ public class ModeIndirect implements ModeAdressage {
         this.operande = Integer.parseInt(operande);
     }
 
-    /*@Override
-    public int obtenirAdresseEffective(int adresse, int operande, Memoire memoire) {
-        return memoire.lire(this.operande).getOperandeA();  
-    }*/
+  
 
     public void initialiserOperande(String operande) {
         this.operande = Integer.parseInt(operande);
@@ -25,10 +22,17 @@ public class ModeIndirect implements ModeAdressage {
             int cible = adresse+operande;
             Instruction inst = memoire.lire(cible);
             int valeurStocker = inst.getOperandeB();
-            return valeurStocker+cible;
+            return valeurStocker+adresse;
     }
 
     public ModeAdressage clone() {
         return new ModeIndirect(String.valueOf(this.operande));
     }
+
+
+    @Override
+    public String toString() {
+        return "@";
+    }
+
 }

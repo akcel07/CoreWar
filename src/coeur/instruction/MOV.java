@@ -13,31 +13,33 @@ public Instruction clone() {
 }
 
 
-    @Override
-    public int execute(Memoire memoire, int adresse, ProgrammeRedCode programme) {
-        int adresseCible1 = modeA.adresseCible(memoire, adresse, this.operandeA);
-        int adresseDepot = modeB.adresseCible(memoire, adresse, this.operandeB);
+@Override
+public int execute(Memoire memoire, int adresse, ProgrammeRedCode programme) {
+    int adresseCible1 = modeA.adresseCible(memoire, adresse, this.operandeA);
+    int adresseDepot = modeB.adresseCible(memoire, adresse, this.operandeB);
 
-        ///System.out.println("adresseCible1 :" +adresseCible1);
-        //System.out.println("adresseDepot :" +adresseDepot);
+    if (modeA instanceof ModeImmediat) {
+        Instruction instB = memoire.lire(adresseDepot);
+        if (instB instanceof DAT) {
+            ((DAT) instB).setParDefaut(false); // enlever le gris
+        }
+        instB.setOperandeB(operandeA);
+        instB.setOrigineProgramme(this.origineProgramme);
+        memoire.ecrire(adresseDepot, instB);
+    } else {
+        Instruction instructionACopier = memoire.lire(adresseCible1).clone();
 
-        if (modeA instanceof ModeImmediat) {
-            Instruction instB = memoire.lire(adresseDepot);
-            if (instB instanceof DAT) {
-                ((DAT) instB).setParDefaut(false); // sinon affiché gris !
-            }
-            instB.setOperandeB(operandeA);
-            instB.setOrigineProgramme(this.origineProgramme); 
-            memoire.ecrire(adresseDepot, instB);
-        } else {
-            Instruction instructionACopier = memoire.lire(adresseCible1).clone();
+        // 🔒 Protection : on ne change pas l'origine sauf si DAT par défaut
+        if (instructionACopier instanceof DAT && ((DAT) instructionACopier).estParDefaut()) {
             instructionACopier.setOrigineProgramme(this.origineProgramme);
-            memoire.ecrire(adresseDepot, instructionACopier);
-           
-            
+            ((DAT) instructionACopier).setParDefaut(false); // enlever le gris aussi
         }
 
-        return adresse + 1;
+        memoire.ecrire(adresseDepot, instructionACopier);
     }
+
+    return adresse + 1;
+}
+
 
 }

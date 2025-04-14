@@ -5,21 +5,24 @@ import java.awt.*;
 import coeur.coreware.*;
 import coeur.instruction.*;
 
-public class Panneau extends JPanel implements Observateur {
+public class Panneau extends JPanel implements Observateur, ObservateurInstruction {
     private JTextArea programmeA;
     private JTextArea programmeB;
     private JPanel grilleMemoire;
-    private JTextArea instructionEnCours;
+    private JLabel instructionEnCours;
     private JButton lancer;
     private JButton arreter;
     private JButton reinitialiser;
     private JLabel[] casesMemoire;
     private static final int TAILLE_MEMOIRE = 8000;
     private Mars mars;
+    private JSlider sliderVitesse;
+    private JLabel labelVitesse;
 
     public Panneau(Mars mars) {
         this.mars = mars;
         this.mars.getMemoire().ajouterObservateur(this);
+        this.mars.getCU().ajouterObservateurInstruction(this);
         setLayout(new BorderLayout());
 
         // Panneau pour le programme A (gauche)
@@ -65,55 +68,85 @@ public class Panneau extends JPanel implements Observateur {
         // Panneau pour l'instruction en cours
         JPanel panelInstruction = new JPanel(new BorderLayout());
         JLabel labelInstruction = new JLabel("Instruction en cours d'exécution", SwingConstants.CENTER);
-        instructionEnCours = new JTextArea(1, 50);
-        instructionEnCours.setEditable(false);
+        labelInstruction.setFont(new Font("Arial", Font.BOLD, 14));
+        panelInstruction.add(labelInstruction, BorderLayout.NORTH);
+        
+        // Instruction centrée dans le panneau
+        instructionEnCours = new JLabel("Aucune instruction", SwingConstants.CENTER);
+        instructionEnCours.setFont(new Font("Courier New", Font.BOLD, 20));
+        instructionEnCours.setOpaque(true);
         instructionEnCours.setBackground(Color.LIGHT_GRAY);
-        instructionEnCours.setFont(new Font("Arial", Font.BOLD, 12));
+        instructionEnCours.setPreferredSize(new Dimension(600, 70));
+        
+        // Conteneur pour centrer le JLabel au milieu
+        JPanel instructionCenterPanel = new JPanel(new GridBagLayout());
+        instructionCenterPanel.add(instructionEnCours);
+        
+        panelInstruction.add(instructionCenterPanel, BorderLayout.CENTER);
         panelInstruction.setPreferredSize(new Dimension(600, 100));
         panelInstruction.setBorder(BorderFactory.createLineBorder(Color.BLACK));
-        panelInstruction.add(labelInstruction, BorderLayout.NORTH);
-        panelInstruction.add(new JScrollPane(instructionEnCours), BorderLayout.CENTER);
-
+        
         // Panneau pour la grille mémoire et l'instruction
         JPanel panelGrilleContainer = new JPanel(new BorderLayout());
         panelGrilleContainer.add(scrollPane, BorderLayout.CENTER);
         panelGrilleContainer.add(panelInstruction, BorderLayout.SOUTH);
 
-        // Panneau de contrôle (bas)
-        JPanel panelControle = new JPanel();
-        lancer = new JButton("Lancer");
-        arreter = new JButton("Pause");
-        reinitialiser = new JButton("Réinitialiser");
-        panelControle.setPreferredSize(new Dimension(300, 50));
+      // Panneau de contrôle (bas)
+      JPanel panelControle = new JPanel();
+      lancer = new JButton("Lancer");
+      arreter = new JButton("Pause");
+      reinitialiser = new JButton("Réinitialiser");
+      panelControle.setPreferredSize(new Dimension(300,75));
+  
+      // Couleurs des boutons
+      lancer.setBackground(new Color(0, 100, 0)); 
+      lancer.setForeground(Color.WHITE);
+      arreter.setBackground(Color.RED);
+      arreter.setForeground(Color.WHITE);
+      reinitialiser.setBackground(Color.BLUE);
+      reinitialiser.setForeground(Color.WHITE);
+  
+      // Panneau pour les boutons (centré)
+      JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER)); // Centrer les boutons
+      buttonPanel.add(lancer);
+      buttonPanel.add(arreter);
+      buttonPanel.add(reinitialiser);
+      panelControle.add(buttonPanel, BorderLayout.CENTER); // Centrer les boutons
+  
+      // Panneau pour la vitesse et slider
+      JPanel vitessePanel = new JPanel();
+      vitessePanel.setLayout(new BoxLayout(vitessePanel, BoxLayout.X_AXIS)); // Utilisation de BoxLayout pour placer horizontalement
+  
 
-        // Couleurs des boutons
-        lancer.setBackground(new Color(0, 100, 0)); 
-        lancer.setForeground(Color.WHITE);
-        arreter.setBackground(Color.RED);
-        arreter.setForeground(Color.WHITE);
-        reinitialiser.setBackground(Color.BLUE);
-        reinitialiser.setForeground(Color.WHITE);
-
-        // Ajouter les boutons au panneau de contrôle
-        panelControle.add(lancer);
-        panelControle.add(arreter);
-        panelControle.add(reinitialiser);
-
-
-        // Ajouter les panneaux au panneau principal
-        this.add(panelProgrammeA, BorderLayout.WEST);
-        add(panelProgrammeB, BorderLayout.EAST);
-        add(panelGrilleContainer, BorderLayout.CENTER);
-        add(panelControle, BorderLayout.SOUTH);
-    }
-
+      // Ajouter le label "Vitesse" à gauche
+      labelVitesse = new JLabel("Vitesse", SwingConstants.CENTER);
+      vitessePanel.add(labelVitesse);
+  
+      // Ajouter le slider de vitesse à droite
+      sliderVitesse = new JSlider(JSlider.HORIZONTAL, 1, 1000, 100); 
+      sliderVitesse.setPreferredSize(new Dimension(200, 50));
+      sliderVitesse.setMajorTickSpacing(200);
+      sliderVitesse.setMinorTickSpacing(50);
+      sliderVitesse.setPaintTicks(true);
+      sliderVitesse.setPaintLabels(true);
+      vitessePanel.add(sliderVitesse); // Slider à droite
+ 
+  
+      panelControle.add(vitessePanel, BorderLayout.EAST); // Placer ce panel à droite du panneau de contrôle
+  
+      // Ajouter le panneau de contrôle au bas de la fenêtre
+      this.add(panelProgrammeA, BorderLayout.WEST);
+      this.add(panelProgrammeB, BorderLayout.EAST);
+      this.add(panelGrilleContainer, BorderLayout.CENTER);
+      this.add(panelControle, BorderLayout.SOUTH);
+  }
+    
+    
     public Mars getMars() {
         return this.mars;
     }
 
-    public void mettreAJourInstruction(String instruction) {
-        instructionEnCours.setText(instruction);
-    }
+   
 
     // Obtenir les boutons et zones de texte
     public JTextArea getZoneTexteA() {
@@ -134,6 +167,16 @@ public class Panneau extends JPanel implements Observateur {
 
     public JButton getReinitialiserButton() {
         return reinitialiser;
+
+    }
+
+    public int getVitesse() {
+        return sliderVitesse.getValue();
+    }
+
+    // Méthode publique pour mettre à jour le label de la vitesse
+    public void setVitesseLabel(String text) {
+        labelVitesse.setText(text);
     }
 
     @Override
@@ -146,9 +189,19 @@ public class Panneau extends JPanel implements Observateur {
                 casesMemoire[i].setToolTipText("Adresse: " + i + " | Contenu: Vide");
             } else {
                 casesMemoire[i].setBackground(inst.getCouleur());
-                casesMemoire[i].setToolTipText("Adresse: " + i + " | Instruction: " + inst.getClass().getSimpleName());
+                casesMemoire[i].setToolTipText("Adresse: " + i + " | Instruction: " + inst.toString());
             }
         }
         repaint();
     }
+
+
+    @Override
+    public void mettreAJourInstruction(String instruction) {
+        instructionEnCours.setText(instruction);
+    }
+
+
+
+    
 }

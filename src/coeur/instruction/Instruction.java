@@ -25,18 +25,12 @@ public abstract class Instruction {
         this.hasTwoOperands = true;
     }
 
-    // Constructeur pour les instructions avec 1 seul opérande
-    public Instruction(int operandeA, ModeAdressage modeA, int origineProgramme) {
-        this.operandeA = operandeA;
-        this.modeA = modeA;
-        this.origineProgramme = origineProgramme;
-        this.couleur = (origineProgramme == 1) ? Color.RED : Color.BLUE; // Définir la couleur
-        this.hasTwoOperands = false;
-    }
+
+
 
     // Getters
     public int getOperandeA() {
-        return operandeA;
+        return this.operandeA;
     }
 
     public ModeAdressage getModeA(){
@@ -48,11 +42,11 @@ public abstract class Instruction {
     }
 
     public int getOperandeB() {
-        return operandeB;
+        return this.operandeB;
     }
 
     public Color getCouleur() {
-        return couleur;
+        return this.couleur;
     }
 
     public boolean hasSecondOperand() {
@@ -82,5 +76,12 @@ public abstract class Instruction {
         this.operandeA = valeur;
     }
     public abstract Instruction clone();
+
+    @Override
+    public String toString() {
+        return this.getClass().getSimpleName().toUpperCase()
+            + " " + modeA + getOperandeA() + "  " + modeB + getOperandeB();
+    }
+
     
 }

@@ -26,7 +26,7 @@ public class Interpreteur {
         String opcode = parties[0].toUpperCase();
         String[] operandes = Arrays.copyOfRange(parties, 1, parties.length);
 
-        // ✅ MODIF 1 : compléter automatiquement un opérande manquant
+        //  compléter automatiquement un opérande manquant
         if (operandes.length == 1) {
             operandes = new String[] { operandes[0], "0" };
         }
@@ -39,14 +39,14 @@ public class Interpreteur {
             Class<?> classe = Class.forName("coeur.instruction." + opcode);
             System.out.println("Classe chargée : " + classe.getName());
 
-            // ✅ MODIF 2 : on suppose toujours 2 opérandes
+            //  on suppose toujours 2 opérandes
             ModeAdressage modeA = analyserMode(operandes[0]);
             ModeAdressage modeB = analyserMode(operandes[1]);
 
             int valeurA = extraireValeur(operandes[0]);
             int valeurB = extraireValeur(operandes[1]);
 
-            // ✅ MODIF 3 : appel au constructeur à 5 arguments (toujours 2 opérandes)
+            //  appel au constructeur à 5 arguments (toujours 2 opérandes)
             Instruction instruction = (Instruction) classe.getDeclaredConstructor(
                 int.class, int.class, ModeAdressage.class, ModeAdressage.class, int.class
             ).newInstance(valeurA, valeurB, modeA, modeB, origineProgramme);

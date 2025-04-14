@@ -29,4 +29,11 @@ public class ModeDirect implements ModeAdressage {
     public ModeAdressage clone() {
         return new ModeDirect(this.operande);
     }
+
+
+    @Override
+    public String toString() {
+        return "";
+    }
+
 }

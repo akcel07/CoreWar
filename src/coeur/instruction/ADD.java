@@ -9,37 +9,41 @@ public class ADD extends Instruction {
     }
     @Override
     public Instruction clone() {
-        return new ADD(this.operandeA, this.operandeB, this.modeA.clone(), this.modeB.clone(), this.getOrigineProgramme());
+        return new ADD(this.operandeA, this.operandeB, this.modeA.clone(), this.modeB.clone(), getOrigineProgramme());
     }
 
-    @Override
-    public int execute(Memoire memoire, int adresse, ProgrammeRedCode programme) {
-        int adresseCibleA = modeA.adresseCible(memoire, adresse, operandeA);
-        int adresseCibleB = modeB.adresseCible(memoire, adresse, operandeB);
 
-        Instruction cible = memoire.lire(adresseCibleB);
 
-        if (modeA instanceof ModeImmediat) {
-            // Cas 1 : Ajouter valeur immédiate à operandeB
-            int nouveauB = cible.getOperandeB() + operandeA;
-            cible.setOperandeB(nouveauB);
-        } else {
-            // Cas 2 : Ajouter A.A et A.B aux deux champs de B
-            Instruction source = memoire.lire(adresseCibleA);
-            int nouveauA = cible.getOperandeA() + source.getOperandeA();
-            int nouveauB = cible.getOperandeB() + source.getOperandeB();
-            cible.setOperandeA(nouveauA);
-            cible.setOperandeB(nouveauB);
-        }
+    
+@Override
+public int execute(Memoire memoire, int adresse, ProgrammeRedCode programme) {
+    int adresseCibleA = modeA.adresseCible(memoire, adresse, operandeA);
+    int adresseCibleB = modeB.adresseCible(memoire, adresse, operandeB);
 
-        // Important : reposer l'instruction modifiée dans la mémoire
-        cible.setOrigineProgramme(this.origineProgramme); // pour conserver la couleur
-        if (cible instanceof DAT) {
-            ((DAT) cible).setParDefaut(false); // si c'était un DAT par défaut, le rendre actif
-        }
+    Instruction cible = memoire.lire(adresseCibleB);
 
-        memoire.ecrire(adresseCibleB, cible);
-
-        return adresse + 1;
+    if (modeA instanceof ModeImmediat) {
+        // Ajouter valeur immédiate à operandeB
+        int nouveauB = cible.getOperandeB() + operandeA;
+        cible.setOperandeB(nouveauB);
+    } else {
+        // Ajouter les deux champs de l'instruction source à la cible
+        Instruction source = memoire.lire(adresseCibleA);
+        int nouveauA = cible.getOperandeA() + source.getOperandeA();
+        int nouveauB = cible.getOperandeB() + source.getOperandeB();
+        cible.setOperandeA(nouveauA);
+        cible.setOperandeB(nouveauB);
     }
+
+    // 🚩 Correction : ne PAS changer origine sauf si DAT par défaut
+    if (cible instanceof DAT && ((DAT) cible).estParDefaut()) {
+        cible.setOrigineProgramme(this.origineProgramme);
+        ((DAT) cible).setParDefaut(false);
+    }
+
+    memoire.ecrire(adresseCibleB, cible);
+
+    return adresse + 1;
+}
+
 }

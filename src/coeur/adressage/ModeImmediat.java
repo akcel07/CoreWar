@@ -21,5 +21,10 @@ public class ModeImmediat implements ModeAdressage {
         return new ModeImmediat(this.operande);
     }
 
+    @Override
+    public String toString() {
+        return "#";
+    }
+
 
 }

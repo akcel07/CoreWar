@@ -10,4 +10,8 @@ public interface  ModeAdressage {
     ModeAdressage clone(); 
 
 
+    @Override
+    public abstract String toString();
+
+
 }

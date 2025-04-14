@@ -9,7 +9,7 @@ public class SLT extends Instruction {
     }
     @Override
     public Instruction clone() {
-        return new SLT(this.operandeA, this.operandeB, this.modeA.clone(), this.modeB.clone(), this.getOrigineProgramme());
+        return new SLT(this.operandeA, this.operandeB, this.modeA.clone(), this.modeB.clone(), getOrigineProgramme());
     }
 
     @Override

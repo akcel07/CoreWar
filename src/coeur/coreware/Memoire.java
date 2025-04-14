@@ -9,9 +9,8 @@ import java.awt.Color;
 
 
 
-
 public class Memoire extends ModeleEcoutable  {
-    private static final int TAILLE_MEMOIRE = 40;
+    private static final int TAILLE_MEMOIRE = 60;
     public Instruction[] cellules;
 
     public Memoire() {
@@ -92,7 +91,7 @@ public class Memoire extends ModeleEcoutable  {
     // Remplir la mémoire avec les programmes
     public void remplirMemoire(ListeProgrammes liste) {
         Iterator<ProgrammeRedCode> iterator = liste.iterator();
-        int numProgramme = 1; // 1 pour le premier programme, 2 pour le second
+        int numProgramme = 1; // 1
     
         while (iterator.hasNext()) {
             ProgrammeRedCode programme = iterator.next();
@@ -117,29 +116,10 @@ public class Memoire extends ModeleEcoutable  {
     }
     public void afficherMemoire() {
         for (int i = 0; i < TAILLE_MEMOIRE; i++) {
-            Instruction instruction = cellules[i];
-            String instructionStr = instruction.getClass().getSimpleName().toUpperCase();
-    
-            String affA = formatOperande(instruction.getModeA(), instruction.getOperandeA());
-            
-            if (instruction.hasSecondOperand()) {
-                String affB = formatOperande(instruction.getModeB(), instruction.getOperandeB());
-                instructionStr += " " + affA + " " + affB;
-            } else {
-                instructionStr += " " + affA;
-            }
-    
-            System.out.println(i + " : " + instructionStr);
+            System.out.println(cellules[i]);
         }
     }
     
-    private String formatOperande(ModeAdressage mode, int operande) {
-        if (mode instanceof ModeImmediat) return "#" + operande;
-        if (mode instanceof ModeIndirect) return "@" + operande;
-        if (mode instanceof PreDecrement) return "<" + operande;
-        return String.valueOf(operande); // direct ou autre
-    }
-
     public int getTaille() {
         return Memoire.TAILLE_MEMOIRE;  // Retourne la taille de la mémoire
     }

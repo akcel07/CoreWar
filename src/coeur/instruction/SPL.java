@@ -4,7 +4,6 @@ import coeur.coreware.*;
 import coeur.adressage.*;
 
 public class SPL extends Instruction {
-    private int spawnTarget;
     public SPL(int operandeA, int operandeB, ModeAdressage modeA, ModeAdressage modeB, int origineProgramme) {
         super(operandeA, operandeB, modeA, modeB, origineProgramme);
     }
@@ -16,12 +15,12 @@ public class SPL extends Instruction {
     @Override
     public int execute(Memoire memoire, int adresse, ProgrammeRedCode programme) {
         int adresseCible1 = modeA.adresseCible(memoire, adresse, operandeA);
-        this.spawnTarget = adresseCible1;
-        return -8001;
-    }
 
-    public int getSpawnTarget() {
-        return spawnTarget;
+        if (programme.fileAttente.taille() < 1000) {  // Supposons une limite de 1000
+            programme.fileAttente.ajouter(adresse+1);
+        } else {
+            System.out.println("Impossible d'ajouter un processus, la file d'attente est pleine.");
+        }
+        return adresseCible1;
     }
 }
-

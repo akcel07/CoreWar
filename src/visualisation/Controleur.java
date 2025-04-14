@@ -1,4 +1,5 @@
 package visualisation;
+
 import coeur.coreware.*;
 
 
@@ -10,6 +11,7 @@ public class Controleur {
     public ListeProgrammes liste ;
     public Mars mars ;
     private boolean premierLancement = true; 
+    
 
      public Controleur( Mars mars ,Panneau panneau,Interpreteur interpreteur) {
         this.mars = mars ;
@@ -31,29 +33,33 @@ public class Controleur {
             // Charger les programmes SEULEMENT AU PREMIER LANCEMENT
             String programmeA = this.panneau.getZoneTexteA().getText();
             String programmeB = this.panneau.getZoneTexteB().getText();
-
+    
             if (programmeA.isEmpty() || programmeB.isEmpty()) {
                 System.out.println("Erreur : les deux programmes doivent être saisis avant de lancer la simulation.");
                 return;
             }
-
+    
             ProgrammeRedCode progA = interpreteur.textToProgramme(programmeA);
             ProgrammeRedCode progB = interpreteur.textToProgramme(programmeB);
             
             this.mars.getListeProgrammes().ajouterProgramme(progA);
             this.mars.getListeProgrammes().ajouterProgramme(progB);
             this.mars.getMemoire().remplirMemoire(this.mars.getListeProgrammes());
-
+    
             premierLancement = false; // On ne recharge plus les programmes
         }
-
+    
         this.enExecution = true;
         simulationThread = new Thread(() -> {
             try {
                 System.out.println("Reprise de la simulation...");
                 while (this.enExecution) {
-                    this.mars.getCU().executerCycle(2);
-                    Thread.sleep(1);
+                    // Lire la valeur du curseur pour ajuster la vitesse (en ms)
+                    int vitesse = this.panneau.getVitesse(); // Utiliser la méthode publique
+                    
+                    // Exécuter le cycle avec le délai ajusté
+                    this.mars.getCU().executerCycle(10);
+                    Thread.sleep(vitesse); // Attendre avant d'exécuter le prochain cycle
                 }
             } catch (InterruptedException e) {
                 System.out.println("Simulation interrompue.");
@@ -65,8 +71,8 @@ public class Controleur {
         });
         simulationThread.start();
     }
-
-
+    
+    
 
    public synchronized void arreterSimulation() {
         this.enExecution = false; // Mettre enExecution à false pour arrêter la boucle
