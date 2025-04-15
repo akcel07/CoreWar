@@ -10,13 +10,14 @@ public class JMP extends Instruction {
 
     @Override
     public Instruction clone() {
-        return new JMP(this.operandeA, this.operandeB, this.modeA.clone(), this.modeB.clone(), this.getOrigineProgramme());
+        return new JMP(this.operandeA, this.operandeB, this.modeA.clone(), this.modeB.clone(), super.origineProgramme);
     }
 
     
     @Override
     public int execute(Memoire memoire, int adresse, ProgrammeRedCode programme) {
         int adresseSuivante = modeA.adresseCible(memoire, adresse, operandeA);
+        memoire.lire(adresseSuivante).setOrigineProgramme(super.origineProgramme);
         return adresseSuivante;
     }
 }

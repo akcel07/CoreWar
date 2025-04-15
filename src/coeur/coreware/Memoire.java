@@ -21,7 +21,7 @@ public class Memoire extends ModeleEcoutable  {
 
     public void initialiserMemoire() {
         for (int i = 0; i < TAILLE_MEMOIRE; i++) {
-            cellules[i] = new DAT(0, 0,new ModeDirect(0), new ModeDirect(0), true, 1);
+            cellules[i] = new DAT(0, 0,new ModeDirect(0), new ModeDirect(0), true, 0);
         }
         notifierObservateurs(); // On notifie une seule fois à la fin
     }
@@ -96,13 +96,13 @@ public class Memoire extends ModeleEcoutable  {
         while (iterator.hasNext()) {
             ProgrammeRedCode programme = iterator.next();
             int pointeur = this.placerProgrammeEnMemoire(programme);
-            Color color = (numProgramme == 1) ? Color.RED : Color.BLUE;
+            //Color color = (numProgramme == 1) ? Color.RED : Color.BLUE;
     
             int index = 0;
             Iterator<Instruction> it = programme.iterator();
             while (it.hasNext()) {
                 Instruction inst = it.next();
-                inst.setOrigineProgramme(numProgramme);
+                //inst.setOrigineProgramme(numProgramme);
                 this.ecrire(pointeur + index, inst);
                 index++;
             }

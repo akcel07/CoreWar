@@ -186,10 +186,19 @@ public class Panneau extends JPanel implements Observateur, ObservateurInstructi
             Instruction inst = memoire.lire(i);
             if (inst instanceof DAT && ((DAT) inst).estParDefaut()) {
                 casesMemoire[i].setBackground(Color.GRAY);
-                casesMemoire[i].setToolTipText("Adresse: " + i + " | Contenu: Vide");
+                casesMemoire[i].setToolTipText("Adresse: " + i + " | Contenu: Vide"+"original prog"+inst.getOrigineProgramme());
             } else {
-                casesMemoire[i].setBackground(inst.getCouleur());
-                casesMemoire[i].setToolTipText("Adresse: " + i + " | Instruction: " + inst.toString());
+                if(inst.getOrigineProgramme()==1){
+                casesMemoire[i].setBackground(Color.RED);
+                casesMemoire[i].setToolTipText("Adresse: " + i + " | Instruction: " + inst.toString() +"original prog"+ inst.getOrigineProgramme());
+            }else if (inst.getOrigineProgramme()==0) {
+                casesMemoire[i].setBackground(Color.GREEN);
+                casesMemoire[i].setToolTipText("Adresse: " + i + " | Instruction: " + inst.toString()+"original prog"+inst.getOrigineProgramme());
+            }
+            else if (inst.getOrigineProgramme()==2) {
+                casesMemoire[i].setBackground(Color.BLUE);
+                casesMemoire[i].setToolTipText("Adresse: " + i + " | Instruction: " + inst.toString()+"original prog"+inst.getOrigineProgramme());
+            }
             }
         }
         repaint();

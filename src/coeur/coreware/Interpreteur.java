@@ -6,13 +6,13 @@ import java.util.*;
 
 public class Interpreteur {
 
-    private int origineProgramme; // 1 ou 2, selon le programme en cours
+    //private int origineProgramme; // 1 ou 2, selon le programme en cours
 
-    public Interpreteur(int origineProgramme) {
-        this.origineProgramme = origineProgramme;
+    public Interpreteur() {
+        
     }
 
-    public Instruction creer(String ligne) {
+    public Instruction creer(String ligne , int origineProgramme) {
         if (ligne == null || ligne.trim().isEmpty()) {
             throw new IllegalArgumentException("La ligne ne peut pas être vide.");
         }
@@ -95,14 +95,14 @@ public class Interpreteur {
     /**
      * Convertit un texte en programme RedCode.
      */
-    public ProgrammeRedCode textToProgramme(String text , String nom) {
-        ProgrammeRedCode programme = new ProgrammeRedCode(nom);
+    public ProgrammeRedCode textToProgramme(String text,String nom , int numeroProgramme) {
+        ProgrammeRedCode programme = new ProgrammeRedCode(nom,numeroProgramme);
 
         for (String ligne : text.split("\\n")) {
             ligne = ligne.trim();
             if (ligne.isEmpty()) continue;
 
-            Instruction instruction = this.creer(ligne);
+            Instruction instruction = this.creer(ligne,numeroProgramme);
             if (instruction != null) {
                 programme.ajouterInstruction(instruction);
             } else {
@@ -116,9 +116,9 @@ public class Interpreteur {
     /**
      * Saisie interactive d'un programme via la console.
      */
-    public ProgrammeRedCode saisirProgramme() {
+    public ProgrammeRedCode saisirProgramme(int numeroProgramme) {
         Scanner scanner = new Scanner(System.in);
-        ProgrammeRedCode programme = new ProgrammeRedCode();
+        ProgrammeRedCode programme = new ProgrammeRedCode( numeroProgramme);
 
         System.out.println("Entrez votre programme RedCode (laissez une ligne vide pour terminer) :");
         while (true) {
@@ -126,7 +126,7 @@ public class Interpreteur {
             String ligne = scanner.nextLine().trim();
             if (ligne.isEmpty()) break;
 
-            Instruction instruction = this.creer(ligne);
+            Instruction instruction = this.creer(ligne,numeroProgramme);
             if (instruction != null) {
                 programme.ajouterInstruction(instruction);
             } else {

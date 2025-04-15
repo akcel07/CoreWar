@@ -6,7 +6,7 @@ public class Demo {
         System.out.println("Démarrage du programme...");
 
         // Créer la liste des programmes et la mémoire
-        Interpreteur interpreteur = new Interpreteur(1);
+        Interpreteur interpreteur = new Interpreteur();
         // Créer le panneau (interface graphique)
         Mars mars = new Mars();
         Panneau panneau = new Panneau(mars);

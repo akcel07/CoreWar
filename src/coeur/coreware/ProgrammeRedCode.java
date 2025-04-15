@@ -7,17 +7,20 @@ import java.util.Iterator;
 
 public class ProgrammeRedCode implements Iterable<Instruction> {
     public String nom;
+    public int numeroProgramme;
     private final ArrayList<Instruction> programme;
     public FileAttente fileAttente ;
 
-    public ProgrammeRedCode(String nom) {
+    public ProgrammeRedCode(String nom, int numeroProgramme) {
         this.nom =nom;
         this.programme = new ArrayList<>();
         this.fileAttente =new FileAttente();
+        this.numeroProgramme = numeroProgramme;
     }
-    public ProgrammeRedCode() {
+    public ProgrammeRedCode(int numeroProgramme) {
         this.programme = new ArrayList<>();
         this.fileAttente =new FileAttente();
+        this.numeroProgramme = numeroProgramme;
     }
 
     //Getter

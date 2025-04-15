@@ -17,33 +17,35 @@ public class ADD extends Instruction {
     
 @Override
 public int execute(Memoire memoire, int adresse, ProgrammeRedCode programme) {
-    int adresseCibleA = modeA.adresseCible(memoire, adresse, operandeA);
-    int adresseCibleB = modeB.adresseCible(memoire, adresse, operandeB);
+ int adresseCibleA = modeA.adresseCible(memoire, adresse, operandeA);
+ int adresseCibleB = modeB.adresseCible(memoire, adresse, operandeB);
 
-    Instruction cible = memoire.lire(adresseCibleB);
+ Instruction cible = memoire.lire(adresseCibleB);
 
-    if (modeA instanceof ModeImmediat) {
-        // Ajouter valeur immédiate à operandeB
-        int nouveauB = cible.getOperandeB() + operandeA;
-        cible.setOperandeB(nouveauB);
-    } else {
-        // Ajouter les deux champs de l'instruction source à la cible
-        Instruction source = memoire.lire(adresseCibleA);
-        int nouveauA = cible.getOperandeA() + source.getOperandeA();
-        int nouveauB = cible.getOperandeB() + source.getOperandeB();
-        cible.setOperandeA(nouveauA);
-        cible.setOperandeB(nouveauB);
-    }
+ if (modeA instanceof ModeImmediat) {
+ // Cas immédiat : ajouter la valeur immédiate à operandeB
+ int nouveauB = cible.getOperandeB() + operandeA;
+ cible.setOperandeB(nouveauB);
+ } else {
+ // Cas normal : Ajouter les deux opérandes de l'instruction source à la cible
+ Instruction source = memoire.lire(adresseCibleA);
+ int nouveauA = cible.getOperandeA() + source.getOperandeA();
+ int nouveauB = cible.getOperandeB() + source.getOperandeB();
+ cible.setOperandeA(nouveauA);
+ cible.setOperandeB(nouveauB);
+ }
 
-    // 🚩 Correction : ne PAS changer origine sauf si DAT par défaut
-    if (cible instanceof DAT && ((DAT) cible).estParDefaut()) {
-        cible.setOrigineProgramme(this.origineProgramme);
-        ((DAT) cible).setParDefaut(false);
-    }
+ // \uD83D\uDD12 Corrigé : on ne change l'origine QUE si c'est un DAT par défaut
+ if (cible instanceof DAT && ((DAT) cible).estParDefaut()) {
+ cible.setOrigineProgramme(this.origineProgramme);
+ ((DAT) cible).setParDefaut(false);
+ }
 
-    memoire.ecrire(adresseCibleB, cible);
+ // On repose l'instruction modifiée en mémoire sans toucher à l'origine autrement
+ memoire.ecrire(adresseCibleB, cible);
 
-    return adresse + 1;
+ return adresse + 1;
 }
+
 
 }

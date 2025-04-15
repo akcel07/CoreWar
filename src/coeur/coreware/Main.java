@@ -10,7 +10,7 @@ public class Main {
         //ListeProgrammes listeProgrammes = new ListeProgrammes();
                 // Initialisation du jeu
         Mars mars = new Mars();
-        Interpreteur inter = new Interpreteur(1);
+        Interpreteur inter = new Interpreteur();
         Scanner scanner = new Scanner(System.in);
         System.out.println("Bienvenue dans CoreWar !");
         int numeroProgramme = 1;
@@ -18,7 +18,7 @@ public class Main {
         while (true) {
             System.out.println("Veuillez entrer le programme RedCode numéro " + numeroProgramme + " (une instruction par ligne, ligne vide pour terminer) :");
             
-            ProgrammeRedCode programme = inter.saisirProgramme();
+            ProgrammeRedCode programme = inter.saisirProgramme(numeroProgramme);
 
             // Affichage du programme saisi
             System.out.println("Le programme " + numeroProgramme + " : \n" + programme);

@@ -42,8 +42,10 @@ public class Controleur {
             }
             String nom1 = "programmeA";
             String nom2 = "programmeB";
-            ProgrammeRedCode progA = interpreteur.textToProgramme(programmeA , nom1);
-            ProgrammeRedCode progB = interpreteur.textToProgramme(programmeB, nom2);
+            int numeroProgramme1 = 1;
+            int numeroProgramme2 = 2;
+            ProgrammeRedCode progA = interpreteur.textToProgramme(programmeA , nom1, numeroProgramme1);
+            ProgrammeRedCode progB = interpreteur.textToProgramme(programmeB, nom2, numeroProgramme2);
             
             this.mars.getListeProgrammes().ajouterProgramme(progA);
             this.mars.getListeProgrammes().ajouterProgramme(progB);
@@ -62,7 +64,7 @@ public class Controleur {
                     	int vitesse = this.panneau.getVitesse(); // Utiliser la méthode publique
                         this.mars.getCU().executerCycle();
                         Thread.sleep(vitesse); // Attendre avant d'exécuter le prochain cycle
-                        System.out.println(this.mars.getCU().getProgrammeVanqueur());
+                        //System.out.println(this.mars.getCU().getProgrammeVanqueur());
                         //System.out.println("pas d'erreurs ");
                     }else{
                         

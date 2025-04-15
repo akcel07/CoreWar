@@ -21,7 +21,7 @@ public abstract class Instruction {
         this.modeA = modeA;
         this.modeB = modeB;
         this.origineProgramme = origineProgramme;
-        this.couleur = (origineProgramme == 1) ? Color.RED : Color.BLUE; // Définir la couleur
+        //this.couleur = (origineProgramme == 1) ? Color.RED : Color.BLUE; // Définir la couleur
         this.hasTwoOperands = true;
     }
 
@@ -55,7 +55,7 @@ public abstract class Instruction {
 
     public void setOrigineProgramme(int origineProgramme) {
         this.origineProgramme = origineProgramme;
-        this.couleur = (origineProgramme == 1) ? Color.RED : Color.BLUE; // Mettre à jour la couleur si besoin
+        //this.couleur = (origineProgramme == 1) ? Color.RED : Color.BLUE; // Mettre à jour la couleur si besoin
     }
     public int getOrigineProgramme(){
         return this.origineProgramme;

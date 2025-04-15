@@ -14,10 +14,7 @@ public class ModeDirect implements ModeAdressage {
         this.operande = operande;
     }
 
-    /*@Override
-    public int obtenirAdresseEffective(int adresse, int operande) {
-        return this.operande;
-    }*/
+
 
     @Override
     public int adresseCible(Memoire memoire , int adresse , int operande){

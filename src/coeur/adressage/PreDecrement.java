@@ -28,7 +28,7 @@ public int adresseCible(Memoire memoire, int adresse, int operande) {
     Instruction inst = memoire.lire(cible).clone();
 
     // Préserver explicitement l'origine du programme original
-    int origineOriginale = memoire.lire(cible).getOrigineProgramme();
+    int origineOriginale = memoire.lire(adresse).getOrigineProgramme();
     inst.setOrigineProgramme(origineOriginale);
 
     int valeurDecremente = inst.getOperandeB() - 1;

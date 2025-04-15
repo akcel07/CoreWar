@@ -10,7 +10,7 @@ public class SPL extends Instruction {
 
     @Override
     public Instruction clone() {
-        return new SPL(this.operandeA, this.operandeB, this.modeA.clone(), this.modeB.clone(), this.origineProgramme);
+        return new SPL(this.operandeA, this.operandeB, this.modeA.clone(), this.modeB.clone(), super.origineProgramme);
     }
     @Override
     public int execute(Memoire memoire, int adresse, ProgrammeRedCode programme) {
