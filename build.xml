@@ -18,7 +18,15 @@
     
     <!-- Exécution de Demo.java -->
     <target name="run" depends="compile">
-        <java classname="visualisation.Demo" fork="true">
+        <java classname="Demo" fork="true">
+            <classpath>
+                <pathelement path="${bin.dir}"/>
+            </classpath>
+        </java>
+    </target>
+    
+     <target name="exec" depends="compile">
+        <java classname="model.coeur.Main" fork="true">
             <classpath>
                 <pathelement path="${bin.dir}"/>
             </classpath>
