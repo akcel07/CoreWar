@@ -16,11 +16,7 @@ public class ProgrammeRedCode implements Iterable<Instruction> {
         this.fileAttente =new FileAttente();
         this.numeroProgramme = numeroProgramme;
     }
-    public ProgrammeRedCode(int numeroProgramme) {
-        this.programme = new ArrayList<>();
-        this.fileAttente =new FileAttente();
-        this.numeroProgramme = numeroProgramme;
-    }
+
 
     //Getter
     public ArrayList<Instruction> getProgramme(){
@@ -59,18 +55,22 @@ public class ProgrammeRedCode implements Iterable<Instruction> {
     public String toString() {
         StringBuilder sb = new StringBuilder("ProgrammeRedCode:\n");
         for (Instruction instruction : programme) {
-            sb.append(instruction.getClass().getSimpleName()).append(" - ")
-              .append("Opérande A: ").append(instruction.getOperandeA())
-              .append(" (").append(instruction.getModeA()).append(")");
-
-            if (instruction.hasSecondOperand()) { // Vérifie si l'instruction a été instanciée avec 2 opérandes
-                sb.append(", Opérande B: ").append(instruction.getOperandeB())
-                  .append(" (").append(instruction.getModeB()).append(")");
-            }
-
-            sb.append("\n");
+            sb.append(instruction.toString()).append("\n");
         }
         return sb.toString();
     }
+    
+    
+    public ProgrammeRedCode copier() {
+        ProgrammeRedCode copie = new ProgrammeRedCode(this.nom, this.numeroProgramme);
+        for (Instruction i : this.programme) {
+            copie.ajouterInstruction(i.clone());
+        }
+        copie.fileAttente = this.fileAttente.clone(); // si FileAttente supporte le clonage
+        return copie;
+    }
+    
+
 
 } 
+

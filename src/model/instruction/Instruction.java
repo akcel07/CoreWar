@@ -14,7 +14,7 @@ public abstract class Instruction {
     protected ModeAdressage modeB;
     protected int origineProgramme; // 1 ou 2 selon le programme
     private Color couleur; // Couleur associée à l'instruction
-    private boolean hasTwoOperands; // Pour l'affichage CMD
+   
 
     // Constructeur pour les instructions avec 2 opérandes
     public Instruction(int operandeA, int operandeB, ModeAdressage modeA, ModeAdressage modeB, int origineProgramme) {
@@ -24,7 +24,7 @@ public abstract class Instruction {
         this.modeB = modeB;
         this.origineProgramme = origineProgramme;
         //this.couleur = (origineProgramme == 1) ? Color.RED : Color.BLUE; // Définir la couleur
-        this.hasTwoOperands = true;
+        
     }
 
 
@@ -51,9 +51,6 @@ public abstract class Instruction {
         return this.couleur;
     }
 
-    public boolean hasSecondOperand() {
-        return hasTwoOperands;
-    }
 
     public void setOrigineProgramme(int origineProgramme) {
         this.origineProgramme = origineProgramme;

@@ -34,7 +34,7 @@ public class UniteControlle extends ModeleEcoutable{
         return liste;
     }
 
-    public ProgrammeRedCode getProgrammeVanqueur(){
+    public ProgrammeRedCode getProgrammeVainqueur(){
        return this.programmeVanqueur;
     }
 
@@ -47,7 +47,7 @@ public class UniteControlle extends ModeleEcoutable{
     }
 
     //Setters
-    public void setProgrammeVanqueur (ProgrammeRedCode programmeVanqueur){
+    public void setProgrammeVainqueur (ProgrammeRedCode programmeVanqueur){
         this.programmeVanqueur=programmeVanqueur;
     }
 
@@ -68,19 +68,24 @@ public class UniteControlle extends ModeleEcoutable{
 
 
     }
-
-
-    public void executerCycle(int nombreCycle ) {
-        if(liste.size() > 1){
-            for (int i = 0 ; i< nombreCycle;i++ ) {
-                parcourireListeProgrammes(this.liste);
-                verifierVainqueur();
-                }
-        }else {
+    public void executerCycle() {
+        executerCycle(1);
+    }
+    
+    public void executerCycle(int nombreCycle) {
+        for (int i = 0; i < nombreCycle && liste.size() > 1; i++) {
+            parcourireListeProgrammes(this.liste);
+            this.nombreCycle++;
+        }
+    
+        if (liste.size() <= 1) {
             setJeuTerminer(true);
             verifierVainqueur();
-            }
+        }
     }
+    
+
+
 
  //parcourire la liste des programme 
  public void parcourireListeProgrammes(ListeProgrammes liste) {
@@ -113,7 +118,7 @@ public class UniteControlle extends ModeleEcoutable{
 
     public void verifierVainqueur(){
         if(this.liste.size()==1){
-            setProgrammeVanqueur(this.liste.get(0));
+            setProgrammeVainqueur(this.liste.get(0));
         }
         else if (this.liste.size()==0){
             //setProgrammeVanqueur(null);

@@ -17,7 +17,7 @@ public class SPL extends Instruction {
     public int execute(Memoire memoire, int adresse, ProgrammeRedCode programme) {
         int adresseCible1 = modeA.adresseCible(memoire, adresse, operandeA);
 
-        if (programme.fileAttente.taille() < 10000) {  // Supposons une limite de 1000
+        if (programme.fileAttente.taille() < 100000) {  // Supposons une limite de 1000
             programme.fileAttente.ajouter(adresse+1);
         } else {
             System.out.println("Impossible d'ajouter un processus, la file d'attente est pleine.");

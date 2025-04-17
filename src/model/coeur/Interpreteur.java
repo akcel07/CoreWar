@@ -118,23 +118,26 @@ public class Interpreteur {
      * Saisie interactive d'un programme via la console.
      */
     public ProgrammeRedCode saisirProgramme(int numeroProgramme) {
-        Scanner scanner = new Scanner(System.in);
-        ProgrammeRedCode programme = new ProgrammeRedCode( numeroProgramme);
-
+        ProgrammeRedCode programme = new ProgrammeRedCode("prog_" + numeroProgramme, numeroProgramme);
+    
         System.out.println("Entrez votre programme RedCode (laissez une ligne vide pour terminer) :");
-        while (true) {
-            System.out.print("> ");
-            String ligne = scanner.nextLine().trim();
-            if (ligne.isEmpty()) break;
-
-            Instruction instruction = this.creer(ligne,numeroProgramme);
-            if (instruction != null) {
-                programme.ajouterInstruction(instruction);
-            } else {
-                System.err.println("Instruction invalide, veuillez réessayer.");
+    
+        try (Scanner scanner = new Scanner(System.in)) {
+            while (true) {
+                System.out.print("> ");
+                String ligne = scanner.nextLine().trim();
+                if (ligne.isEmpty()) break;
+    
+                Instruction instruction = this.creer(ligne, numeroProgramme);
+                if (instruction != null) {
+                    programme.ajouterInstruction(instruction);
+                } else {
+                    System.err.println("Instruction invalide, veuillez réessayer.");
+                }
             }
         }
-
+    
         return programme;
     }
+    
 }

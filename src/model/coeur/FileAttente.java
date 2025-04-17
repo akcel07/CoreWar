@@ -44,4 +44,14 @@ public class FileAttente {
     public int taille() {
         return queue.size();
     }
+    
+    @Override
+    public FileAttente clone() {
+        FileAttente copie = new FileAttente();
+        copie.queue.addAll(this.queue); // Clonage réel
+        return copie;
+    }
+    
+
 }
+

@@ -1,0 +1,4 @@
+SPL 0
+MOV -1   0
+JMP -2
+DAT 0    0

@@ -20,7 +20,7 @@ public class GuerrierFactory {
 
     // Génère un ProgrammeRedCode aléatoire
     public static ProgrammeRedCode genererGuerrierAleatoire(int taille, int origineProgramme) {
-        ProgrammeRedCode programme = new ProgrammeRedCode("Guerrier_Aleatoire_" + origineProgramme,origineProgramme);
+        ProgrammeRedCode programme = new ProgrammeRedCode("genetic_" + origineProgramme,origineProgramme);
 
         for (int i = 0; i < taille; i++) {
             programme.ajouterInstruction(genererInstructionAleatoire(origineProgramme));

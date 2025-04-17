@@ -25,9 +25,9 @@ public class Controleur {
         
 
 
-        this.panneau.getLancerButton().addActionListener(e -> lancerSimulation());
-        this.panneau.getArreterButton().addActionListener(e -> arreterSimulation());
-        this.panneau.getReinitialiserButton().addActionListener(e -> reinitialiserSimulation());
+        this.panneau.getLancerButton().addActionListener(e-> lancerSimulation());
+        this.panneau.getArreterButton().addActionListener(e-> arreterSimulation());
+        this.panneau.getReinitialiserButton().addActionListener(e-> reinitialiserSimulation());
 
     }
     public Panneau getPanneau(){
@@ -76,8 +76,8 @@ public class Controleur {
                     }else{
                         
                         System.out.println("J'ai passé par la ");
-                        if(this.mars.getCU().getProgrammeVanqueur() != null ){
-                            this.gagnant = this.mars.getCU().getProgrammeVanqueur().getNom();
+                        if(this.mars.getCU().getProgrammeVainqueur() != null ){
+                            this.gagnant = this.mars.getCU().getProgrammeVainqueur().getNom();
                             JOptionPane.showMessageDialog(
                             null,
                             "Le gagnant est : " + gagnant + " 🎉",
@@ -137,7 +137,7 @@ public class Controleur {
         this.mars.getMemoire().initialiserMemoire();
         this.mars.getListeProgrammes().vider();
         this.mars.getCU().setJeuTerminer(false) ;
-        this.mars.getCU().setProgrammeVanqueur(null);
+        this.mars.getCU().setProgrammeVainqueur(null);
         this.mars.getCU().setNombreCycle(0);
         panneau.mettreAJour();
         panneau.mettreAJourInstruction("",0);

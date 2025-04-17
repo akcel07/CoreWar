@@ -20,10 +20,3 @@ public class TestGuerrierFactory {
         System.out.println(";end");
     }
 }
-
-
-
-
-
-
-
