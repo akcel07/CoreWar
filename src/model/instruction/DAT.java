@@ -9,6 +9,10 @@ public class DAT extends Instruction {
 
     public DAT(int operandeA, int operandeB, ModeAdressage modeA, ModeAdressage modeB, int origineProgramme) {
         super(operandeA, operandeB, modeA, modeB, origineProgramme);
+        if(modeA instanceof ModeDirect || modeA instanceof ModeIndirect || modeB instanceof ModeDirect || modeB instanceof ModeIndirect){
+            setCorrecte(false);
+            System.out.println("Les modes DIRECT et INDIRECT ne sont pas autorisés pour l'opérande A et l'opérande B dans l'instruction DAT.");
+        }
         
     }
 

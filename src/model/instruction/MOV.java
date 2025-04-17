@@ -7,6 +7,11 @@ import model.adressage.*;
 public class MOV extends Instruction {
     public MOV(int operandeA, int operandeB, ModeAdressage modeA, ModeAdressage modeB, int origineProgramme) {
         super(operandeA, operandeB, modeA, modeB, origineProgramme);
+        if(modeB instanceof ModeImmediat){
+            setCorrecte(false);
+            System.out.println("Le mode IMMEDIAT n'est pas autorisé pour l'opérande B dans MOV.");
+        }
+
     }
     @Override
 public Instruction clone() {

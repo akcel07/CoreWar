@@ -7,6 +7,10 @@ import model.adressage.*;
 public class DJN extends Instruction {
     public DJN(int operandeA, int operandeB, ModeAdressage modeA, ModeAdressage modeB, int origineProgramme) {
         super(operandeA, operandeB, modeA, modeB, origineProgramme);
+        if(modeA instanceof ModeImmediat){
+            setCorrecte(false);
+            System.out.println("Le mode IMMEDIAT n'est pas autorisé pour l'opérande B dans DJN.");
+        }
     }
     @Override
     public Instruction clone() {

@@ -7,6 +7,10 @@ import model.adressage.*;
 public class JMP extends Instruction {
     public JMP(int operandeA, int operandeB, ModeAdressage modeA, ModeAdressage modeB, int origineProgramme) {
         super(operandeA, operandeB, modeA, modeB, origineProgramme);
+        if(modeA instanceof ModeImmediat){
+            setCorrecte(false);
+            System.out.println("Le mode IMMEDIAT n'est pas autorisé pour l'opérande B dans JMP.");
+        }
     }
 
     @Override

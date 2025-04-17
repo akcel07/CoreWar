@@ -23,7 +23,7 @@ public class Memoire extends ModeleEcoutable  {
 
     public void initialiserMemoire() {
         for (int i = 0; i < TAILLE_MEMOIRE; i++) {
-            cellules[i] = new DAT(0, 0,new ModeDirect(0), new ModeDirect(0), 0);
+            cellules[i] = new DAT(0, 0,new ModeImmediat(0), new ModeImmediat(0), 0);
         }
         notifierObservateurs(); // On notifie une seule fois à la fin
     }

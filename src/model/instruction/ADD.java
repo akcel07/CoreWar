@@ -7,6 +7,10 @@ import model.adressage.*;
 public class ADD extends Instruction {
     public ADD(int operandeA, int operandeB, ModeAdressage modeA, ModeAdressage modeB, int origineProgramme) {
         super(operandeA, operandeB, modeA, modeB, origineProgramme);
+        if(modeB instanceof ModeImmediat){
+            setCorrecte(false);
+            System.out.println("Le mode IMMEDIAT n'est pas autorisé pour l'opérande B dans ADD.");
+        }
     }
     @Override
     public Instruction clone() {

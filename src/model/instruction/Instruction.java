@@ -13,7 +13,7 @@ public abstract class Instruction {
     protected ModeAdressage modeA;
     protected ModeAdressage modeB;
     protected int origineProgramme; // 1 ou 2 selon le programme
-    private Color couleur; // Couleur associée à l'instruction
+    public boolean correcte;
    
 
     // Constructeur pour les instructions avec 2 opérandes
@@ -23,8 +23,7 @@ public abstract class Instruction {
         this.modeA = modeA;
         this.modeB = modeB;
         this.origineProgramme = origineProgramme;
-        //this.couleur = (origineProgramme == 1) ? Color.RED : Color.BLUE; // Définir la couleur
-        
+        this.correcte=true;
     }
 
 
@@ -47,22 +46,21 @@ public abstract class Instruction {
         return this.operandeB;
     }
 
-    public Color getCouleur() {
-        return this.couleur;
+    public boolean getCorrecte() {
+        return this.correcte;
     }
-
+    public void setCorrecte(boolean correcte) {
+        this.correcte=correcte;
+    }
 
     public void setOrigineProgramme(int origineProgramme) {
         this.origineProgramme = origineProgramme;
-        //this.couleur = (origineProgramme == 1) ? Color.RED : Color.BLUE; // Mettre à jour la couleur si besoin
     }
     public int getOrigineProgramme(){
         return this.origineProgramme;
     }
 
-    public void setCouleur(Color couleur) {
-        this.couleur = couleur;
-    }
+
 
     public int execute(Memoire memoire, int adresse, ProgrammeRedCode programme) {
         return 10;

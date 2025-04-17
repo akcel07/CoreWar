@@ -9,12 +9,14 @@ public class ProgrammeRedCode implements Iterable<Instruction> {
     public int numeroProgramme;
     private final ArrayList<Instruction> programme;
     public FileAttente fileAttente ;
+    public boolean estValide ;
 
     public ProgrammeRedCode(String nom, int numeroProgramme) {
         this.nom =nom;
         this.programme = new ArrayList<>();
         this.fileAttente =new FileAttente();
         this.numeroProgramme = numeroProgramme;
+        this.estValide=false;
     }
 
 
@@ -29,6 +31,14 @@ public class ProgrammeRedCode implements Iterable<Instruction> {
 
     public void setNom(String nom){
         this.nom=nom;
+    }
+
+    public boolean getEstValide (){
+        return this.estValide;
+    }
+
+    public void setEstValid(boolean estValide){
+        this.estValide=estValide;
     }
     //Iterateur pour gérer la liste
     @Override
@@ -48,6 +58,18 @@ public class ProgrammeRedCode implements Iterable<Instruction> {
     public int getSizeOfProgramme(){
         return this.programme.size();
     }
+
+    public void estValide() {
+    for (Instruction instruction : programme) {
+        if (!instruction.getCorrecte()) {
+            this.setEstValid(false);
+        }
+        else {
+            setEstValid(true);
+        }
+    }
+    
+}
 
 
     // Affichage des programme pour le débogage
