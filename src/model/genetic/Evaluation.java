@@ -10,21 +10,25 @@ import java.util.Arrays;
 import java.util.List;
 import java.nio.charset.StandardCharsets;
 
-
+/**
+ * Cette classe permet d'évaluer des programmes RedCode (guerriers) générés aléatoirement
+ * en les confrontant à des programmes de référence. Elle détermine les programmes "parents"
+ * qui ont un comportement suffisamment bon pour être conservés.
+ */
 public class Evaluation {
     ListeProgrammes programmesGenetiques;
     ListeProgrammes programmesReferences;
+    ListeProgrammes parents;
+
+    /**
+     * Constructeur de l'évaluateur.
+     * Initialise les listes et charge les programmes de référence depuis des fichiers RedCode.
+     */
     public Evaluation() {
         this.programmesGenetiques = new ListeProgrammes();
         this.programmesReferences = new ListeProgrammes();
+        this.parents = new ListeProgrammes();
 
-        // Générer 5 programmes aléatoires
-        for (int i = 0; i < 5; i++) {
-            ProgrammeRedCode guerrier = GuerrierFactory.genererGuerrierAleatoire(5, 1);
-            programmesGenetiques.ajouterProgramme(guerrier);
-            guerrier.setNom("guerrier_"+(i+1));
-        }
-        
         Interpreteur inter = new Interpreteur();
 
         try {
@@ -34,11 +38,11 @@ public class Evaluation {
             String silk = Files.readString(Paths.get("programmes/silk.red"), StandardCharsets.UTF_8);
             String vamp = Files.readString(Paths.get("programmes/vamp.red"), StandardCharsets.UTF_8);
 
-            ProgrammeRedCode prog1 = inter.textToProgramme(dwarf,"dwarf",2);
-            ProgrammeRedCode prog2 = inter.textToProgramme(imp,"imp",2);
-            ProgrammeRedCode prog3 = inter.textToProgramme(myrmidon,"myrmidon",2);
-            ProgrammeRedCode prog4 = inter.textToProgramme(silk,"silk",2);
-            ProgrammeRedCode prog5 = inter.textToProgramme(vamp,"vamp",2);
+            ProgrammeRedCode prog1 = inter.textToProgramme(dwarf, "dwarf", 2);
+            ProgrammeRedCode prog2 = inter.textToProgramme(imp, "imp", 2);
+            ProgrammeRedCode prog3 = inter.textToProgramme(myrmidon, "myrmidon", 2);
+            ProgrammeRedCode prog4 = inter.textToProgramme(silk, "silk", 2);
+            ProgrammeRedCode prog5 = inter.textToProgramme(vamp, "vamp", 2);
             programmesReferences.ajouterProgramme(prog1);
             programmesReferences.ajouterProgramme(prog2);
             programmesReferences.ajouterProgramme(prog3);
@@ -49,207 +53,194 @@ public class Evaluation {
         }
     }
 
+    /**
+     * Retourne la liste des programmes génétiques.
+     */
     public ListeProgrammes getProgrammesGenetiques() {
         return this.programmesGenetiques;
     }
 
+    /**
+     * Définit la liste des programmes génétiques.
+     */
     public void setProgrammesGenetiques(ListeProgrammes programmesGenetiques) {
         this.programmesGenetiques = programmesGenetiques;
     }
 
+    /**
+     * Retourne la liste des programmes de référence.
+     */
     public ListeProgrammes getProgrammesReferences() {
         return programmesReferences;
     }
 
+    /**
+     * Définit la liste des programmes de référence.
+     */
     public void setProgrammesReferences(ListeProgrammes programmesReferences) {
         this.programmesReferences = programmesReferences;
     }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    
-    public static void executerMatch(ProgrammeRedCode p1, ProgrammeRedCode p2) {
-        System.out.println("=== Nouveau Match ===");
-        System.out.println(p1.getNom() + " VS " + p2.getNom());
-    
-        // Création d'une nouvelle instance de Mars
-        Mars mars = new Mars();
-    
-        // Clonage des deux programmes pour ne pas altérer les originaux
-        ProgrammeRedCode copieP1 = p1.copier();
-        ProgrammeRedCode copieP2 = p2.copier();
-    
-        // Ajout des programmes clonés à la simulation
-        mars.getListeProgrammes().ajouterProgramme(copieP1);
-        mars.getListeProgrammes().ajouterProgramme(copieP2);
-    
-        // Chargement des programmes dans la mémoire
-        mars.getMemoire().remplirMemoire(mars.getListeProgrammes());
-    
-        // Exécution des cycles jusqu'à la fin du jeu
-        while (!mars.getCU().getJeuTerminer()) {
-            mars.getCU().executerCycle();
-        }
-    
-        // Affichage du résultat
-        ProgrammeRedCode vainqueur = mars.getCU().getProgrammeVainqueur();
-        if (vainqueur != null) {
-            System.out.println("🏆 Vainqueur : " + vainqueur.getNom());
-        } else {
-            System.out.println("🤝 Match nul !");
-        }
-    
-        System.out.println("============================\n");
+    /**
+     * Retourne la liste des parents sélectionnés.
+     */
+    public ListeProgrammes getParents() {
+        return this.parents;
     }
-    
-    
-    
-    
-    
 
+    /**
+     * Définit la liste des parents.
+     */
+    public void setParents(ListeProgrammes parent) {
+        this.parents = parent;
+    }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-      
+    /**
+     * Affiche tous les programmes génétiques actuellement chargés.
+     */
     public void afficherProgrammesGenetiques() {
         System.out.println("===== Programmes Générés Aléatoirement =====");
         for (ProgrammeRedCode g : programmesGenetiques) {
             System.out.println(g.getNom() + " :");
-            System.out.println(g); // Appelle le toString() défini dans ProgrammeRedCode
+            System.out.println(g);
             System.out.println("-----------------------------------------------------");
         }
     }
-    
-    
 
+    /**
+     * Teste les performances de chaque programme génétique contre tous les programmes de référence.
+     * Sélectionne ceux qui réussissent suffisamment bien comme "parents".
+     */
+    public void testerTousLesProgrammes() {
+        this.parents = new ListeProgrammes();
+        int tentative = 1;
 
+        while (this.parents.size() < 2) {
+            System.out.println("🔁 Tentative de génération n°" + tentative);
+            this.parents = new ListeProgrammes();
+            this.programmesGenetiques = new ListeProgrammes();
 
-
-
-
-
-
-
-
-
-
-
-
-
-public void testerTousLesProgrammes() {
-    for (ProgrammeRedCode guerrier : programmesGenetiques) {
-        List<List<String>> tableauResultats = new ArrayList<>();
-        tableauResultats.add(Arrays.asList("Adversaire", "Résultat"));
-
-        String nomGuerrier = guerrier.getNom();
-
-        for (ProgrammeRedCode adversaire : programmesReferences) {
-            String nomAdversaire = adversaire.getNom();
-
-            System.out.println("💥 Match entre " + nomGuerrier + " et " + nomAdversaire);
-            ProgrammeRedCode copieG = guerrier.copier();
-            ProgrammeRedCode copieAdv = adversaire.copier();
-
-            // Simulation
-            Mars mars = new Mars();
-            mars.getListeProgrammes().ajouterProgramme(copieG);
-            mars.getListeProgrammes().ajouterProgramme(copieAdv);
-            mars.getMemoire().remplirMemoire(mars.getListeProgrammes());
-
-            while (!mars.getCU().getJeuTerminer()) {
-                mars.getCU().executerCycle();
+            for (int i = 0; i < 5; i++) {
+                ProgrammeRedCode guerrier = GuerrierFactory.genererGuerrierAleatoire(10, 1);
+                guerrier.setNom("guerrier_" + tentative + "_" + (i + 1));
+                programmesGenetiques.ajouterProgramme(guerrier);
             }
 
-            ProgrammeRedCode vainqueur = mars.getCU().getProgrammeVainqueur();
+            for (ProgrammeRedCode guerrier : programmesGenetiques) {
+                List<List<String>> tableauResultats = new ArrayList<>();
+                String nomGuerrier = guerrier.getNom();
+                int nbNuls = 0;
+                int nbVictoires = 0;
 
-            // Résultat
-            String resultat;
-            if (vainqueur == null) {
-                resultat = "nul";
-            } else if (vainqueur.getNom().equals(nomGuerrier)) {
-                resultat = "gagné";
-            } else {
-                resultat = "perdu";
+                for (ProgrammeRedCode adversaire : programmesReferences) {
+                    String nomAdversaire = adversaire.getNom();
+                    ProgrammeRedCode copieG = guerrier.copier();
+                    ProgrammeRedCode copieAdv = adversaire.copier();
+
+                    Mars mars = new Mars();
+                    mars.getListeProgrammes().ajouterProgramme(copieG);
+                    mars.getListeProgrammes().ajouterProgramme(copieAdv);
+                    mars.getMemoire().remplirMemoire(mars.getListeProgrammes());
+
+                    int cycles = 0;
+                    while (!mars.getCU().getJeuTerminer() && cycles < 10000) {
+                        mars.getCU().executerCycle();
+                        cycles++;
+                    }
+
+                    ProgrammeRedCode vainqueur = mars.getCU().getProgrammeVainqueur();
+                    String resultat = (vainqueur == null) ? "nul" : (vainqueur == guerrier ? "gagné" : "perdu");
+                    String survie = (cycles == 10000) ? "survécu" : "KO";
+
+                    if (resultat.equals("nul")) nbNuls++;
+                    if (resultat.equals("gagné")) nbVictoires++;
+
+                    tableauResultats.add(Arrays.asList(nomGuerrier + " vs " + nomAdversaire, resultat, survie));
+                }
+
+                if (nbNuls >= 2 || nbVictoires >= 1) {
+                    this.parents.ajouterProgramme(guerrier);
+                }
+
+                System.out.println("\n=== Résultats pour " + nomGuerrier + " ===");
+                System.out.printf("%-30s | %-8s | %-8s\n", "Adversaire", "Résultat", "Survie");
+                System.out.println("----------------------------------------------------------");
+                for (List<String> ligne : tableauResultats) {
+                    System.out.printf("%-30s | %-8s | %-8s\n", ligne.get(0), ligne.get(1), ligne.get(2));
+                }
+                System.out.println("==========================================\n");
             }
 
-            tableauResultats.add(Arrays.asList(nomGuerrier + " vs " + nomAdversaire, resultat));
+            tentative++;
         }
 
-        // Affichage du tableau
-        System.out.println("\n=== Résultats pour " + nomGuerrier + " ===");
-        for (List<String> ligne : tableauResultats) {
-            System.out.printf("%-30s | %-7s\n", ligne.get(0), ligne.get(1));
+        System.out.println("✅ Parents valables trouvés !");
+        for (ProgrammeRedCode parent : parents) {
+            System.out.println("👨‍👧‍👦 Parent : " + parent.getNom());
         }
-        System.out.println("==========================================\n");
     }
-}
 
+    /**
+     * Teste les programmes déjà présents dans la liste programmesGenetiques contre les programmes de référence.
+     * Met à jour la liste des parents si certains remplissent les conditions.
+     */
+    public void testerProgrammeExistant() {
+        this.parents = new ListeProgrammes();
     
+        for (ProgrammeRedCode guerrier : this.programmesGenetiques) {
+            List<List<String>> tableauResultats = new ArrayList<>();
+            String nomGuerrier = guerrier.getNom();
+            int nbNuls = 0;
+            int nbVictoires = 0;
     
+            for (ProgrammeRedCode adversaire : programmesReferences) {
+                String nomAdversaire = adversaire.getNom();
+                ProgrammeRedCode copieG = guerrier.copier();
+                ProgrammeRedCode copieAdv = adversaire.copier();
     
+                Mars mars = new Mars();
+                mars.getListeProgrammes().ajouterProgramme(copieG);
+                mars.getListeProgrammes().ajouterProgramme(copieAdv);
+                mars.getMemoire().remplirMemoire(mars.getListeProgrammes());
     
+                int cycles = 0;
+                while (!mars.getCU().getJeuTerminer() && cycles < 10000) {
+                    mars.getCU().executerCycle();
+                    cycles++;
+                }
     
+                ProgrammeRedCode vainqueur = mars.getCU().getProgrammeVainqueur();
+                String resultat = (vainqueur == null) ? "nul" : (vainqueur == guerrier ? "gagné" : "perdu");
+                String survie = (cycles == 10000) ? "survécu" : "KO";
     
+                if (resultat.equals("nul")) nbNuls++;
+                if (resultat.equals("gagné")) nbVictoires++;
+    
+                tableauResultats.add(Arrays.asList(nomGuerrier + " vs " + nomAdversaire, resultat, survie));
+            }
+    
+            if (nbNuls >= 2 || nbVictoires >= 1) {
+                this.parents.ajouterProgramme(guerrier);
+            }
+    
+            System.out.println("\n=== Résultats pour " + nomGuerrier + " ===");
+            System.out.printf("%-30s | %-8s | %-8s\n", "Adversaire", "Résultat", "Survie");
+            System.out.println("----------------------------------------------------------");
+            for (List<String> ligne : tableauResultats) {
+                System.out.printf("%-30s | %-8s | %-8s\n", ligne.get(0), ligne.get(1), ligne.get(2));
+            }
+            System.out.println("==========================================\n");
+        }
+    
+        if (this.parents.size() > 0) {
+            System.out.println("\n✅ Parents valables trouvés !");
+            for (ProgrammeRedCode parent : parents) {
+                System.out.println("🔹 " + parent.getNom());
+                System.out.println(parent.toString());
+                System.out.println("----------------------------------");
+            }
+        } else {
+            System.out.println("❌ Aucun parent valide trouvé parmi les programmes existants.");
+        }
+    }
 }

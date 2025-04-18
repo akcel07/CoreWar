@@ -4,13 +4,34 @@ import model.adressage.*;
 import model.instruction.Instruction;
 import java.util.*;
 
+/**
+ * Interprète des instructions RedCode depuis du texte.
+ */
+
+
 public class Interpreteur {
 
-    //private int origineProgramme; // 1 ou 2, selon le programme en cours
+
 
     public Interpreteur() {
         
     }
+
+
+    /**
+     * Crée une instruction RedCode à partir d'une ligne de texte.
+     * 
+     * La ligne doit suivre le format RedCode : OPCODE [OPERANDE_A] [OPERANDE_B].
+     * Si un seul opérande est fourni, le second sera automatiquement complété à 0.
+     *
+     * @param ligne Ligne contenant l'instruction à parser
+     * @param origineProgramme Identifiant du programme d’origine
+     * @return Une instance d'Instruction prête à être utilisée, ou null si une erreur survient
+     * @throws IllegalArgumentException si la ligne est vide ou mal formée
+     */
+
+
+
 
     public Instruction creer(String ligne , int origineProgramme) {
         if (ligne == null || ligne.trim().isEmpty()) {
@@ -66,7 +87,11 @@ public class Interpreteur {
     }
 
     /**
-     * Analyse un opérande pour déterminer son mode d'adressage.
+     * Analyse un opérande et retourne son mode d'adressage.
+     * 
+     * @param operande Chaîne représentant l'opérande (ex. "#5", "@3", "<2", "4")
+     * @return L'objet ModeAdressage correspondant
+     * @throws IllegalArgumentException si l'opérande est invalide ou vide
      */
     private static ModeAdressage analyserMode(String operande) {
         if (operande == null || operande.isEmpty()) {
@@ -85,15 +110,23 @@ public class Interpreteur {
     }
 
     /**
-     * Extrait la valeur numérique d'un opérande en ignorant les symboles.
+     * Extrait la valeur numérique d’un opérande en ignorant les symboles (#, @, <).
+     *
+     * @param operande Opérande contenant une valeur numérique
+     * @return La valeur entière contenue dans l'opérande (0 si vide)
      */
     private static int extraireValeur(String operande) {
         String valeurStr = operande.replaceAll("[^\\d-]", ""); // Garde les chiffres et le "-"
         return valeurStr.isEmpty() ? 0 : Integer.parseInt(valeurStr);
     }
 
-    /**
-     * Convertit un texte en programme RedCode.
+     /**
+     * Convertit un texte complet représentant un programme RedCode en un ProgrammeRedCode.
+     *
+     * @param text Texte du programme RedCode (une instruction par ligne)
+     * @param nom Nom du programme
+     * @param numeroProgramme Numéro identifiant le programme
+     * @return Un objet ProgrammeRedCode contenant les instructions interprétées
      */
     
     public ProgrammeRedCode textToProgramme(String text,String nom , int numeroProgramme) {
@@ -114,8 +147,11 @@ public class Interpreteur {
         return programme;
     }
 
-    /**
-     * Saisie interactive d'un programme via la console.
+     /**
+     * Permet à l'utilisateur de saisir manuellement un programme RedCode via la console.
+     *
+     * @param numeroProgramme Numéro identifiant le programme
+     * @return Un objet ProgrammeRedCode basé sur la saisie utilisateur
      */
     public ProgrammeRedCode saisirProgramme(int numeroProgramme) {
         ProgrammeRedCode programme = new ProgrammeRedCode("prog_" + numeroProgramme, numeroProgramme);

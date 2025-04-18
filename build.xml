@@ -1,42 +1,87 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project name="MonProjetJava" default="run" basedir=".">
+<project name="CoreWar" default="compile" basedir=".">
 
-    <!-- Définition des chemins -->
+    <!-- === Répertoires === -->
     <property name="src.dir" value="src"/>
+    <property name="test.dir" value="test"/>
     <property name="build.dir" value="build"/>
-    <property name="bin.dir" value="${build.dir}"/>
-    
-    <!-- Création des répertoires nécessaires -->
-    <target name="init">
-        <mkdir dir="${bin.dir}"/>
-    </target>
-    
-    <!-- Compilation des fichiers sources -->
-    <target name="compile" depends="init">
-        <javac source="11" target="11" srcdir="${src.dir}" destdir="${bin.dir}" includeantruntime="false"/>
-    </target>
-    
-    <!-- Exécution de Demo.java -->
-    <target name="run" depends="compile">
-        <java classname="Demo" fork="true">
-            <classpath>
-                <pathelement path="${bin.dir}"/>
-            </classpath>
-        </java>
-    </target>
-    
-     <target name="exec" depends="compile">
-        <java classname="model.coeur.Main" fork="true">
-            <classpath>
-                <pathelement path="${bin.dir}"/>
-            </classpath>
-        </java>
-    </target>
-    
-    <!-- Nettoyage des fichiers compilés -->
+    <property name="lib.dir" value="lib"/>
+
+    <!-- === Nettoyage du dossier de compilation === -->
     <target name="clean">
         <delete dir="${build.dir}"/>
+        <echo message="🧹 Dossier 'build/' nettoyé."/>
     </target>
-    
+
+    <!-- === Compilation du code source === -->
+    <target name="compile-src">
+        <mkdir dir="${build.dir}"/>
+        <javac includeantruntime="false" debug="true"
+               srcdir="${src.dir}" destdir="${build.dir}">
+            <classpath>
+                <fileset dir="${lib.dir}" includes="**/*.jar"/>
+            </classpath>
+        </javac>
+        <echo message="✅ Code source compilé."/>
+    </target>
+
+    <!-- === Compilation des tests avec les .jar === -->
+    <target name="compile-tests" depends="compile-src">
+        <javac includeantruntime="false" debug="true"
+               srcdir="${test.dir}" destdir="${build.dir}">
+            <classpath>
+                <pathelement path="${build.dir}"/>
+                <pathelement path="${src.dir}"/>
+                <fileset dir="${lib.dir}" includes="**/*.jar"/>
+            </classpath>
+        </javac>
+        <echo message="✅ Tests compilés avec succès."/>
+    </target>
+
+    <!-- === Compilation complète === -->
+    <target name="compile" depends="compile-src, compile-tests">
+        <echo message="📦 Compilation totale terminée."/>
+    </target>
+
+    <!-- === Exécution console === -->
+    <target name="run-console" depends="compile">
+        <java classname="model.coeur.Main" fork="true">
+            <classpath>
+                <pathelement path="${build.dir}"/>
+                <fileset dir="${lib.dir}" includes="**/*.jar"/>
+            </classpath>
+        </java>
+    </target>
+
+    <!-- === Exécution interface graphique === -->
+    <target name="run-interface" depends="compile">
+        <java classname="Demo" fork="true">
+            <classpath>
+                <pathelement path="${build.dir}"/>
+                <fileset dir="${lib.dir}" includes="**/*.jar"/>
+            </classpath>
+        </java>
+    </target>
+
+    <!-- === Exécution module génétique === -->
+    <target name="run-genetic" depends="compile">
+        <java classname="model.genetic.MainGenetic" fork="true">
+            <classpath>
+                <pathelement path="${build.dir}"/>
+                <fileset dir="${lib.dir}" includes="**/*.jar"/>
+            </classpath>
+        </java>
+    </target>
+
+    <!-- === Exécution de tous les tests === -->
+    <target name="run-test" depends="compile">
+        <java classname="test.TestRunner" fork="true">
+            <classpath>
+                <pathelement path="${build.dir}"/>
+                <fileset dir="${lib.dir}" includes="**/*.jar"/>
+            </classpath>
+        </java>
+    </target>
+
 </project>
 

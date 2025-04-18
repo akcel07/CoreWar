@@ -1,0 +1,396 @@
+\documentclass[12pt]{article}
+\usepackage{subcaption}
+\usepackage[utf8]{inputenc}  
+\usepackage[french]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{algorithm2e}
+\usepackage[backend=biber,style=numeric,sorting=none]{biblatex}
+\usepackage{hyperref}  
+\usepackage{xcolor}    
+\usepackage{listings}   
+\usepackage{float} 
+\usepackage{algorithm2e}
+\usepackage{algpseudocode} 
+
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=red,
+    urlcolor=magenta
+}
+
+\lstset{
+  inputencoding=utf8,
+  extendedchars=true,
+  language=Java,
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{blue},
+  commentstyle=\color{gray},
+  stringstyle=\color{red},
+  breaklines=true,
+  showstringspaces=false,
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  frame=single,
+  captionpos=b,
+}
+
+\begin{document}
+
+\pagenumbering{arabic}
+
+\begin{titlepage}
+    \centering
+    \includegraphics[width=0.4\textwidth]{images/unicaen.png}
+    \vspace{1cm}
+    
+    {\Large \textbf{Université Caen Normandie}}\\[0.5cm]
+    {\large U.F.R des Sciences\\L2 Informatique}\\[1cm]
+
+    \vfill
+    \vspace{-1cm}
+    \rule{\textwidth}{0.8pt} \\[0.7cm]
+    {\Huge \textbf{Simulateur et Générateur de \\[0.8cm]
+    programmes Corewar en Java}}\\[0.8cm]
+    \rule{\textwidth}{0.8pt} \\[0.7cm]
+    {\Large Rapport de projet en Conception logicielle 1}\\[1cm]
+    
+    \textbf{Réalisé par :} \\ 
+    Akcel Arab \\
+    Belaid Azil \\
+    Massinissa Meghira\\
+    Mahdi Mobarek \\[0.5cm]
+    
+    \textbf{Encadrant :} \\ Emmanuel Cagniot \\[1cm]
+    
+    \vfill
+    \rule{\textwidth}{1pt} \\[0.5cm]
+    
+    {\Large Année universitaire 2024-2025}
+
+\end{titlepage}
+
+\clearpage
+\tableofcontents
+\clearpage
+
+\section{Introduction}
+
+Le projet Corewar, qui a été entrepris dans le cadre de notre semestre de développement logiciel, visait à créer un générateur de programmes capables de s'affronter dans l'environnement de simulation MARS (Memory Array Redcode Simulator). Corewar est un jeu de programmation fascinant dans lequel des programmes informatiques, appelés "guerriers", s'affrontent sur une machine virtuelle pour obtenir le contrôle de la mémoire. L'objectif principal de ce projet était de concevoir une plateforme qui permettrait à ces programmes de se mesurer efficacement les uns aux autres, tout en générant de nouveaux guerriers de manière automatique en utilisant des techniques d'algorithmie évolutionnaire.
+
+Le défi était de taille, puisqu'il fallait d'abord simuler la machine virtuelle MARS et exécuter des programmes écrits dans le langage RedCode, un langage d'assemblage minimaliste utilisé dans Corewar. Par la suite, l'objectif était de développer une méthode permettant de générer des programmes performants. Pour ce faire, nous avons choisi d'explorer l'utilisation d'algorithmes évolutionnaires, tels que les algorithmes génétiques et le recuit simulé, qui sont couramment employés dans des domaines comme l'optimisation et la recherche de solutions à des problèmes complexes.
+
+Dans un premier temps, notre travail a consisté à implémenter la machine virtuelle MARS et un interpréteur capable d'exécuter des programmes en RedCode selon les spécifications du standard ICWS-88, et dans une deuxième phase, à mettre en place un générateur de guerriers performant. L'algorithme génétique a été intégré pour permettre la génération aléatoire et l'évolution des programmes en fonction de leur performance lors des combats. Cette approche permettait ainsi de sélectionner les guerriers les plus efficaces et de créer de nouveaux programmes basés sur les meilleurs candidats.
+
+Le projet a été réalisé en équipe de quatre membres, chacun prenant en charge une partie spécifique du développement, tout en assurant une forte collaboration entre nous pour l'intégration des différentes parties. Nous avons travaillé ensemble sur des aspects allant de l'implémentation de l'interface graphique à la gestion de la mémoire de la machine virtuelle, en passant par la création des algorithmes de génération de programmes. Bien que chacun ait eu une responsabilité particulière, nous avons veillé à nous soutenir mutuellement, à partager nos idées et à améliorer en permanence nos méthodes de travail.
+
+En somme, ce projet a constitué un défi technique enrichissant, qui nous a permis de mettre en pratique des concepts d'algorithmie avancée tout en développant des compétences de travail en équipe et de gestion de projet. Ce rapport détaille notre démarche, de la conception initiale à la réalisation finale, en mettant en lumière les différentes étapes du développement et les résultats obtenus. Nous espérons que ce projet, en plus d’atteindre ses objectifs techniques, illustre bien l'importance de l’innovation et de la collaboration dans la résolution de problèmes complexes.
+
+
+\newpage
+
+
+\section{Objectifs du projet}
+\begin{itemize}
+    \item \textbf{Développer une plateforme de simulation MARS :} Implémentation de la machine virtuelle et de son interpréteur RedCode ICWS-88.
+    \item \textbf{Générer des programmes performants :} Utilisation de méthodes évolutionnaires pour générer automatiquement des programmes, avec une évaluation basée sur la compétition entre programmes.
+    \item \textbf{Visualisation de la simulation :} Créer une interface graphique permettant de visualiser la mémoire virtuelle et le déroulement de la partie.
+\end{itemize}
+
+\section{Description de Corewar}
+Corewar est un jeu où des programmes (écrits en langage RedCode) s'affrontent sur une machine virtuelle appelée MARS (Memory Array Redcode Simulator). Les programmes s’exécutent sur une mémoire partagée et tentent de se détruire mutuellement en manipulant cette mémoire. Le but est de créer des programmes qui peuvent survivre face aux attaques adverses tout en éliminant les programmes concurrents.
+
+Les instructions de RedCode sont simples, mais leur utilisation requiert une stratégie complexe. Le langage RedCode a plusieurs versions, dont ICWS-88, que nous avons implémenté dans ce projet.
+
+\section{Architecture du projet}
+
+L'architecture de notre projet a été soigneusement divisée en plusieurs parties principales, chacune ayant des responsabilités bien définies. Cette approche modulaire permet une meilleure lisibilité, une maintenance facilitée et une évolutivité du système. La structure du projet est ainsi organisée autour de cinq \textbf{packages} principaux, chacun jouant un rôle spécifique dans la simulation et la génération de programmes.
+
+Ce découpage respecte les principes de l'architecture \textbf{MVC} (Modèle-Vue-Contrôleur) avec le pattern Observer, étudiée dans le cadre du cours d'interfaces graphiques. Cette séparation des responsabilités a permis de structurer efficacement l’application et de faciliter la collaboration entre les membres de l’équipe.
+
+\subsection{Packages principaux}
+
+\begin{itemize}
+    \item \textbf{\texttt{controleur} :} Ce package gère la logique de contrôle et l'interaction entre l'utilisateur et l'application. Il est responsable de la gestion des événements et de la coordination des actions entre les différents composants du système. Il agit comme un médiateur entre la vue et le modèle.
+    
+    \item \textbf{\texttt{model} :} Il constitue le cœur du projet. Ce package implémente la machine virtuelle MARS, l'interpréteur RedCode, ainsi que toutes les structures de données nécessaires à la simulation (mémoire, programmes, file d'attente, etc.). Il représente la couche logique de notre application.
+
+    \item \textbf{\texttt{model.genetic} :} Ce package regroupe l'ensemble des mécanismes liés aux algorithmes évolutionnaires, notamment les algorithmes génétiques. Il est en charge de générer automatiquement des programmes RedCode performants, à travers des processus de mutation, croisement, et sélection.
+
+    \item \textbf{\texttt{vue} :} Ce package contient l’interface graphique de l’application. Il permet à l’utilisateur de visualiser la simulation, la mémoire virtuelle, ainsi que les actions des programmes. Il facilite l’interaction visuelle avec la machine virtuelle et reflète les états du système en temps réel.
+
+    \item \textbf{\texttt{programmes} :} Ce package contient des exemples de programmes en RedCode, utilisés pour tester et valider la machine virtuelle et les mécanismes d'évolution. Ces programmes servent de base pour les expériences et les tests fonctionnels.
+\end{itemize}
+
+\subsection{Structure modulaire et communication entre les packages}
+
+Les packages sont conçus de manière à interagir de façon fluide, chacun ayant une responsabilité clairement définie. Le package \texttt{controleur} relie la \texttt{vue} au \texttt{model} en transmettant les actions de l'utilisateur à la logique métier. Le package \texttt{genetic} interagit principalement avec \texttt{model} pour évaluer les programmes générés dans l’environnement MARS.
+
+Cette organisation modulaire permet un développement parallèle, une meilleure testabilité des composants, et une évolutivité facilitée du projet.
+
+\subsection{Illustration de l'architecture}
+
+L'ensemble de cette organisation est illustré dans le diagramme suivant. Il permet de visualiser la répartition des responsabilités entre les différents packages et leur interaction dans le cadre du projet Corewar. Pour un aperçu plus détaillé, des diagrammes UML spécifiques à chaque package sont disponibles en annexe.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=1.0\textwidth]{images/packages.png}
+    \caption{Diagramme général de l'application}
+    \label{fig:diagramme_general}
+\end{figure}
+
+
+
+\section{Instructions et modes d’adressage}
+
+\vspace{0.5em}
+
+Avant de pouvoir exécuter les programmes dans la machine virtuelle MARS, il a d'abord été nécessaire d’implémenter le fonctionnement des instructions RedCode et des modes d’adressage associés. Chaque instruction (comme \texttt{ADD}, \texttt{MOV}, \texttt{JMP}, etc.) est représentée par une classe dédiée, héritant d'une classe abstraite \texttt{Instruction}, et dispose d’une méthode \texttt{execute()} propre.
+
+\vspace{1em}
+
+\subsection*{Structure des instructions}
+
+\vspace{0.5em}
+
+Chaque instruction RedCode possède deux opérandes (\texttt{A} et \texttt{B}) et des modes d’adressage associés. Lors de l’exécution, ces modes déterminent la manière dont les adresses mémoire sont calculées à partir des opérandes.
+
+\vspace{0.5em}
+
+Au début du développement, nous avons rencontré des difficultés dues à une documentation incomplète sur le rôle exact de la méthode \texttt{execute()} dans chaque classe d'instruction. Cela a entraîné une confusion sur les responsabilités des modes d’adressage et sur les effets réels des instructions sur la mémoire. Une fois cette méthode mieux comprise, nous avons pu uniformiser sa structure dans toutes les classes d’instruction, en respectant les règles du langage RedCode.
+
+\vspace{1em}
+
+\subsection*{Problème rencontré avec \texttt{MOV} et la gestion des objets}
+
+\vspace{0.5em}
+
+L'instruction \texttt{MOV} a soulevé un problème important lié à la gestion des objets en mémoire. Dans une première version, lorsque nous déplacions une instruction d’une adresse à une autre, nous ne faisions qu’assigner la même référence d’objet à une nouvelle cellule mémoire. Cela signifiait que deux cases mémoire pointaient vers un même objet, ce qui entraînait des effets de bord : une modification sur une case impactait toutes les autres.
+
+\vspace{0.5em}
+
+Ce comportement était contraire à la logique du Corewar, où chaque copie d’instruction doit être indépendante. Pour corriger cela, nous avons modifié notre approche afin de cloner explicitement les instructions copiées par \texttt{MOV}. Ainsi, chaque écriture en mémoire crée une nouvelle instance de l’instruction, garantissant l’indépendance entre les cellules.
+
+\vspace{0.5em}
+
+Ce changement a non seulement corrigé plusieurs bugs, mais il a aussi rendu l'exécution conforme à la sémantique attendue du langage.
+
+
+
+\section{Implémentation de la machine virtuelle MARS}
+
+La machine virtuelle MARS constitue le cœur de notre projet. Elle simule un environnement d'exécution pour les programmes Corewar, permettant à plusieurs guerriers (programmes) de s'affronter dans une mémoire circulaire. Elle est composée de plusieurs éléments essentiels :
+
+\vspace{0.5cm}
+
+\begin{itemize}
+
+    \item \textbf{Mémoire :} \\
+    La mémoire de la machine est représentée sous forme d'un tableau circulaire d'instructions. Chaque cellule de cette mémoire contient une instruction RedCode, permettant une lecture et une écriture constantes à travers les cycles d'exécution. La gestion de la mémoire est assurée par la classe \textbf{\texttt{Memoire.java}}, qui implémente cette structure circulaire.
+
+    \vspace{0.6cm}
+
+    \item \textbf{Exécution des programmes :} \\
+    À chaque cycle d'exécution, MARS lit et exécute une instruction à la position actuelle d'un processus. L'exécution respecte les règles du langage RedCode, en tenant compte des modes d'adressage et des effets spécifiques de chaque instruction. Cette tâche est gérée par la classe \textbf{\texttt{Interpreteur.java}}, qui assure l'interprétation correcte des instructions.
+
+    \vspace{0.6cm}
+
+    \item \textbf{Gestion des processus :} \\
+    Initialement, nous avons conçu la machine de manière à placer tous les processus des différents guerriers dans une seule file d'attente (méthode dans la classe \textbf{\texttt{UniteControlle}}). Cette approche semblait suffisante au départ, mais elle a montré ses limites lorsque nous avons implémenté l'instruction \texttt{SPL}. En effet, \texttt{SPL} permet de créer de nouveaux processus, ce qui a engendré des problèmes de répartition des ressources et de synchronisation dans une file d'attente unique. Cela a posé des difficultés d’isolation entre les processus et a rendu la gestion de l'exécution plus complexe.
+
+    \vspace{0.6cm}
+
+    \item \textbf{Amélioration de la gestion des processus :} \\
+    Face à ces problèmes, nous avons repensé l'architecture de la machine. Plutôt que de continuer avec une seule file d'attente pour tous les processus, nous avons décidé de gérer une file d'attente distincte pour chaque programme (ou guerrier). Cette solution permet non seulement une meilleure isolation entre les processus des différents guerriers, mais elle assure également un meilleur contrôle de l'exécution des processus créés par \texttt{SPL}. En attribuant une file d'attente propre à chaque guerrier, nous avons obtenu une gestion plus fluide des ressources et une meilleure conformité avec la spécification du langage Corewar.
+
+\end{itemize}
+
+\vspace{0.8cm}
+
+Cette logique est centralisée dans la classe \textbf{\texttt{Mars.java}}, qui initialise la mémoire, gère les cycles d'exécution, les files de processus et l'ordonnancement des guerriers. La machine virtuelle repose sur l'interaction de plusieurs classes clés :
+
+\vspace{0.5cm}
+
+\begin{itemize}
+
+    \item \textbf{\texttt{ListeProgrammes.java}} : \\
+    Gère la liste des programmes actifs.
+
+    \vspace{0.5cm}
+
+    \item \textbf{\texttt{UniteControlle.java}} : \\
+    Ordonne l'exécution des instructions et gère les processus. Elle joue un rôle central dans le contrôle de l'exécution, en interagissant avec la mémoire, les files de processus et l’interpréteur.
+
+    \vspace{0.5cm}
+
+    \item \textbf{\texttt{Memoire.java}} : \\
+    Implémente la mémoire circulaire partagée.
+
+    \vspace{0.5cm}
+
+    \item \textbf{\texttt{Interpreteur.java}} : \ Interprète et exécute les instructions RedCode. \ Initialement, nous avions conçu un système basé sur une structure \texttt{switch} dans laquelle chaque \texttt{opcode} permettait de sélectionner et d’instancier manuellement la classe correspondante à une instruction. Bien que fonctionnelle, cette approche s’est révélée peu flexible et difficile à maintenir, notamment avec l’augmentation du nombre d’instructions. Pour remédier à cela et rendre le système plus dynamique, nous avons opté pour un mécanisme de chargement automatique des classes : l’opcode est désormais utilisé pour charger et instancier dynamiquement la classe appropriée via \texttt{Class.forName("model.instruction." + opcode)}. Ce changement améliore considérablement l’extensibilité et renforce l’architecture orientée objet de notre projet.
+
+\end{itemize}
+
+
+
+
+
+\section{Interface graphique (Vue)}
+
+L'interface graphique constitue la couche de visualisation de notre machine virtuelle MARS. Elle permet à l’utilisateur de suivre l’évolution de la simulation en temps réel, en affichant l’état de la mémoire et les actions en cours des programmes guerriers. Cette interface facilite également l’expérimentation, notamment grâce aux réglages dynamiques du déroulement des cycles d’exécution.
+
+\vspace{0.5cm}
+
+\begin{itemize}
+
+    \item \textbf{Saisie directe de deux programmes :} \\
+    L’interface permet d’éditer directement deux programmes RedCode, qui s'affrontent dans la mémoire simulée. Contrairement à un chargement via fichiers, l'utilisateur saisit manuellement le code des deux guerriers à l’intérieur de l’application. Une fois validés, les programmes sont injectés dans la mémoire.
+
+    \vspace{0.5cm}
+
+    \item \textbf{Affichage de la mémoire :} \\
+    La mémoire est représentée sous forme de grille, chaque cellule étant colorée selon l’origine du programme qui y réside. Cela permet de visualiser clairement l’occupation de la mémoire par chaque guerrier et de suivre l’impact de leurs actions au fil des cycles.
+
+    \vspace{0.5cm}
+
+    \item \textbf{Suivi des instructions en cours :} \\
+    L’interface indique en temps réel quelle instruction est en cours d'exécution pour chaque guerrier. Cela permet de mieux comprendre le comportement des programmes et d’analyser leur stratégie en observant les enchaînements d’instructions.
+
+    \vspace{0.5cm}
+
+    \item \textbf{Réglage de la vitesse et du nombre de cycles :} \\
+    Un système de contrôle permet de modifier la vitesse d'exécution des cycles, en jouant sur la temporisation entre chaque cycle via des délais (\texttt{Thread.sleep()}) dans la classe Controleur. L’utilisateur peut ainsi ralentir ou accélérer la simulation selon ses besoins. Il est également possible de définir le nombre de cycles à exécuter pour limiter la durée du combat.
+
+\end{itemize}
+
+\vspace{0.8cm}
+
+\subsection*{Problème rencontré : mauvaise initialisation de l’origine du programme}
+
+Lors de l’implémentation de la mémoire, nous avons rencontré un bug lié à l’affichage des couleurs représentant l’origine des programmes. À l’origine, nous initialisions toutes les cellules mémoire par défaut (\texttt{DAT 0, 0}) avec \texttt{origineProgramme = origineProgrammeA}. Cela fonctionnait tant que les deux programmes étaient toujours lancés dans le même ordre.
+
+\vspace{0.4cm}
+
+Cependant, si on changeait l’ordre des guerriers, l’ensemble des couleurs affichées devenait incohérent. On observait même un comportement étrange : les instructions d’un guerrier semblaient être attribuées à l’autre. Cela donnait une impression que le programme A « volait » les instructions du programme B ou inversement.
+
+\vspace{0.4cm}
+
+Nous avons corrigé ce problème en initialisant toutes les instructions par défaut (\texttt{DAT 0, 0}) avec \texttt{origineProgramme = 0}. Ainsi, seules les instructions effectivement chargées par les programmes reçoivent leur bonne origine (1 ou 2), ce qui rétablit une visualisation correcte et évite les conflits de propriété.
+
+\vspace{0.8cm}
+
+Voici l’interface graphique finale de notre machine virtuelle, illustrée dans la \textbf{Figure \ref{fig:interface}} :
+
+\vspace{0.5cm}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=1.0\textwidth]{images/interface.png} 
+    \caption{Interface graphique de la machine virtuelle MARS}
+    \label{fig:interface}
+\end{figure}
+
+
+
+
+
+\section{Algorithme génétique pour la génération de programmes Corewar}
+
+L'algorithme génétique utilisé dans ce projet est une méthode d'optimisation inspirée de la sélection naturelle. Il vise à améliorer les programmes Corewar en les faisant évoluer au fil des générations. Voici un aperçu des étapes principales de l'algorithme génétique :
+
+\subsection{Étapes de l'algorithme génétique}
+
+1. \textbf{Évaluation initiale :} 
+   - Une population initiale de programmes est évaluée en fonction de leurs performances lors des combats. Les programmes qui réussissent le mieux sont sélectionnés comme parents pour la prochaine génération.
+
+2. \textbf{Sélection des parents :} 
+   - Les meilleurs programmes (parents) sont sélectionnés en fonction de leurs performances. Ces programmes seront utilisés pour générer de nouveaux programmes.
+
+3. \textbf{Croisement génétique :} 
+   - Les parents sont croisés pour créer de nouveaux programmes (enfants). Le croisement consiste à échanger une partie du code entre deux parents, en combinant leurs caractéristiques.
+
+4. \textbf{Mutation :} 
+   - Après le croisement, des mutations aléatoires sont appliquées aux enfants pour introduire de la diversité. Cela permet d'explorer de nouvelles solutions.
+
+5. \textbf{Évaluation des enfants :} 
+   - Les enfants sont ensuite évalués dans des combats simulés pour déterminer leur performance. Les meilleurs enfants sont sélectionnés pour former la prochaine génération.
+
+\clearpage
+
+\section{Conclusion}
+
+Au terme de ce projet, nous avons développé un simulateur et générateur de programmes Corewar en Java, en utilisant des concepts de programmation orientée objet et en explorant des approches avancées telles que les algorithmes génétiques pour la génération automatique de programmes. Ce travail nous a permis de comprendre de manière approfondie la simulation de combats entre programmes, l'implémentation de la machine virtuelle MARS et la gestion des processus en mémoire circulaire.
+
+L'implémentation de la machine virtuelle MARS a été une étape clé, car elle constitue le cœur de l'architecture de notre simulateur. Elle nous a confrontés à de nombreux défis, notamment la gestion de la mémoire et des processus, ainsi que l'intégration des modes d’adressage. Grâce à un travail rigoureux, nous avons pu surmonter ces difficultés et fournir une machine virtuelle robuste capable d'exécuter des programmes dans un environnement contrôlé et simulé.
+
+L'introduction de l'algorithme génétique pour la génération automatique de programmes a ajouté une dimension intéressante au projet, en permettant aux programmes de s'améliorer au fil des générations par des mécanismes de sélection, croisement et mutation. Cette approche a non seulement enrichi notre compréhension des algorithmes d'optimisation, mais aussi démontré leur applicabilité dans le contexte d'un jeu comme Corewar.
+
+Cependant, tout au long du projet, nous avons rencontré plusieurs défis techniques, notamment la gestion de l'exécution parallèle des processus, les erreurs liées à l'initialisation de certains paramètres dans l'interface graphique, et la gestion de la mémoire dans les opérations de copie et de mutation. Ces difficultés nous ont permis de progresser et d'améliorer nos compétences en résolution de problèmes.
+
+En conclusion, ce projet a été une excellente opportunité d'appliquer nos connaissances théoriques dans un contexte pratique et de développer des compétences techniques en programmation, en algorithmique et en gestion de projet. Nous avons non seulement créé un simulateur fonctionnel, mais aussi appris à travailler en équipe, à faire face à des problèmes complexes et à rechercher des solutions adaptées. Nous sommes fiers du résultat obtenu et convaincus que ce projet constitue une base solide pour des développements futurs dans le domaine de la simulation et des algorithmes évolutifs.
+
+Nous espérons que notre travail sera utile et inspirera d'autres projets similaires dans le futur.
+
+
+
+\clearpage
+
+\section{Annexes}
+\subsection{Diagrammes UML détaillés}
+\begin{itemize}
+    \item \textbf{Diagramme du package \texttt{model.coeur}} : \ref{fig:diagramme_coeur}
+    \item \textbf{Diagramme du package \texttt{model.instruction}} : \ref{fig:diagramme_instruction}
+    \item \textbf{Diagramme du package \texttt{model.adressage}} : \ref{fig:diagramme_adressage}
+    \item \textbf{Diagramme du package \texttt{model.genetic}} : \ref{fig:diagramme_genetic}
+    \item \textbf{Diagramme du package \texttt{controleur}} : \ref{fig:diagramme_controleur}
+    \item \textbf{Diagramme du package \texttt{vue}} : \ref{fig:diagramme_vue}
+\end{itemize}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.9\textwidth]{images/model.coeur.png}
+    \caption{Diagramme du package \texttt{model.coeur}}
+    \label{fig:diagramme_coeur}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.9\textwidth]{images/model.instruction.png}
+    \caption{Diagramme du package \texttt{model.instruction}}
+    \label{fig:diagramme_instruction}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.9\textwidth]{images/model.adressage.png}
+    \caption{Diagramme du package \texttt{model.adressage}}
+    \label{fig:diagramme_adressage}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.9\textwidth]{images/model.genetic.png}
+    \caption{Diagramme du package \texttt{model.genetic}}
+    \label{fig:diagramme_genetic}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/controleur.png}
+    \caption{Diagramme du package \texttt{controleur}}
+    \label{fig:diagramme_controleur}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/vue.png}
+    \caption{Diagramme du package \texttt{vue}}
+    \label{fig:diagramme_vue}
+\end{figure}
+
+\end{document}
+
